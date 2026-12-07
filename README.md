@@ -1,25 +1,58 @@
 # verified-research-html-loop
 
-> **Domain-agnostic AI agent skill for cross-source deep research, RLAIF/AI-slop auditing, fact-checking, and self-verified editorial HTML reports.**
+> **Domain-agnostic, model-agnostic AI agent skill (v2.0.0) for cross-source deep research, immutable evidence-ledger grounding, `Decimal` arithmetic auditing, multilingual AI-slop/epistemic calibration, and WCAG 2.2 / SVG 2 / CSP3 self-verified reports across HTML, Markdown, JSON, PDF, and DOCX.**
 
-`verified-research-html-loop` automates multi-source deep research across any domain (market, policy, science, finance, product, or engineering) and wraps report generation in a bounded 5-cycle verification loop. Every claim, citation, calculation, contrast ratio, and inline SVG label is audited before delivery.
+`verified-research-html-loop` automates multi-source deep research across any field and wraps deliverable production in a bounded, 5-iteration verification loop. Built on the [Agent Skills open specification](https://agentskills.io/specification) with progressive disclosure (`SKILL.md` + on-demand `references/` + zero-dependency Python 3.10+ `scripts/`), it operates **100% standalone** without model or plugin lock-in.
 
-## Verification Gates
+## What's New in v2.0.0
 
-1. **Cross-Source Fact-Check Gate:** Reconciles dates, statistics, and conflicting primary vs. secondary sources explicitly.
-2. **Link & Arithmetic Gate:** Ensures 100% of inline URLs come from retrieved sources, match the numbered `Sources` list, and pass arithmetic checks.
-3. **AI Slop & RLAIF Audit:** Strips ungrounded hype, vague filler, and qualitative guesses disguised as hard metrics.
-4. **Static HTML, WCAG AAA & SVG Bounds Gate:** Enforces static security (zero JS/forms), `>= 7.0:1` text contrast, and rotation-aware `<svg>` `viewBox` label bounds.
+- **Upgraded HTML / CSS4 / WCAG 2.2 / SVG 2 Gate (`scripts/verify_html_gates.py`):**
+  - **Bug Fixes & Batch Diagnostics:** Fixed the line-24 raw-string quote bug, replaced fail-fast single-assert crashes with full-document multi-defect collection (`--json` + distinct exit codes), and wired WCAG contrast verification directly into the gate (previously dead code).
+  - **W3C WCAG 2.2 + CSS Color 4 + Advisory APCA:** Uses the normative `0.04045` sRGB linearization constant, resolves `:root` custom properties (`var(--token, fallback)`), parses `#hex`, `rgb/rgba`, `hsl/hsla`, `oklab()`, and `oklch()` with alpha compositing, enforces AAA (`7.0:1` normal / `4.5:1` large) or AA (`--level aa`), and reports advisory polarity-aware APCA `Lc`.
+  - **Accurate SVG 2 Layout Engine:** Parses inline `<svg>` via HTML5 DOM (not fragile regexes), honors `viewBox` `(min_x, min_y, w, h)` with spaces or commas, accumulates 3×3 affine CTM transforms (`translate`/`scale`/`rotate(a[,cx,cy])`/`skew`/`matrix`), evaluates `<tspan>` chunks per line, estimates multilingual widths via Unicode UAX #11 (`unicodedata.east_asian_width`) + proportional Latin metrics, and flags pairwise text-label overlaps.
+  - **AST Security, CSP3 & Link Hygiene:** Blocks `<script>`, `<foreignObject>`, SMIL `<animate>`/`<set>`, `on*`, HTML-entity-obfuscated `javascript:`/`data:text/html`/`data:image/svg+xml`, external CSS/font/image leakage; checks `<meta http-equiv="Content-Security-Policy">`, broken `#anchor` links, leaked search-proxy redirects, unencoded DOI characters (`<`/`>`), invisible Unicode, placeholders, `[data-lang]` parity, and optional `--no-pii`.
+- **Multi-Format Arithmetic & Multilingual Anti-Slop Gate (`scripts/verify_report_gates.py`):**
+  - Supports **Markdown**, **HTML**, and **JSON** deliverables.
+  - Recomputes `Total`/`Sum`/`합계` table rows with exact `decimal.Decimal` arithmetic.
+  - Validates Markdown heading hierarchy, GFM table column counts, `#anchor` slugs, and strict JSON (`NaN`/`Infinity` rejected).
+  - Density-based EN/KO/JA/ZH AI-slop & weasel-word audit that strips code/blockquotes and **whitelists calibrated uncertainty** (numeric ranges, sample caveats, named citations, explicit abstentions).
+- **Evidence Ledger & Temporal Grounding Gate (`scripts/verify_evidence_ledger.py`):**
+  - Asserts 100% of cited report URLs and DOIs exist in `evidence_ledger.json`/`.jsonl` (preventing hallucinated links).
+  - Flags recency laundering (`published_date` significantly newer than `data_period`), stale datasets (`--max-age-years`), and unsurfaced Tier-1 source conflicts.
+
+## Quick Verification
+
+```bash
+# Run HTML security, WCAG 2.2 contrast, SVG 2 bounds & link gates
+python -X utf8 -B scripts/verify_html_gates.py --json --level aaa report.html
+
+# Run multi-format table arithmetic, Markdown/JSON & multilingual slop gates
+python -X utf8 -B scripts/verify_report_gates.py --json report.md
+
+# Verify 100% URL/DOI grounding against an immutable evidence ledger
+python -X utf8 -B scripts/verify_evidence_ledger.py --ledger evidence_ledger.json --json report.html
+
+# Run the bundled self-test suite
+python -X utf8 -B -m unittest discover -s tests -v
+```
 
 ## Repository Structure
 
 ```text
 verified-research-html-loop/
-├── SKILL.md                     # Core deep-research & verification skill
+├── SKILL.md                              # Core deep-research & verification skill (v2.0.0)
 ├── scripts/
-│   └── verify_html_gates.py     # Static HTML, WCAG AAA & SVG bounds checker
-├── CONTRIBUTORS.md              # Human-AI role division
-├── LICENSE                      # MIT License
+│   ├── verify_html_gates.py              # AST security, CSP3, WCAG 2.2/CSS4, SVG 2 CTM/UAX#11 & link gate
+│   ├── verify_report_gates.py            # Multi-format (MD/HTML/JSON) Decimal math & multilingual slop gate
+│   └── verify_evidence_ledger.py         # URL/DOI provenance, temporal validity & Tier-1 conflict verifier
+├── references/
+│   ├── fact-check-and-provenance.md      # Evidence ledger schema, 2-pass entailment & conflict hierarchy
+│   ├── math-and-anti-slop.md             # Decimal math, multilingual slop density & calibrated uncertainty
+│   └── html-svg-multiformat-gates.md     # WCAG 2.2/APCA, CSP3, SVG 2 layout & non-HTML format checklists
+├── tests/
+│   └── test_research_gates.py            # Unit & integration test suite for all bundled scripts
+├── CONTRIBUTORS.md                       # Human-AI role division
+├── LICENSE                               # MIT License
 └── README.md
 ```
 
@@ -27,8 +60,8 @@ verified-research-html-loop/
 
 | Role | Contributor | Scope |
 | :--- | :--- | :--- |
-| **Project Owner & Research Loop Architect** | `@hobby-programmer-5000` | Loop design, cross-domain scope, verification standards, final sign-off |
-| **AI Co-Author & Verification Gate Engineer** | **Gemini** (`@gemini-code-assist-user`) | `SKILL.md` authoring, HTML/AAA/SVG gate script, documentation |
+| **Project Owner & Research Loop Architect** | `@hobby-programmer-5000` | Loop design, domain & model-agnostic policy, verification standards, final sign-off |
+| **AI Co-Author & Verification Gate Engineer** | **Gemini** (`@gemini-code-assist-user`) | `SKILL.md` v2 specification, HTML/WCAG 2.2/SVG 2/math/slop/ledger scripts, reference packs, test suite & docs |
 
 ## License
 
