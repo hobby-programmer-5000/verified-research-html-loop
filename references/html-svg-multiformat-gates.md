@@ -24,7 +24,8 @@ Load this reference when authoring self-contained HTML/SVG reports or non-HTML f
   - **Level AA (`--level aa`):** Normal text `>= 4.5:1`; Large text `>= 3.0:1`.
   - **SC 1.4.11 Non-Text / Graphical Objects:** Meaningful chart bars, lines, plot markers, and axis borders `>= 3.0:1` against adjacent fill.
 - **CSS Color 4 Support:** `verify_html_gates.py` resolves `:root` CSS custom properties (`var(--token, fallback)`) and parses `#rgb`/`#rrggbb`/`#rrggbbaa`, named colors, `rgb()`/`rgba()`, `hsl()`/`hsla()`, `oklab()`, and `oklch()` via W3C CSS4 matrices.
-- **APCA Advisory:** Emits polarity-aware APCA `Lc` in diagnostics (non-blocking until WCAG 3.0 finalizes its normative algorithm) to catch dark-mode readability traps.
+- **Pluggable Contrast Policy (`--contrast-policy`):** Default `wcag22` enforces W3C WCAG 2.2 normatively and emits advisory APCA `Lc`; `wcag22+apca` additionally enforces APCA `|Lc| >= 75` (normal) / `>= 60` (large) to catch dark-mode perceptual readability traps while keeping the policy cleanly swappable once WCAG 3.0 finalizes.
+- **Light & Dark Theme Separation:** Brace-stack CSS parsing separates base (`light`) tokens/rules from `@media (prefers-color-scheme: dark)` overrides and verifies contrast on both themes independently.
 
 ## 3. Accurate SVG 2 Text Bounds & Anti-Clipping Rules
 
@@ -34,11 +35,11 @@ Load this reference when authoring self-contained HTML/SVG reports or non-HTML f
   - Per-`<tspan>` chunk layout (`x`, `y`, `dx`, `dy` including `em`) so multi-line SVG labels are bounded per line.
   - Unicode UAX #11 East Asian Width (`W`/`F` Hangul/Han/Kana `~0.98 * fs`) combined with proportional Latin ratios (`0.34–0.80 * fs`) and bold scaling.
   - 4-corner transformed bounding-box checks against `[minX, minX+W]` and `[minY, minY+H]` (supporting `0°`, `-90°`, `-45°`, `45°`, `90°` labels accurately), plus pairwise text-overlap warnings (`> 4px` overlap).
-- **Optional Visual Confirmation:** If headless Chromium is available for high-stakes charts, verify `el.getBBox()` + `el.getCTM()` using `--host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"` and a `5–10s` timeout.
+- **Optional Live DOM Confirmation (`--browser-bbox`):** Pass `--browser-bbox` to invoke [scripts/browser_bbox_probe.py](../scripts/browser_bbox_probe.py), which serves the HTML on `127.0.0.1:0` and measures exact rendered `el.getBBox()` + `el.getCTM()` via offline headless Chromium/Edge (`--host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"`), gracefully falling back with `skipped_tools` if no browser is installed.
 
 ## 4. Non-HTML Deliverable Checklists
 
-- **Markdown (`.md`):** Run `scripts/verify_report_gates.py` to check heading hierarchy, GFM table column alignment, GitHub-style `#anchor` links, `Decimal` table totals, redirect URLs, invisible Unicode, and multilingual slop density.
-- **JSON (`.json`):** Run `scripts/verify_report_gates.py` for strict JSON (rejecting `NaN`/`Infinity`) and `claims[].source_ids -> sources[]` referential integrity.
-- **PDF (`.pdf`):** When generating PDF from HTML (`@page` print CSS), enforce `break-inside: avoid` on tables/figures and verify rendered link annotations & extracted text against `evidence_ledger.json` (using `pypdf`/`pdfplumber` if installed).
-- **DOCX (`.docx`):** Verify every OOXML hyperlink target against `evidence_ledger.json`, keep structured Heading 1–3 styles (never bold-only faux headings), include alt text (`descr`) on embedded charts, and verify all table sums with `Decimal`.
+- **Markdown (`.md`):** `scripts/verify_report_gates.py` checks heading hierarchy, GFM table column alignment, GitHub-style `#anchor` links, `Decimal` table totals, redirect URLs, invisible Unicode, and multilingual slop density.
+- **DOCX (`.docx`):** `scripts/verify_report_gates.py` and `scripts/verify_evidence_ledger.py` parse OOXML natively via Python stdlib (`zipfile` + XML) to verify table `Decimal` sums, hyperlink URL grounding & redirect hygiene, Heading 1–6 structure, and `wp:docPr/@descr` image alt-text.
+- **PDF (`.pdf`):** Auto-detects `pypdf`/`PyPDF2` when installed to check `/URI` link annotations, blank pages, text hygiene, and ledger grounding; reports `skipped_tools` honestly when absent instead of faking a pass.
+- **JSON (`.json`):** Strict JSON parsing (rejecting `NaN`/`Infinity`) and `claims[].source_ids -> sources[]` referential integrity.

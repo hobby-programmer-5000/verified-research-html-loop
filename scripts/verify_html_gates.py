@@ -295,8 +295,40 @@ def _parse_style_decls(block: str) -> dict[str, str]:
     return decls
 
 
-def _extract_css_info(css_text: str) -> tuple[dict[str, str], list[tuple[str, dict[str, str]]], list[str]]:
-    """Return (resolved_tokens, [(selector, decls)], external_urls)."""
+def _split_css_blocks(css: str) -> list[tuple[str, str]]:
+    """Brace-stack CSS top-level block parser returning (header, body) pairs."""
+    blocks: list[tuple[str, str]] = []
+    i = 0
+    n = len(css)
+    buf_start = 0
+    while i < n:
+        ch = css[i]
+        if ch == "{":
+            header = css[buf_start:i].strip()
+            depth = 1
+            body_start = i + 1
+            i += 1
+            while i < n and depth > 0:
+                if css[i] == "{":
+                    depth += 1
+                elif css[i] == "}":
+                    depth -= 1
+                i += 1
+            body = css[body_start : i - 1].strip()
+            blocks.append((header, body))
+            buf_start = i
+        elif ch == ";":
+            buf_start = i + 1
+            i += 1
+        else:
+            i += 1
+    return blocks
+
+
+def _extract_css_info(
+    css_text: str,
+) -> tuple[dict[str, str], list[tuple[str, dict[str, str]]], dict[str, str], list[tuple[str, dict[str, str]]], list[str]]:
+    """Return (light_tokens, light_rules, dark_tokens, dark_rules, external_urls)."""
     cleaned = re.sub(r"/\*.*?\*/", "", css_text, flags=re.S)
     external_urls: list[str] = []
     for m in re.finditer(r"@import\s+(?:url\(\s*)?['\"]?(https?://[^'\"\)\s;]+)", cleaned, re.I):
@@ -304,19 +336,62 @@ def _extract_css_info(css_text: str) -> tuple[dict[str, str], list[tuple[str, di
     for m in re.finditer(r"url\(\s*['\"]?(https?://[^'\"\)\s]+)", cleaned, re.I):
         external_urls.append(m.group(1))
 
-    # Strip @media / @supports wrappers lightly to inspect inner rules
-    raw_tokens: dict[str, str] = {}
-    rules: list[tuple[str, dict[str, str]]] = []
-    for m in re.finditer(r"([^{}@]+)\{([^{}]+)\}", cleaned):
-        sel = m.group(1).strip()
-        decls = _parse_style_decls(m.group(2))
-        rules.append((sel, decls))
-        if ":root" in sel or sel.strip() in {"html", "body"}:
-            for k, v in decls.items():
-                if k.startswith("--"):
-                    raw_tokens[k] = v
-    resolved = {k: _resolve_var(v, raw_tokens) for k, v in raw_tokens.items()}
-    return resolved, rules, external_urls
+    raw_light: dict[str, str] = {}
+    light_rules: list[tuple[str, dict[str, str]]] = []
+    raw_dark: dict[str, str] = {}
+    dark_rules: list[tuple[str, dict[str, str]]] = []
+
+    def _ingest(blocks: list[tuple[str, str]], is_dark: bool) -> None:
+        for hdr, body in blocks:
+            lh = hdr.lower()
+            if lh.startswith("@media"):
+                sub_dark = is_dark or bool(re.search(r"prefers-color-scheme\s*:\s*dark", lh))
+                _ingest(_split_css_blocks(body), sub_dark)
+            elif lh.startswith("@supports") or lh.startswith("@layer"):
+                _ingest(_split_css_blocks(body), is_dark)
+            elif lh.startswith("@"):
+                continue
+            else:
+                decls = _parse_style_decls(body)
+                if is_dark:
+                    dark_rules.append((hdr, decls))
+                    if ":root" in hdr or hdr.strip() in {"html", "body"}:
+                        for k, v in decls.items():
+                            if k.startswith("--"):
+                                raw_dark[k] = v
+                else:
+                    light_rules.append((hdr, decls))
+                    if ":root" in hdr or hdr.strip() in {"html", "body"}:
+                        for k, v in decls.items():
+                            if k.startswith("--"):
+                                raw_light[k] = v
+
+    _ingest(_split_css_blocks(cleaned), False)
+    light_tokens = {k: _resolve_var(v, raw_light) for k, v in raw_light.items()}
+    merged_dark = {**raw_light, **raw_dark}
+    dark_tokens = {k: _resolve_var(v, merged_dark) for k, v in merged_dark.items()} if (raw_dark or dark_rules) else {}
+    return light_tokens, light_rules, dark_tokens, dark_rules, external_urls
+
+
+def _check_contrast_policy(
+    fg: str,
+    bg: str,
+    *,
+    large: bool,
+    level: str,
+    policy: str,
+) -> tuple[bool, float, float, str]:
+    """Pluggable contrast evaluator (wcag22 or wcag22+apca). Returns (ok, wcag_ratio, apca, reason)."""
+    cr = contrast_ratio(fg, bg)
+    lc = apca_lc(fg, bg)
+    req_wcag = (4.5 if large else 7.0) if level == "aaa" else (3.0 if large else 4.5)
+    if cr < req_wcag:
+        return False, cr, lc, f"< {req_wcag:.1f}:1 WCAG 2.2 {level.upper()} (APCA Lc={lc})"
+    if policy == "wcag22+apca":
+        req_lc = 60.0 if large else 75.0
+        if abs(lc) < req_lc:
+            return False, cr, lc, f"WCAG {cr:.2f}:1 OK but |APCA Lc|={abs(lc):.1f} < {req_lc:.0f} (wcag22+apca policy)"
+    return True, cr, lc, ""
 
 
 def _parse_px_size(val: str | None, fallback: float) -> float:
@@ -892,12 +967,14 @@ def audit_html_file(
     path: str,
     *,
     level: str = "aaa",
+    contrast_policy: str = "wcag22",
     require_csp: bool = False,
     check_links: bool = True,
     check_overlaps: bool = True,
+    browser_bbox: bool = False,
     no_pii: bool = False,
 ) -> dict[str, Any]:
-    """Run all HTML/CSS4/WCAG2.2/SVG2/link/hygiene checks and return a structured report."""
+    """Run all HTML/CSS4/WCAG2.2(+APCA)/SVG2/link/hygiene checks and return a structured report."""
     p = pathlib.Path(path)
     raw = p.read_text(encoding="utf-8")
     parser = _ReportHTMLParser()
@@ -906,6 +983,7 @@ def audit_html_file(
 
     errors: list[dict[str, Any]] = list(parser.security_errors)
     warnings: list[dict[str, Any]] = []
+    skipped_tools: list[str] = []
 
     # 1. Duplicate DOM IDs
     for dom_id, line in parser.duplicate_ids:
@@ -913,9 +991,9 @@ def audit_html_file(
             {"category": "links", "gate": "duplicate_dom_id", "line": line, "message": f"Duplicate id='{dom_id}'"}
         )
 
-    # 2. CSS parsing & external CSS resource leakage
+    # 2. CSS parsing (light + @media prefers-color-scheme: dark) & external CSS resource leakage
     all_css = "\n".join(parser.styles)
-    tokens, css_rules, ext_css_urls = _extract_css_info(all_css)
+    tokens, css_rules, dark_tokens, dark_rules, ext_css_urls = _extract_css_info(all_css)
     for ext_u in ext_css_urls:
         errors.append(
             {
@@ -962,80 +1040,96 @@ def audit_html_file(
                 }
             )
 
-    # 4. WCAG 2.2 Contrast Check on CSS tokens & rules (with advisory APCA Lc)
-    paper_bg = "#FFFFFF"
-    for bg_key in ("--paper", "--bg", "--background", "--page-bg", "--surface"):
-        if bg_key in tokens and parse_css_color(tokens[bg_key]):
-            paper_bg = tokens[bg_key]
-            break
-    else:
-        for sel, decls in css_rules:
-            if sel.strip() in {"body", "html"}:
-                bg_v = _resolve_var(decls.get("background-color", decls.get("background", "")), tokens)
-                if bg_v and parse_css_color(bg_v):
-                    paper_bg = bg_v
-                    break
-
+    # 4. WCAG 2.2 (+ optional APCA) Contrast Check across light & @media dark themes
     checked_pairs: list[dict[str, Any]] = []
     min_ratio: float | None = None
-    req_normal = 7.0 if level == "aaa" else 4.5
-    req_large = 4.5 if level == "aaa" else 3.0
-
-    # 4a. Check text-like CSS custom properties against paper_bg
+    themes_checked: list[str] = []
     text_tok_rx = re.compile(r"^--(?:ink|text|fg|body-text|muted|subtle|caption|accent|link|heading|primary-text)", re.I)
-    for tk, tv in tokens.items():
-        if not text_tok_rx.search(tk):
-            continue
-        if any(skip in tk.lower() for skip in ("bg", "surface", "border", "line", "grid", "fill", "tint", "soft", "muted-bg")):
-            continue
-        if parse_css_color(tv):
-            cr = contrast_ratio(tv, paper_bg)
-            lc = apca_lc(tv, paper_bg)
-            checked_pairs.append({"pair": f"{tk} vs {paper_bg}", "ratio": round(cr, 2), "apca_lc": lc})
-            min_ratio = cr if min_ratio is None else min(min_ratio, cr)
-            if cr < req_normal:
-                errors.append(
-                    {
-                        "category": "contrast",
-                        "gate": f"css_token_wcag_{level}",
-                        "line": 1,
-                        "message": f"CSS token {tk} ({tv}) vs {paper_bg} = {cr:.2f}:1 (< {req_normal:.1f}:1 WCAG {level.upper()}; APCA Lc={lc})",
-                    }
-                )
 
-    # 4b. Check explicit CSS rule blocks declaring both color and background(-color)
-    for sel, decls in css_rules:
-        fg_raw = _resolve_var(decls.get("color", ""), tokens)
-        bg_raw = _resolve_var(decls.get("background-color", decls.get("background", "")), tokens)
-        if not (fg_raw and bg_raw):
-            continue
-        # Extract first color token if shorthand background
-        bg_tok = bg_raw.split()[0] if bg_raw.startswith("#") else bg_raw
-        fg_c = parse_css_color(fg_raw)
-        bg_c = parse_css_color(bg_tok)
-        if fg_c and bg_c and bg_c[3] >= 0.8:
-            cr = contrast_ratio(fg_raw, bg_tok)
-            lc = apca_lc(fg_raw, bg_tok)
-            fs = _parse_px_size(_resolve_var(decls.get("font-size", ""), tokens), 16.0)
-            fw = _resolve_var(decls.get("font-weight", ""), tokens)
-            req = req_large if _is_large_text(fs, fw) else req_normal
-            checked_pairs.append({"pair": f"{sel}: {fg_raw} on {bg_tok}", "ratio": round(cr, 2), "apca_lc": lc})
-            min_ratio = cr if min_ratio is None else min(min_ratio, cr)
-            if cr < req:
-                errors.append(
-                    {
-                        "category": "contrast",
-                        "gate": f"css_rule_wcag_{level}",
-                        "line": 1,
-                        "message": f"CSS rule '{sel}' ({fg_raw} on {bg_tok}) = {cr:.2f}:1 (< {req:.1f}:1 WCAG {level.upper()}; APCA Lc={lc})",
-                    }
-                )
+    def _infer_bg(t_map: dict[str, str], r_list: list[tuple[str, dict[str, str]]], default_bg: str) -> str:
+        for bg_key in ("--paper", "--bg", "--background", "--page-bg", "--surface"):
+            if bg_key in t_map and parse_css_color(t_map[bg_key]):
+                return t_map[bg_key]
+        for sel, decls in r_list:
+            if sel.strip() in {"body", "html"}:
+                bg_v = _resolve_var(decls.get("background-color", decls.get("background", "")), t_map)
+                if bg_v and parse_css_color(bg_v):
+                    return bg_v
+        return default_bg
 
-    # 5. SVG 2 Bounds, Contrast & Overlap Checks
+    def _audit_theme(theme_name: str, t_map: dict[str, str], r_list: list[tuple[str, dict[str, str]]], default_bg: str) -> str:
+        nonlocal min_ratio
+        themes_checked.append(theme_name)
+        bg = _infer_bg(t_map, r_list, default_bg)
+        for tk, tv in t_map.items():
+            if not text_tok_rx.search(tk):
+                continue
+            if any(skip in tk.lower() for skip in ("bg", "surface", "border", "line", "grid", "fill", "tint", "soft", "muted-bg")):
+                continue
+            if parse_css_color(tv):
+                ok, cr, lc, reason = _check_contrast_policy(tv, bg, large=False, level=level, policy=contrast_policy)
+                checked_pairs.append({"theme": theme_name, "pair": f"{tk} vs {bg}", "ratio": round(cr, 2), "apca_lc": lc})
+                min_ratio = cr if min_ratio is None else min(min_ratio, cr)
+                if not ok:
+                    errors.append(
+                        {
+                            "category": "contrast",
+                            "gate": f"css_token_{theme_name}_{contrast_policy}",
+                            "line": 1,
+                            "message": f"[{theme_name}] CSS token {tk} ({tv}) vs {bg} = {cr:.2f}:1 ({reason})",
+                        }
+                    )
+        for sel, decls in r_list:
+            fg_raw = _resolve_var(decls.get("color", ""), t_map)
+            bg_raw = _resolve_var(decls.get("background-color", decls.get("background", "")), t_map)
+            if not (fg_raw and bg_raw):
+                continue
+            bg_tok = bg_raw.split()[0] if bg_raw.startswith("#") else bg_raw
+            fg_c = parse_css_color(fg_raw)
+            bg_c = parse_css_color(bg_tok)
+            if fg_c and bg_c and bg_c[3] >= 0.8:
+                fs = _parse_px_size(_resolve_var(decls.get("font-size", ""), t_map), 16.0)
+                fw = _resolve_var(decls.get("font-weight", ""), t_map)
+                ok, cr, lc, reason = _check_contrast_policy(
+                    fg_raw, bg_tok, large=_is_large_text(fs, fw), level=level, policy=contrast_policy
+                )
+                checked_pairs.append({"theme": theme_name, "pair": f"{sel}: {fg_raw} on {bg_tok}", "ratio": round(cr, 2), "apca_lc": lc})
+                min_ratio = cr if min_ratio is None else min(min_ratio, cr)
+                if not ok:
+                    errors.append(
+                        {
+                            "category": "contrast",
+                            "gate": f"css_rule_{theme_name}_{contrast_policy}",
+                            "line": 1,
+                            "message": f"[{theme_name}] CSS rule '{sel}' ({fg_raw} on {bg_tok}) = {cr:.2f}:1 ({reason})",
+                        }
+                    )
+        return bg
+
+    paper_bg = _audit_theme("light", tokens, css_rules, "#FFFFFF")
+    if dark_tokens or dark_rules:
+        _audit_theme("dark", dark_tokens or tokens, dark_rules, "#0F172A")
+
+    # 5. SVG 2 Bounds, Contrast & Overlap Checks (+ optional live browser DOM getBBox probe)
     for idx, svg_node in enumerate(parser.svgs, 1):
         s_err, s_warn = _audit_svg(svg_node, idx, tokens, css_rules, paper_bg, level, check_overlaps)
         errors.extend(s_err)
         warnings.extend(s_warn)
+
+    browser_bbox_status = "disabled"
+    if browser_bbox and parser.svgs:
+        here = str(pathlib.Path(__file__).resolve().parent)
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import browser_bbox_probe as _bbp
+
+        b_res = _bbp.probe_html_svg_bbox(str(p))
+        browser_bbox_status = b_res.get("status", "ERROR")
+        if browser_bbox_status == "SKIPPED":
+            skipped_tools.append(b_res.get("skipped_tool", "chromium/msedge"))
+        else:
+            errors.extend(b_res.get("errors", []))
+            warnings.extend(b_res.get("warnings", []))
 
     # 6. Link, Anchor, Redirect & Unencoded DOI Integrity
     if check_links:
@@ -1164,9 +1258,13 @@ def audit_html_file(
         "status": "PASS" if exit_code == 0 else "FAIL",
         "exit_code": exit_code,
         "wcag_level": level.upper(),
+        "contrast_policy": contrast_policy,
+        "themes_checked": themes_checked,
         "svg_count": len(parser.svgs),
+        "browser_bbox": browser_bbox_status,
         "checked_contrast_pairs": len(checked_pairs),
         "min_contrast_ratio": round(min_ratio, 2) if min_ratio is not None else None,
+        "skipped_tools": sorted(set(skipped_tools)),
         "error_count": len(errors),
         "warning_count": len(warnings),
         "errors": errors,
@@ -1192,14 +1290,21 @@ def verify_html(path: str, *, level: str = "aaa", raise_on_error: bool = True) -
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         description=(
-            "Static HTML, WCAG 2.2 (+ advisory APCA), CSS4 color, SVG 2 CTM/UAX#11, CSP3, "
-            "link/anchor/redirect, and hygiene gate verifier. "
+            "Static HTML, WCAG 2.2 (+ pluggable APCA policy), CSS4 light/dark @media tokens, "
+            "SVG 2 CTM/UAX#11 (+ optional --browser-bbox), CSP3, link/anchor/redirect, and hygiene gate verifier. "
             "Exit codes: 0=pass, 1=security/CSP, 2=contrast/SVG, 3=links/hygiene/PII, 4=missing file."
         )
     )
     p.add_argument("files", nargs="+", help="HTML report file(s) to verify.")
     p.add_argument("--level", choices=["aaa", "aa"], default="aaa", help="WCAG 2.2 conformance target (default: aaa).")
+    p.add_argument(
+        "--contrast-policy",
+        choices=["wcag22", "wcag22+apca"],
+        default="wcag22",
+        help="Contrast policy: normative wcag22 (default) or wcag22+apca (adds APCA |Lc| >= 75/60 floor).",
+    )
     p.add_argument("--require-csp", action="store_true", help="Fail if <meta http-equiv='Content-Security-Policy'> is absent.")
+    p.add_argument("--browser-bbox", action="store_true", help="Also verify live rendered SVG getBBox()+getCTM() via offline headless Chromium/Edge.")
     p.add_argument("--no-link-check", action="store_true", help="Skip internal anchor / redirect / DOI encoding checks.")
     p.add_argument("--no-overlap-check", action="store_true", help="Skip pairwise SVG text overlap warnings.")
     p.add_argument("--no-pii", action="store_true", help="Fail on personal emails, local user paths, or UUIDs.")
@@ -1220,9 +1325,11 @@ def main(argv: list[str] | None = None) -> int:
         rep = audit_html_file(
             str(fp),
             level=args.level,
+            contrast_policy=args.contrast_policy,
             require_csp=args.require_csp,
             check_links=not args.no_link_check,
             check_overlaps=not args.no_overlap_check,
+            browser_bbox=args.browser_bbox,
             no_pii=args.no_pii,
         )
         reports.append(rep)

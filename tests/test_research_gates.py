@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "scripts"
@@ -15,6 +16,7 @@ REPORT_GATES = SCRIPTS_DIR / "verify_report_gates.py"
 LEDGER_GATES = SCRIPTS_DIR / "verify_evidence_ledger.py"
 
 sys.path.insert(0, str(SCRIPTS_DIR))
+import verify_evidence_ledger as vel  # noqa: E402
 import verify_html_gates as vhg  # noqa: E402
 
 
@@ -119,7 +121,7 @@ class TestHTMLGates(unittest.TestCase):
             self.assertIn("disallowed_tag", gates)
             self.assertIn("external_css_resource", gates)
             self.assertIn("missing_csp_meta", gates)
-            self.assertIn("css_token_wcag_aaa", gates)
+            self.assertIn("css_token_light_wcag22", gates)
             self.assertIn("svg_horizontal_clip", gates)
             self.assertIn("svg_wcag_aaa", gates)
             self.assertIn("search_redirect_url", gates)
@@ -207,6 +209,121 @@ Observers note adoption is dramatically transforming everything.
             r_bad = _py(str(LEDGER_GATES), "--ledger", str(lp), "--json", str(bad_rep))
             self.assertEqual(r_bad.returncode, 1)
             self.assertEqual(json.loads(r_bad.stdout)["errors"][0]["gate"], "ungrounded_url")
+
+    def test_dark_mode_media_separation_and_apca_policy(self) -> None:
+        doc = """<!doctype html><html><head><style>
+          :root { --paper: #FFFFFF; --ink: #0F172A; }
+          @media (prefers-color-scheme: dark) {
+            :root { --paper: #0F172A; --ink: #334155; }
+          }
+        </style></head><body><p>Theme test</p></body></html>"""
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "theme.html"
+            p.write_text(doc, encoding="utf-8")
+            res = _py(str(HTML_GATES), "--json", "--contrast-policy", "wcag22+apca", str(p))
+            self.assertEqual(res.returncode, 2)
+            rep = json.loads(res.stdout)["reports"][0]
+            self.assertEqual(rep["themes_checked"], ["light", "dark"])
+            self.assertTrue(any("dark" in e["gate"] for e in rep["errors"]))
+
+    def test_native_docx_tables_hyperlinks_alt_text_and_ledger(self) -> None:
+        doc_xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+                    xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+          <w:body>
+            <w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Title</w:t></w:r></w:p>
+            <w:p><w:pPr><w:pStyle w:val="Heading3"/></w:pPr><w:r><w:t>Skipped H2</w:t></w:r></w:p>
+            <w:p><w:r><w:t>Body text citing https://example.org/docx-ok</w:t></w:r></w:p>
+            <w:tbl>
+              <w:tr><w:tc><w:p><w:r><w:t>Item</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Count</w:t></w:r></w:p></w:tc></w:tr>
+              <w:tr><w:tc><w:p><w:r><w:t>A</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>10</w:t></w:r></w:p></w:tc></w:tr>
+              <w:tr><w:tc><w:p><w:r><w:t>B</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>20</w:t></w:r></w:p></w:tc></w:tr>
+              <w:tr><w:tc><w:p><w:r><w:t>Total</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>99</w:t></w:r></w:p></w:tc></w:tr>
+            </w:tbl>
+            <wp:docPr id="1" name="Chart 1"/>
+          </w:body>
+        </w:document>"""
+        rels_xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+          <Relationship Id="rId1" Target="https://example.org/docx-ok"/>
+        </Relationships>"""
+        with tempfile.TemporaryDirectory() as td:
+            dx = pathlib.Path(td) / "report.docx"
+            with zipfile.ZipFile(dx, "w") as zf:
+                zf.writestr("word/document.xml", doc_xml)
+                zf.writestr("word/_rels/document.xml.rels", rels_xml)
+
+            res = _py(str(REPORT_GATES), "--json", str(dx))
+            self.assertEqual(res.returncode, 2)  # Table math error (10+20 != 99)
+            rep = json.loads(res.stdout)["reports"][0]
+            self.assertIn("table_total_mismatch", {e["gate"] for e in rep["errors"]})
+            wgates = {w["gate"] for w in rep["warnings"]}
+            self.assertIn("docx_heading_skip", wgates)
+            self.assertIn("docx_missing_alt_text", wgates)
+
+            # Verify ledger extracts URL directly from DOCX
+            lp = pathlib.Path(td) / "ledger.json"
+            lp.write_text(json.dumps({"sources": [{"source_id": "s1", "canonical_url": "https://example.org/docx-ok"}]}), encoding="utf-8")
+            rl = _py(str(LEDGER_GATES), "--ledger", str(lp), "--json", str(dx))
+            self.assertEqual(rl.returncode, 0, rl.stdout)
+            self.assertEqual(json.loads(rl.stdout)["cited_urls_checked"], 1)
+
+    def test_live_check_wayback_crossref_and_cache(self) -> None:
+        calls: list[str] = []
+
+        def fake_fetch(url: str, method: str, timeout: float, headers: dict[str, str]) -> tuple[int, str, bytes]:
+            calls.append(f"{method}:{url}")
+            if url == "https://example.org/alive":
+                return 200, url, b""
+            if url == "https://example.org/rotted":
+                return 404, url, b""
+            if url == "https://example.org/fake":
+                return 404, url, b""
+            if "web.archive.org/cdx" in url and "rotted" in url:
+                return 200, url, json.dumps([["timestamp", "statuscode"], ["20240101000000", "200"]]).encode()
+            if "web.archive.org/cdx" in url and "fake" in url:
+                return 200, url, json.dumps([["timestamp", "statuscode"]]).encode()
+            if "api.crossref.org/works/10.1000%2Fok" in url:
+                return 200, url, json.dumps({"message": {"title": ["Valid Paper"]}}).encode()
+            if "api.crossref.org/works/10.1000%2Fbad" in url:
+                return 404, url, b""
+            return 0, url, b""
+
+        with tempfile.TemporaryDirectory() as td:
+            lp = pathlib.Path(td) / "ledger.json"
+            cp = pathlib.Path(td) / "cache.json"
+            rp = pathlib.Path(td) / "rep.md"
+            lp.write_text(
+                json.dumps(
+                    {
+                        "sources": [
+                            {"source_id": "s1", "canonical_url": "https://example.org/alive"},
+                            {"source_id": "s2", "canonical_url": "https://example.org/rotted"},
+                            {"source_id": "s3", "canonical_url": "https://example.org/fake"},
+                            {"source_id": "s4", "doi": "10.1000/ok"},
+                            {"source_id": "s5", "doi": "10.1000/bad"},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            rp.write_text(
+                "https://example.org/alive https://example.org/rotted https://example.org/fake 10.1000/ok 10.1000/bad\n",
+                encoding="utf-8",
+            )
+            r1 = vel.verify_ledger(lp, [rp], check_live=True, cache_path=cp, http_fetcher=fake_fetch)
+            self.assertEqual(r1["exit_code"], 1)
+            egates = {e["gate"] for e in r1["errors"]}
+            wgates = {w["gate"] for w in r1["warnings"]}
+            self.assertIn("live_url_hallucinated_or_404", egates)
+            self.assertIn("live_doi_not_found", egates)
+            self.assertIn("live_url_link_rot", wgates)
+
+            # Second run reuses cache (zero additional HTTP fetches!)
+            first_count = len(calls)
+            r2 = vel.verify_ledger(lp, [rp], check_live=True, cache_path=cp, http_fetcher=fake_fetch)
+            self.assertEqual(len(calls), first_count)
+            self.assertEqual(r2["exit_code"], 1)
 
 
 if __name__ == "__main__":

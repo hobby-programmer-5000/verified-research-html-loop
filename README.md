@@ -1,10 +1,16 @@
 # verified-research-html-loop
 
-> **Domain-agnostic, model-agnostic AI agent skill (v2.0.0) for cross-source deep research, immutable evidence-ledger grounding, `Decimal` arithmetic auditing, multilingual AI-slop/epistemic calibration, and WCAG 2.2 / SVG 2 / CSP3 self-verified reports across HTML, Markdown, JSON, PDF, and DOCX.**
+> **Domain-agnostic, model-agnostic AI agent skill (v2.1.0) for cross-source deep research, immutable evidence-ledger grounding (with optional cached live HTTP/Wayback/Crossref checks), `Decimal` arithmetic auditing, multilingual AI-slop/epistemic calibration, and WCAG 2.2 (+ APCA) / SVG 2 / CSP3 self-verified reports across HTML, Markdown, JSON, native DOCX, and PDF.**
 
 `verified-research-html-loop` automates multi-source deep research across any field and wraps deliverable production in a bounded, 5-iteration verification loop. Built on the [Agent Skills open specification](https://agentskills.io/specification) with progressive disclosure (`SKILL.md` + on-demand `references/` + zero-dependency Python 3.10+ `scripts/`), it operates **100% standalone** without model or plugin lock-in.
 
-## What's New in v2.0.0
+## What's New in v2.1.0
+
+- **Optional Live URL / Wayback / Crossref Verification (`scripts/verify_evidence_ledger.py --check-live`):** Adds opt-in cached HTTP verification, Wayback Machine CDX `link_rot` vs hallucinated-URL classification on `404`/`410`, Crossref REST DOI checks, and native DOCX/optional PDF locator extraction while preserving zero-network deterministic offline defaults.
+- **Light/Dark `@media` CSS Parsing, Pluggable APCA Policy & Live DOM BBox (`scripts/verify_html_gates.py` + `scripts/browser_bbox_probe.py`):** Separates base (`light`) and `@media (prefers-color-scheme: dark)` CSS tokens for independent contrast audits, adds `--contrast-policy wcag22|wcag22+apca`, and adds opt-in `--browser-bbox` for pixel-exact offline Chromium/Edge `getBBox()+getCTM()` confirmation.
+- **Native Stdlib DOCX & Auto-Detected PDF Gates (`scripts/verify_report_gates.py`):** Parses `.docx` OOXML (`zipfile` + XML) with zero external dependencies for table `Decimal` totals, hyperlinks, heading outline, and image alt-text; auto-detects `pypdf`/`PyPDF2` for `.pdf` with honest `skipped_tools` reporting.
+
+## Highlights from v2.0.0
 
 - **Upgraded HTML / CSS4 / WCAG 2.2 / SVG 2 Gate (`scripts/verify_html_gates.py`):**
   - **Bug Fixes & Batch Diagnostics:** Fixed the line-24 raw-string quote bug, replaced fail-fast single-assert crashes with full-document multi-defect collection (`--json` + distinct exit codes), and wired WCAG contrast verification directly into the gate (previously dead code).
@@ -40,11 +46,12 @@ python -X utf8 -B -m unittest discover -s tests -v
 
 ```text
 verified-research-html-loop/
-├── SKILL.md                              # Core deep-research & verification skill (v2.0.0)
+├── SKILL.md                              # Core deep-research & verification skill (v2.1.0)
 ├── scripts/
-│   ├── verify_html_gates.py              # AST security, CSP3, WCAG 2.2/CSS4, SVG 2 CTM/UAX#11 & link gate
-│   ├── verify_report_gates.py            # Multi-format (MD/HTML/JSON) Decimal math & multilingual slop gate
-│   └── verify_evidence_ledger.py         # URL/DOI provenance, temporal validity & Tier-1 conflict verifier
+│   ├── verify_html_gates.py              # AST security, CSP3, WCAG 2.2/APCA, light/dark CSS4, SVG 2 CTM/UAX#11 & link gate
+│   ├── browser_bbox_probe.py             # Optional offline Chromium/Edge DOM getBBox()+getCTM() probe
+│   ├── verify_report_gates.py            # Multi-format (MD/HTML/JSON/DOCX/PDF) Decimal math & multilingual slop gate
+│   └── verify_evidence_ledger.py         # URL/DOI provenance, temporal validity, Tier-1 conflicts & opt-in --check-live
 ├── references/
 │   ├── fact-check-and-provenance.md      # Evidence ledger schema, 2-pass entailment & conflict hierarchy
 │   ├── math-and-anti-slop.md             # Decimal math, multilingual slop density & calibrated uncertainty

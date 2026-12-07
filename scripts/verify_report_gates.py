@@ -20,10 +20,13 @@ import argparse
 from decimal import Decimal, InvalidOperation
 import html as html_lib
 import html.parser
+import importlib.util
 import json
 import pathlib
 import re
 import sys
+import xml.etree.ElementTree as ET
+import zipfile
 from typing import Any
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -383,24 +386,164 @@ def _audit_slop_and_epistemic(prose: str, label: str, strict_slop: bool) -> tupl
 
 
 # ---------------------------------------------------------------------------
+# 3B. Native Stdlib DOCX & Auto-Detected PDF Parsers
+# ---------------------------------------------------------------------------
+
+def _audit_docx(fp: pathlib.Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[list[list[str]]], str]:
+    """Zero-dependency OOXML (.docx) parser checking tables, hyperlinks, headings & image alt-text."""
+    errors: list[dict[str, Any]] = []
+    warnings: list[dict[str, Any]] = []
+    tables: list[list[list[str]]] = []
+    prose_parts: list[str] = []
+    label = fp.name
+
+    try:
+        zf = zipfile.ZipFile(fp)
+    except zipfile.BadZipFile as exc:
+        errors.append({"category": "format", "gate": "docx_invalid_zip", "message": f"{label}: invalid DOCX zip: {exc}"})
+        return errors, warnings, tables, ""
+
+    with zf:
+        rels: dict[str, str] = {}
+        if "word/_rels/document.xml.rels" in zf.namelist():
+            rels_root = ET.fromstring(zf.read("word/_rels/document.xml.rels"))
+            for rel in rels_root:
+                rid = rel.attrib.get("Id", "")
+                target = rel.attrib.get("Target", "")
+                if rid and target:
+                    rels[rid] = target
+                    if target.startswith(("http://", "https://")):
+                        if any(rd in target.lower() for rd in REDIRECT_DOMAINS):
+                            errors.append({"category": "format", "gate": "search_redirect_url", "message": f"{label}: unresolved search-proxy redirect in DOCX hyperlink: {target[:90]}"})
+                        if re.search(r"[\s<>\"']", target):
+                            errors.append({"category": "format", "gate": "unencoded_url_chars", "message": f"{label}: unencoded character in DOCX hyperlink: {target[:90]}"})
+
+        if "word/document.xml" not in zf.namelist():
+            errors.append({"category": "format", "gate": "docx_missing_document_xml", "message": f"{label}: missing word/document.xml"})
+            return errors, warnings, tables, ""
+
+        doc_root = ET.fromstring(zf.read("word/document.xml"))
+        headings: list[int] = []
+
+        def _text_of(el: ET.Element) -> str:
+            return "".join(ch.text for ch in el.iter() if ch.tag.endswith("}t") and ch.text)
+
+        # Inspect top-level body children (paragraphs & tables)
+        body = next((el for el in doc_root.iter() if el.tag.endswith("}body")), doc_root)
+        for child in body:
+            if child.tag.endswith("}p"):
+                # Detect Heading1..6 styles
+                for pstyle in child.iter():
+                    if pstyle.tag.endswith("}pStyle"):
+                        sval = next((v for k, v in pstyle.attrib.items() if k.endswith("}val") or k == "val"), "")
+                        hm = re.match(r"Heading(\d)$", sval, re.I)
+                        if hm:
+                            lvl = int(hm.group(1))
+                            if headings and lvl > headings[-1] + 1:
+                                warnings.append({"category": "format", "gate": "docx_heading_skip", "message": f"{label}: DOCX heading jumped H{headings[-1]} -> H{lvl}"})
+                            headings.append(lvl)
+                ptxt = _text_of(child).strip()
+                if ptxt:
+                    prose_parts.append(ptxt)
+            elif child.tag.endswith("}tbl"):
+                tbl_rows: list[list[str]] = []
+                for tr in child:
+                    if not tr.tag.endswith("}tr"):
+                        continue
+                    row_cells: list[str] = []
+                    for tc in tr:
+                        if tc.tag.endswith("}tc"):
+                            row_cells.append(_text_of(tc).strip())
+                    if row_cells:
+                        tbl_rows.append(row_cells)
+                if tbl_rows:
+                    tables.append(tbl_rows)
+
+        # Check embedded image alt-text (wp:docPr/@descr)
+        for el in doc_root.iter():
+            if el.tag.endswith("}docPr"):
+                descr = (el.attrib.get("descr") or "").strip()
+                name = (el.attrib.get("name") or "image").strip()
+                if not descr:
+                    warnings.append({"category": "format", "gate": "docx_missing_alt_text", "message": f"{label}: embedded object '{name}' is missing wp:docPr alt text (descr)"})
+
+    return errors, warnings, tables, "\n".join(prose_parts)
+
+
+def _audit_pdf(fp: pathlib.Path, skipped_tools: set[str]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[list[list[str]]], str]:
+    """Auto-detected PDF parser using pypdf/PyPDF2 when installed, else explicit skipped_tools."""
+    errors: list[dict[str, Any]] = []
+    warnings: list[dict[str, Any]] = []
+    label = fp.name
+    mod_name = "pypdf" if importlib.util.find_spec("pypdf") else ("PyPDF2" if importlib.util.find_spec("PyPDF2") else None)
+    if not mod_name:
+        skipped_tools.add("pypdf/PyPDF2")
+        warnings.append({"category": "format", "gate": "pdf_parser_missing", "message": f"{label}: install 'pypdf' to enable full PDF text & /URI annotation checks"})
+        return errors, warnings, [], ""
+
+    mod = __import__(mod_name)
+    try:
+        reader = mod.PdfReader(str(fp))
+    except Exception as exc:
+        errors.append({"category": "format", "gate": "pdf_parse", "message": f"{label}: {exc}"})
+        return errors, warnings, [], ""
+
+    pages_txt: list[str] = []
+    for pidx, pg in enumerate(reader.pages, 1):
+        ptxt = (pg.extract_text() or "").strip()
+        if not ptxt:
+            warnings.append({"category": "format", "gate": "pdf_empty_page", "message": f"{label}: page {pidx} has no extractable text"})
+        pages_txt.append(ptxt)
+        for annot_ref in pg.get("/Annots") or []:
+            try:
+                annot = annot_ref.get_object()
+                uri = (annot.get("/A") or {}).get("/URI")
+                if uri:
+                    u = str(uri)
+                    if any(rd in u.lower() for rd in REDIRECT_DOMAINS):
+                        errors.append({"category": "format", "gate": "search_redirect_url", "message": f"{label}: page {pidx} unresolved redirect URL: {u[:90]}"})
+                    if re.search(r"[\s<>\"']", u):
+                        errors.append({"category": "format", "gate": "unencoded_url_chars", "message": f"{label}: page {pidx} unencoded char in URL: {u[:90]}"})
+            except Exception:
+                pass
+    return errors, warnings, [], "\n".join(pages_txt)
+
+
+# ---------------------------------------------------------------------------
 # 4. Main Dispatcher
 # ---------------------------------------------------------------------------
 
 def audit_report(path: str, *, strict_slop: bool = False, no_pii: bool = False) -> dict[str, Any]:
     fp = pathlib.Path(path)
-    raw = fp.read_text(encoding="utf-8")
     ext = fp.suffix.lower()
     errors: list[dict[str, Any]] = []
     warnings: list[dict[str, Any]] = []
+    skipped_tools: set[str] = set()
     tables: list[list[list[str]]] = []
     prose = ""
+    raw = ""
+
+    if ext == ".docx":
+        d_err, d_warn, tables, prose = _audit_docx(fp)
+        errors.extend(d_err)
+        warnings.extend(d_warn)
+        raw = prose
+    elif ext == ".pdf":
+        p_err, p_warn, tables, prose = _audit_pdf(fp, skipped_tools)
+        errors.extend(p_err)
+        warnings.extend(p_warn)
+        raw = prose
+    else:
+        raw = fp.read_text(encoding="utf-8")
 
     # Common invisible Unicode & placeholder hygiene
     for m in INVISIBLE_UNICODE_RX.finditer(raw):
         ln = raw.count("\n", 0, m.start()) + 1
         errors.append({"category": "format", "gate": "invisible_unicode", "message": f"{fp.name}:L{ln}: invisible Unicode U+{ord(m.group(0)):04X}"})
 
-    if ext == ".json":
+    if ext in {".docx", ".pdf"}:
+        pass
+    elif ext == ".json":
         def _reject_const(c: str) -> Any:
             raise ValueError(f"Non-standard JSON constant disallowed: {c}")
 
@@ -468,6 +611,7 @@ def audit_report(path: str, *, strict_slop: bool = False, no_pii: bool = False) 
         "status": "PASS" if rc == 0 else "FAIL",
         "exit_code": rc,
         "tables_checked": len(tables),
+        "skipped_tools": sorted(skipped_tools),
         "slop_metrics": slop_metrics,
         "error_count": len(errors),
         "warning_count": len(warnings),
@@ -479,12 +623,12 @@ def audit_report(path: str, *, strict_slop: bool = False, no_pii: bool = False) 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         description=(
-            "Multi-format research report gate (Markdown, HTML, JSON): table Decimal arithmetic, "
+            "Multi-format research report gate (Markdown, HTML, JSON, DOCX, optional PDF): table Decimal arithmetic, "
             "citation/anchor integrity, multilingual AI-slop & calibrated uncertainty, and PII guard. "
             "Exit codes: 0=pass, 1=format/link/PII, 2=math, 3=slop(--strict-slop), 4=missing file."
         )
     )
-    p.add_argument("files", nargs="+", help="Report file(s) (.md, .html, .json) to verify.")
+    p.add_argument("files", nargs="+", help="Report file(s) (.md, .html, .json, .docx, .pdf) to verify.")
     p.add_argument("--strict-slop", action="store_true", help="Fail (exit 3) when AI-slop/weasel density exceeds threshold.")
     p.add_argument("--no-pii", action="store_true", help="Fail on personal emails, local user paths, or UUIDs.")
     p.add_argument("--json", action="store_true", help="Emit structured JSON to stdout.")
