@@ -26,6 +26,16 @@
   - Asserts 100% of cited report URLs and DOIs exist in `evidence_ledger.json`/`.jsonl` (preventing hallucinated links).
   - Flags recency laundering (`published_date` significantly newer than `data_period`), stale datasets (`--max-age-years`), and unsurfaced Tier-1 source conflicts.
 
+## Installation (Agent Skills Open Standard)
+
+Clone or copy this folder into any [Agent Skills](https://agentskills.io/specification)-compatible workspace or global skills directory (such as `.agents/skills/verified-research-html-loop/` for project-level use, or your agent's global skills/plugins directory):
+
+```bash
+git clone https://github.com/hobby-programmer-5000/verified-research-html-loop.git .agents/skills/verified-research-html-loop
+```
+
+> **Format Scope Note:** Despite its historical `-html-` slug, this skill supports **HTML** (default self-contained editorial output), **Markdown**, **JSON**, native stdlib **DOCX**, and auto-detected **PDF** (`pypdf`) deliverables. All core verification scripts require **Python 3.10+ standard library only**; live `--check-live` HTTP checks and `--browser-bbox` DOM probes are strictly opt-in.
+
 ## Quick Verification
 
 ```bash
