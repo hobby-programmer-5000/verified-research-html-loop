@@ -1,10 +1,16 @@
 # verified-research-html-loop
 
-> **Domain-agnostic, model-agnostic AI agent skill (v2.1.0) for cross-source deep research, immutable evidence-ledger grounding (with optional cached live HTTP/Wayback/Crossref checks), `Decimal` arithmetic auditing, multilingual AI-slop/epistemic calibration, and WCAG 2.2 (+ APCA) / SVG 2 / CSP3 self-verified reports across HTML, Markdown, JSON, native DOCX, and PDF.**
+> **Domain-agnostic, model-agnostic AI agent skill (v2.2.0) for cross-source deep research, immutable evidence-ledger grounding (with Gate A1–A5 provenance & optional cached live HTTP/Wayback/Crossref checks), `Decimal` arithmetic auditing, multilingual AI-slop/epistemic calibration, and WCAG 2.2 (+ APCA) / SVG 2 / CSP3 self-verified reports across HTML, Markdown, JSON, native DOCX, and PDF.**
 
 `verified-research-html-loop` automates multi-source deep research across any field and wraps deliverable production in a bounded, 5-iteration verification loop. Built on the [Agent Skills open specification](https://agentskills.io/specification) with progressive disclosure (`SKILL.md` + on-demand `references/` + zero-dependency Python 3.10+ `scripts/`), it operates **100% standalone** without model or plugin lock-in.
 
-## What's New in v2.1.0
+## What's New in v2.2.0
+
+- **2023–2026 Literature Frontiers (`references/literature_frontiers_2026.md`):** Verbatim-verified synthesis of 60 `cs.CL`/`cs.AI` arXiv papers covering `G-Cite` vs `P-Cite`, NLI vs multi-agent debate, `(coverage, risk)` abstention reporting, and judge self-family bias.
+- **Gate A1–A5 Provenance & Ledger Hardening (`scripts/verify_evidence_ledger.py`):** Enforces `trace_completeness`, `excerpt_scope=metadata_only`, `evidence_postdates_claim`, `evidence_language=translated`, and `--strict-provenance`; blocks leaked search-proxy redirects inside the ledger itself; fixes balanced-parenthesis URL extraction (e.g., Wikipedia links).
+- **CSS4 / SVG 2 / Multi-Format & CDP Bug Fixes:** Fixes SVG percentage/unit coordinates (`<text x="50%" y="50%">`), CSS4 `grad` angle parsing, nested `var(--a, var(--b, rgb(...)))` fallbacks, `content: "}"` CSS string block parsing, SVG `--contrast-policy wcag22+apca` parity, escaped `\|` Markdown cells, mid-table `Total` rows, double HTML unescaping, and RFC 6455 fragmented WebSocket CDP frames (`scripts/browser_bbox_probe.py`).
+
+## Highlights from v2.1.0
 
 - **Optional Live URL / Wayback / Crossref Verification (`scripts/verify_evidence_ledger.py --check-live`):** Adds opt-in cached HTTP verification, Wayback Machine CDX `link_rot` vs hallucinated-URL classification on `404`/`410`, Crossref REST DOI checks, and native DOCX/optional PDF locator extraction while preserving zero-network deterministic offline defaults.
 - **Light/Dark `@media` CSS Parsing, Pluggable APCA Policy & Live DOM BBox (`scripts/verify_html_gates.py` + `scripts/browser_bbox_probe.py`):** Separates base (`light`) and `@media (prefers-color-scheme: dark)` CSS tokens for independent contrast audits, adds `--contrast-policy wcag22|wcag22+apca`, and adds opt-in `--browser-bbox` for pixel-exact offline Chromium/Edge `getBBox()+getCTM()` confirmation.
@@ -56,16 +62,17 @@ python -X utf8 -B -m unittest discover -s tests -v
 
 ```text
 verified-research-html-loop/
-├── SKILL.md                              # Core deep-research & verification skill (v2.1.0)
+├── SKILL.md                              # Core deep-research & verification skill (v2.2.0)
 ├── scripts/
 │   ├── verify_html_gates.py              # AST security, CSP3, WCAG 2.2/APCA, light/dark CSS4, SVG 2 CTM/UAX#11 & link gate
 │   ├── browser_bbox_probe.py             # Optional offline Chromium/Edge DOM getBBox()+getCTM() probe
 │   ├── verify_report_gates.py            # Multi-format (MD/HTML/JSON/DOCX/PDF) Decimal math & multilingual slop gate
-│   └── verify_evidence_ledger.py         # URL/DOI provenance, temporal validity, Tier-1 conflicts & opt-in --check-live
+│   └── verify_evidence_ledger.py         # URL/DOI provenance (Gate A1-A5), temporal validity, Tier-1 conflicts & opt-in --check-live
 ├── references/
 │   ├── fact-check-and-provenance.md      # Evidence ledger schema, 2-pass entailment & conflict hierarchy
 │   ├── math-and-anti-slop.md             # Decimal math, multilingual slop density & calibrated uncertainty
-│   └── html-svg-multiformat-gates.md     # WCAG 2.2/APCA, CSP3, SVG 2 layout & non-HTML format checklists
+│   ├── html-svg-multiformat-gates.md     # WCAG 2.2/APCA, CSP3, SVG 2 layout & non-HTML format checklists
+│   └── literature_frontiers_2026.md      # Verbatim-verified 2023-2026 arXiv cross-analysis (60 cs.CL/cs.AI papers)
 ├── tests/
 │   └── test_research_gates.py            # Unit & integration test suite for all bundled scripts
 ├── CONTRIBUTORS.md                       # Human-AI role division

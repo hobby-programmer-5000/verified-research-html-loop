@@ -109,6 +109,19 @@ def _hsl_to_srgb(h_deg: float, s: float, l: float) -> tuple[int, int, int]:
     )
 
 
+def _parse_css_angle_deg(tok: str) -> float:
+    s = tok.strip().lower()
+    if s == "none":
+        return 0.0
+    if s.endswith("grad"):
+        return float(s[:-4]) * 0.9
+    if s.endswith("deg"):
+        return float(s[:-3])
+    if s.endswith("rad"):
+        return math.degrees(float(s[:-3]))
+    if s.endswith("turn"):
+        return float(s[:-4]) * 360.0
+    return float(s)
 def _parse_alpha(tok: str) -> float:
     tok = tok.strip()
     if tok.endswith("%"):
@@ -160,15 +173,7 @@ def parse_css_color(value: str) -> tuple[int, int, int, float] | None:
         if fn in {"hsl", "hsla"} and len(parts) in {3, 4}:
             if len(parts) == 4:
                 alpha = _parse_alpha(parts[3])
-            h_str = parts[0]
-            if h_str.endswith("deg"):
-                h_deg = float(h_str[:-3])
-            elif h_str.endswith("rad"):
-                h_deg = math.degrees(float(h_str[:-3]))
-            elif h_str.endswith("turn"):
-                h_deg = float(h_str[:-4]) * 360.0
-            else:
-                h_deg = float(h_str)
+            h_deg = _parse_css_angle_deg(parts[0])
             sat = float(parts[1].rstrip("%")) / 100.0
             lig = float(parts[2].rstrip("%")) / 100.0
             r, g, b = _hsl_to_srgb(h_deg, _clamp01(sat), _clamp01(lig))
@@ -182,15 +187,7 @@ def parse_css_color(value: str) -> tuple[int, int, int, float] | None:
         if fn == "oklch" and len(parts) == 3:
             L = float(parts[0][:-1]) / 100.0 if parts[0].endswith("%") else float(parts[0])
             C = float(parts[1][:-1]) * 0.004 if parts[1].endswith("%") else float(parts[1])
-            h_str = parts[2]
-            if h_str == "none":
-                h_deg = 0.0
-            elif h_str.endswith("rad"):
-                h_deg = math.degrees(float(h_str[:-3]))
-            elif h_str.endswith("turn"):
-                h_deg = float(h_str[:-4]) * 360.0
-            else:
-                h_deg = float(h_str.rstrip("deg"))
+            h_deg = _parse_css_angle_deg(parts[2])
             rad = math.radians(h_deg)
             r, g, b = _oklab_to_srgb(L, C * math.cos(rad), C * math.sin(rad))
             return (r, g, b, alpha)
@@ -268,17 +265,54 @@ def apca_lc(fg: str, bg: str) -> float:
 # ---------------------------------------------------------------------------
 
 def _resolve_var(val: str, tokens: dict[str, str], depth: int = 0) -> str:
+    """Resolve CSS var(--name[, fallback]) with balanced-paren parsing for nested var()/rgb()/oklch()."""
     if depth > 8 or "var(" not in val:
         return val.strip()
-
-    def repl(m: re.Match[str]) -> str:
-        name = m.group(1).strip()
-        fallback = (m.group(2) or "").strip()
+    out: list[str] = []
+    i = 0
+    n = len(val)
+    while i < n:
+        idx = val.find("var(", i)
+        if idx == -1:
+            out.append(val[i:])
+            break
+        out.append(val[i:idx])
+        j = idx + 4
+        pdepth = 1
+        while j < n and pdepth > 0:
+            if val[j] == "(":
+                pdepth += 1
+            elif val[j] == ")":
+                pdepth -= 1
+            j += 1
+        if pdepth != 0:
+            out.append(val[idx:])
+            break
+        inner = val[idx + 4 : j - 1].strip()
+        # Split on first top-level comma
+        c_pos = -1
+        cd = 0
+        for k, ch in enumerate(inner):
+            if ch == "(":
+                cd += 1
+            elif ch == ")":
+                cd -= 1
+            elif ch == "," and cd == 0:
+                c_pos = k
+                break
+        if c_pos != -1:
+            name = inner[:c_pos].strip()
+            fallback = inner[c_pos + 1 :].strip()
+        else:
+            name, fallback = inner, ""
         if name in tokens:
-            return _resolve_var(tokens[name], tokens, depth + 1)
-        return _resolve_var(fallback, tokens, depth + 1)
-
-    return re.sub(r"var\(\s*(--[A-Za-z0-9_-]+)\s*(?:,\s*([^)]+))?\)", repl, val).strip()
+            out.append(_resolve_var(tokens[name], tokens, depth + 1))
+        elif fallback:
+            out.append(_resolve_var(fallback, tokens, depth + 1))
+        else:
+            out.append(val[idx:j])
+        i = j
+    return "".join(out).strip()
 
 
 def _parse_style_decls(block: str) -> dict[str, str]:
@@ -296,22 +330,47 @@ def _parse_style_decls(block: str) -> dict[str, str]:
 
 
 def _split_css_blocks(css: str) -> list[tuple[str, str]]:
-    """Brace-stack CSS top-level block parser returning (header, body) pairs."""
+    """Brace-stack CSS top-level block parser ignoring quotes inside strings like content: '}'."""
     blocks: list[tuple[str, str]] = []
     i = 0
     n = len(css)
     buf_start = 0
     while i < n:
         ch = css[i]
+        if ch in ('"', "'"):
+            q = ch
+            i += 1
+            while i < n:
+                if css[i] == "\\":
+                    i += 2
+                    continue
+                if css[i] == q:
+                    i += 1
+                    break
+                i += 1
+            continue
         if ch == "{":
             header = css[buf_start:i].strip()
             depth = 1
             body_start = i + 1
             i += 1
             while i < n and depth > 0:
-                if css[i] == "{":
+                c = css[i]
+                if c in ('"', "'"):
+                    q = c
+                    i += 1
+                    while i < n:
+                        if css[i] == "\\":
+                            i += 2
+                            continue
+                        if css[i] == q:
+                            i += 1
+                            break
+                        i += 1
+                    continue
+                if c == "{":
                     depth += 1
-                elif css[i] == "}":
+                elif c == "}":
                     depth -= 1
                 i += 1
             body = css[body_start : i - 1].strip()
@@ -735,6 +794,44 @@ def _node_style_prop(node: _Node, prop: str, tokens: dict[str, str], css_rules: 
     return matched_val
 
 
+def _parse_svg_coord(raw: str | None, *, default: float, origin: float, span: float, font_size: float = 14.0) -> float:
+    """Parse SVG coordinate supporting plain numbers, px/pt/em/rem, and % of viewBox span."""
+    if not raw or not raw.strip():
+        return default
+    tok = re.split(r"[\s,]+", raw.strip())[0]
+    if not tok:
+        return default
+    s = tok.lower()
+    try:
+        if s.endswith("%"):
+            return origin + (float(s[:-1]) / 100.0) * span
+        if s.endswith("px"):
+            return float(s[:-2])
+        if s.endswith("pt"):
+            return float(s[:-2]) * (96.0 / 72.0)
+        if s.endswith("rem"):
+            return float(s[:-3]) * 16.0
+        if s.endswith("em"):
+            return float(s[:-2]) * font_size
+        return float(s)
+    except ValueError:
+        return default
+
+
+def _extract_bg_color_token(bg_raw: str) -> str:
+    """Extract a CSS color token from background shorthand (supports #hex, rgb/hsl/oklab/oklch, named)."""
+    s = bg_raw.strip()
+    if parse_css_color(s) is not None:
+        return s
+    m = re.search(r"(?:rgba?|hsla?|oklab|oklch)\([^)]+\)", s, re.I)
+    if m and parse_css_color(m.group(0)) is not None:
+        return m.group(0)
+    for tok in s.split():
+        if parse_css_color(tok) is not None:
+            return tok
+    return s
+
+
 def _audit_svg(
     svg_node: _Node,
     idx: int,
@@ -743,6 +840,7 @@ def _audit_svg(
     paper_bg: str,
     level: str,
     check_overlaps: bool,
+    contrast_policy: str = "wcag22",
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     errors: list[dict[str, Any]] = []
     warnings: list[dict[str, Any]] = []
@@ -816,8 +914,8 @@ def _audit_svg(
                     pass
 
         if node.tag == "text":
-            base_x = float(re.split(r"[\s,]+", node.attrs.get("x", "0").strip())[0] or 0)
-            base_y = float(re.split(r"[\s,]+", node.attrs.get("y", "0").strip())[0] or 0)
+            base_x = _parse_svg_coord(node.attrs.get("x"), default=0.0, origin=min_x, span=w, font_size=cur_fs)
+            base_y = _parse_svg_coord(node.attrs.get("y"), default=0.0, origin=min_y, span=h, font_size=cur_fs)
 
             # Build per-line chunks from direct text and <tspan> children
             chunks: list[tuple[str, float, float, float, str, str, str, str | None]] = []
@@ -835,9 +933,9 @@ def _audit_svg(
                 t_base = (_node_style_prop(child, "dominant-baseline", tokens, css_rules) or cur_base).lower()
                 t_fill = _node_style_prop(child, "fill", tokens, css_rules) or cur_fill
                 if "x" in child.attrs and child.attrs["x"].strip():
-                    cur_tx = float(re.split(r"[\s,]+", child.attrs["x"].strip())[0])
+                    cur_tx = _parse_svg_coord(child.attrs["x"], default=cur_tx, origin=min_x, span=w, font_size=t_fs)
                 if "y" in child.attrs and child.attrs["y"].strip():
-                    cur_ty = float(re.split(r"[\s,]+", child.attrs["y"].strip())[0])
+                    cur_ty = _parse_svg_coord(child.attrs["y"], default=cur_ty, origin=min_y, span=h, font_size=t_fs)
                 if "dx" in child.attrs and child.attrs["dx"].strip():
                     cur_tx += _parse_px_size(child.attrs["dx"], t_fs)
                 if "dy" in child.attrs and child.attrs["dy"].strip():
@@ -910,18 +1008,19 @@ def _audit_svg(
                         if rx0 <= cx <= rx1 and ry0 <= cy <= ry1:
                             local_bg = rfill
                     try:
-                        cr = contrast_ratio(t_fill, local_bg)
                         large = _is_large_text(t_fs, t_fw)
-                        req = (4.5 if large else 7.0) if level == "aaa" else (3.0 if large else 4.5)
-                        if cr < req:
+                        ok, cr, lc, reason = _check_contrast_policy(
+                            t_fill, local_bg, large=large, level=level, policy=contrast_policy
+                        )
+                        if not ok:
+                            svg_gate = f"svg_wcag_{level}" if contrast_policy == "wcag22" else f"svg_{contrast_policy}_{level}"
                             errors.append(
                                 {
                                     "category": "contrast",
-                                    "gate": f"svg_wcag_{level}",
+                                    "gate": svg_gate,
                                     "line": node.line,
                                     "message": (
-                                        f"SVG{idx} text '{txt[:40]}' fill {t_fill} on {local_bg} = {cr:.2f}:1 "
-                                        f"(< {req:.1f}:1 WCAG {level.upper()}; APCA Lc={apca_lc(t_fill, local_bg)})"
+                                        f"SVG{idx} text '{txt[:40]}' fill {t_fill} on {local_bg} = {cr:.2f}:1 ({reason})"
                                     ),
                                 }
                             )
@@ -1084,7 +1183,7 @@ def audit_html_file(
             bg_raw = _resolve_var(decls.get("background-color", decls.get("background", "")), t_map)
             if not (fg_raw and bg_raw):
                 continue
-            bg_tok = bg_raw.split()[0] if bg_raw.startswith("#") else bg_raw
+            bg_tok = _extract_bg_color_token(bg_raw)
             fg_c = parse_css_color(fg_raw)
             bg_c = parse_css_color(bg_tok)
             if fg_c and bg_c and bg_c[3] >= 0.8:
@@ -1112,7 +1211,9 @@ def audit_html_file(
 
     # 5. SVG 2 Bounds, Contrast & Overlap Checks (+ optional live browser DOM getBBox probe)
     for idx, svg_node in enumerate(parser.svgs, 1):
-        s_err, s_warn = _audit_svg(svg_node, idx, tokens, css_rules, paper_bg, level, check_overlaps)
+        s_err, s_warn = _audit_svg(
+            svg_node, idx, tokens, css_rules, paper_bg, level, check_overlaps, contrast_policy=contrast_policy
+        )
         errors.extend(s_err)
         warnings.extend(s_warn)
 
@@ -1316,11 +1417,15 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     reports: list[dict[str, Any]] = []
     worst_rc = 0
+    def _rc_rank(code: int) -> int:
+        return {0: 0, 3: 1, 2: 2, 1: 3, 4: 4}.get(code, 4)
+
     for f in args.files:
         fp = pathlib.Path(f)
         if not fp.exists():
             reports.append({"file": f, "status": "ERROR", "exit_code": 4, "errors": [{"gate": "file_exists", "message": "File not found"}]})
-            worst_rc = max(worst_rc, 4)
+            if _rc_rank(4) > _rc_rank(worst_rc):
+                worst_rc = 4
             continue
         rep = audit_html_file(
             str(fp),
@@ -1333,8 +1438,8 @@ def main(argv: list[str] | None = None) -> int:
             no_pii=args.no_pii,
         )
         reports.append(rep)
-        if rep["exit_code"] != 0:
-            worst_rc = rep["exit_code"] if worst_rc == 0 else min(worst_rc, rep["exit_code"])
+        if _rc_rank(rep["exit_code"]) > _rc_rank(worst_rc):
+            worst_rc = rep["exit_code"]
 
     if args.json:
         print(json.dumps({"status": "PASS" if worst_rc == 0 else "FAIL", "exit_code": worst_rc, "reports": reports}, indent=2, ensure_ascii=False))

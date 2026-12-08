@@ -115,12 +115,17 @@ def _verify_tables(tables: list[list[list[str]]], source_label: str) -> tuple[li
             continue
         header = rows[0]
         data_rows = rows[1:]
-        # Check for Total/Sum footer row
-        last_row = data_rows[-1]
-        if last_row and TOTAL_ROW_RX.search(last_row[0].strip()):
-            body_rows = data_rows[:-1]
-            for col in range(1, min(len(header), len(last_row))):
-                parsed_total = _parse_decimal_cell(last_row[col])
+        # Scan all Total/Sum/합계 rows (not just data_rows[-1], so trailing footnote rows don't skip math checks)
+        segment_start = 0
+        for r_idx, row in enumerate(data_rows):
+            if not row or not TOTAL_ROW_RX.search(row[0].strip()):
+                continue
+            body_rows = data_rows[segment_start:r_idx]
+            segment_start = r_idx + 1
+            if not body_rows:
+                continue
+            for col in range(1, min(len(header), len(row))):
+                parsed_total = _parse_decimal_cell(row[col])
                 if parsed_total is None:
                     continue
                 rep_val, rep_pct, dec_places = parsed_total
@@ -152,8 +157,8 @@ def _verify_tables(tables: list[list[list[str]]], source_label: str) -> tuple[li
                             }
                         )
             # Also check 100% composition if Total is a percentage
-            for col in range(1, min(len(header), len(last_row))):
-                pt = _parse_decimal_cell(last_row[col])
+            for col in range(1, min(len(header), len(row))):
+                pt = _parse_decimal_cell(row[col])
                 if pt and pt[1] and Decimal("95") <= pt[0] <= Decimal("105") and abs(pt[0] - Decimal("100")) > Decimal("0.5"):
                     warnings.append(
                         {
@@ -273,9 +278,11 @@ def _audit_markdown(text: str, label: str) -> tuple[list[dict[str, Any]], list[d
                 r = r.strip()
                 if r.startswith("|"):
                     r = r[1:]
-                if r.endswith("|"):
+                if r.endswith("|") and not r.endswith("\\|"):
                     r = r[:-1]
-                return [c.strip() for c in r.split("|")]
+                # Split on unescaped '|' only so \| inside math/regex cells stays intact
+                parts = re.split(r"(?<!\\)\|", r)
+                return [c.replace("\\|", "|").strip() for c in parts]
 
             hdr = split_row(ln)
             sep = split_row(lines[i + 1])
@@ -552,23 +559,34 @@ def audit_report(path: str, *, strict_slop: bool = False, no_pii: bool = False) 
         except Exception as exc:
             errors.append({"category": "format", "gate": "json_strict", "message": f"{fp.name}: {exc}"})
             obj = None
-        if isinstance(obj, dict) and isinstance(obj.get("claims"), list) and isinstance(obj.get("sources"), list):
-            src_ids = {s.get("id") or s.get("source_id") for s in obj["sources"] if isinstance(s, dict)}
-            for idx, cl in enumerate(obj["claims"], 1):
-                if not isinstance(cl, dict):
-                    continue
-                for sid in cl.get("source_ids", []):
-                    if sid not in src_ids:
-                        errors.append(
-                            {"category": "format", "gate": "json_missing_source_id", "message": f"{fp.name}: claim #{idx} references unknown source_id '{sid}'"}
-                        )
+        if isinstance(obj, dict):
+            # Gate D6 (arXiv:2510.13898): flag judge-generator family overlap if declared in JSON audit metadata
+            if obj.get("judge_family_overlap") is True:
+                warnings.append(
+                    {
+                        "category": "format",
+                        "gate": "judge_family_overlap",
+                        "message": f"{fp.name}: evaluator and generator share a model family (judge_family_overlap=true); cross-check with independent model or human anchor",
+                    }
+                )
+            if isinstance(obj.get("claims"), list) and isinstance(obj.get("sources"), list):
+                src_ids = {s.get("id") or s.get("source_id") for s in obj["sources"] if isinstance(s, dict)}
+                for idx, cl in enumerate(obj["claims"], 1):
+                    if not isinstance(cl, dict):
+                        continue
+                    for sid in cl.get("source_ids", []):
+                        if sid not in src_ids:
+                            errors.append(
+                                {"category": "format", "gate": "json_missing_source_id", "message": f"{fp.name}: claim #{idx} references unknown source_id '{sid}'"}
+                            )
         prose = ""
     elif ext in {".html", ".htm"}:
         p = _HTMLTableAndProseParser()
         p.feed(raw)
         p.close()
         tables = p.tables
-        prose = html_lib.unescape("\n".join(p.prose_parts))
+        # _HTMLTableAndProseParser already sets convert_charrefs=True; avoid double-unescaping literal entities
+        prose = "\n".join(p.prose_parts)
     else:
         m_err, m_warn, tables, prose = _audit_markdown(raw, fp.name)
         errors.extend(m_err)
@@ -639,16 +657,21 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     reports: list[dict[str, Any]] = []
     worst_rc = 0
+    def _rc_rank(code: int) -> int:
+        # Preserve priority: missing-file(4) > format(1) > math(2) > slop(3) > pass(0)
+        return {0: 0, 3: 1, 2: 2, 1: 3, 4: 4}.get(code, 4)
+
     for f in args.files:
         fp = pathlib.Path(f)
         if not fp.exists():
             reports.append({"file": f, "status": "ERROR", "exit_code": 4, "errors": [{"gate": "file_exists", "message": "File not found"}]})
-            worst_rc = max(worst_rc, 4)
+            if _rc_rank(4) > _rc_rank(worst_rc):
+                worst_rc = 4
             continue
         rep = audit_report(str(fp), strict_slop=args.strict_slop, no_pii=args.no_pii)
         reports.append(rep)
-        if rep["exit_code"] != 0:
-            worst_rc = rep["exit_code"] if worst_rc == 0 else min(worst_rc, rep["exit_code"])
+        if _rc_rank(rep["exit_code"]) > _rc_rank(worst_rc):
+            worst_rc = rep["exit_code"]
 
     if args.json:
         print(json.dumps({"status": "PASS" if worst_rc == 0 else "FAIL", "exit_code": worst_rc, "reports": reports}, indent=2, ensure_ascii=False))

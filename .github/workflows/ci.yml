@@ -32,4 +32,4 @@ jobs:
         run: python -X utf8 -B -m unittest discover -s tests -v
 
       - name: Verify Markdown docs with report and strict anti-slop gates
-        run: python -X utf8 -B scripts/verify_report_gates.py --strict-slop --no-pii SKILL.md README.md CONTRIBUTORS.md references/fact-check-and-provenance.md references/math-and-anti-slop.md references/html-svg-multiformat-gates.md
+        run: python -X utf8 -B scripts/verify_report_gates.py --strict-slop --no-pii SKILL.md README.md CONTRIBUTORS.md references/fact-check-and-provenance.md references/math-and-anti-slop.md references/html-svg-multiformat-gates.md references/literature_frontiers_2026.md

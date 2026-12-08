@@ -121,10 +121,9 @@ class _MinimalCDPWebSocket:
         out, self._buf = self._buf[:n], self._buf[n:]
         return out
 
-    def _send_text(self, text: str) -> None:
-        payload = text.encode("utf-8")
+    def _send_frame(self, opcode: int, payload: bytes) -> None:
         mask = os.urandom(4)
-        header = bytearray([0x81])
+        header = bytearray([0x80 | (opcode & 0x0F)])
         length = len(payload)
         if length < 126:
             header.append(0x80 | length)
@@ -138,8 +137,12 @@ class _MinimalCDPWebSocket:
         masked = bytes(b ^ mask[i % 4] for i, b in enumerate(payload))
         self.sock.sendall(bytes(header) + masked)
 
-    def _recv_frame(self) -> tuple[int, bytes]:
+    def _send_text(self, text: str) -> None:
+        self._send_frame(0x1, text.encode("utf-8"))
+
+    def _recv_frame(self) -> tuple[bool, int, bytes]:
         b1, b2 = self._recv_exact(2)
+        fin = bool(b1 & 0x80)
         opcode = b1 & 0x0F
         masked = bool(b2 & 0x80)
         length = b2 & 0x7F
@@ -151,24 +154,38 @@ class _MinimalCDPWebSocket:
         data = self._recv_exact(length)
         if masked:
             data = bytes(b ^ mask[i % 4] for i, b in enumerate(data))
-        return opcode, data
+        return fin, opcode, data
 
     def call(self, method: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
         self._msg_id += 1
         cid = self._msg_id
         self._send_text(json.dumps({"id": cid, "method": method, "params": params or {}}))
+        fragments: list[bytes] = []
+        in_text_msg = False
         while True:
-            op, data = self._recv_frame()
+            fin, op, data = self._recv_frame()
             if op == 0x8:
                 raise RuntimeError("WS closed by peer")
             if op == 0x9:
-                # Ignore ping
+                # RFC 6455: reply to Ping with Pong carrying identical payload
+                self._send_frame(0xA, data)
                 continue
-            if op != 0x1:
+            if op == 0xA:
                 continue
-            msg = json.loads(data.decode("utf-8", errors="replace"))
-            if msg.get("id") == cid:
-                return msg
+            if op == 0x1:
+                fragments = [data]
+                in_text_msg = True
+            elif op == 0x0 and in_text_msg:
+                fragments.append(data)
+            else:
+                continue
+            if fin and in_text_msg:
+                full_data = b"".join(fragments)
+                fragments = []
+                in_text_msg = False
+                msg = json.loads(full_data.decode("utf-8", errors="replace"))
+                if msg.get("id") == cid:
+                    return msg
 
     def close(self) -> None:
         try:

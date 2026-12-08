@@ -325,6 +325,86 @@ Observers note adoption is dramatically transforming everything.
             self.assertEqual(len(calls), first_count)
             self.assertEqual(r2["exit_code"], 1)
 
+    def test_v22_regressions_svg_pct_nested_var_css_strings_and_grad(self) -> None:
+        # Angle grad support (100grad == 90deg)
+        self.assertIsNotNone(vhg.parse_css_color("oklch(0.3 0.05 100grad)"))
+        self.assertIsNotNone(vhg.parse_css_color("hsl(200grad 50% 40%)"))
+        # Nested var() with rgb() fallback
+        resolved = vhg._resolve_var("var(--missing, var(--also-missing, rgb(15, 23, 42)))", {})
+        self.assertEqual(resolved, "rgb(15, 23, 42)")
+        self.assertEqual(vhg.parse_css_color(resolved), (15, 23, 42, 1.0))
+
+        # SVG percentage coordinates + CSS content: "}" + rgb() background shorthand must not crash or corrupt
+        doc = """<!doctype html><html><head><style>
+          .icon::after { content: "}"; }
+          :root { --paper: #FFFFFF; --ink: #111827; }
+          .card { color: var(--missing, rgb(15, 23, 42)); background: rgb(255, 255, 255) no-repeat; }
+        </style></head><body>
+          <svg viewBox="0 0 200 100">
+            <rect x="0" y="0" width="200" height="100" fill="#FFFFFF" />
+            <text x="50%" y="50%" text-anchor="middle" font-size="14" fill="#111827">Centered</text>
+          </svg>
+        </body></html>"""
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "v22.html"
+            p.write_text(doc, encoding="utf-8")
+            rep = vhg.audit_html_file(str(p), contrast_policy="wcag22+apca")
+            self.assertEqual(rep["exit_code"], 0, rep)
+
+    def test_v22_report_escaped_pipe_subtotal_and_ledger_provenance(self) -> None:
+        md = """# Metrics
+
+| Metric | Expr | Value |
+| :--- | :--- | ---: |
+| A | `x \\| y` | 10 |
+| B | `a \\| b` | 20 |
+| Total | sum | 99 |
+| Note | footnote row after total | — |
+"""
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "t.md"
+            p.write_text(md, encoding="utf-8")
+            res = _py(str(REPORT_GATES), "--json", str(p))
+            self.assertEqual(res.returncode, 2, res.stdout)
+            gates = {e["gate"] for e in json.loads(res.stdout)["reports"][0]["errors"]}
+            self.assertIn("table_total_mismatch", gates)
+            self.assertNotIn("md_table_columns", gates)
+
+            # Gate A1-A5 provenance checks + Wikipedia paren URL + redirect rejection in ledger
+            lp = pathlib.Path(td) / "ledger.json"
+            rp = pathlib.Path(td) / "ref.md"
+            lp.write_text(
+                json.dumps(
+                    {
+                        "sources": [
+                            {
+                                "source_id": "s-wiki",
+                                "canonical_url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+                                "trace_completeness": "vendor_filtered",
+                                "excerpt_scope": "metadata_only",
+                                "evidence_language": "translated",
+                                "claim_date": "2024",
+                                "published_date": "2026",
+                            },
+                            {
+                                "source_id": "s-redir",
+                                "canonical_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/leak",
+                            },
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            rp.write_text("[Py](https://en.wikipedia.org/wiki/Python_(programming_language))\n", encoding="utf-8")
+            r = vel.verify_ledger(lp, [rp], strict_provenance=True)
+            self.assertEqual(r["exit_code"], 1)
+            self.assertIn("ledger_redirect_url", {e["gate"] for e in r["errors"]})
+            wg = {w["gate"] for w in r["warnings"]}
+            self.assertIn("vendor_filtered_trace", wg)
+            self.assertIn("metadata_only_citation", wg)
+            self.assertIn("translated_evidence_unverified", wg)
+            self.assertIn("evidence_postdates_claim", wg)
+
 
 if __name__ == "__main__":
     unittest.main()

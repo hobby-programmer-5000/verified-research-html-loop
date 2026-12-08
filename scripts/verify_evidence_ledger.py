@@ -33,9 +33,16 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-URL_RX = re.compile(r"https?://[^\s\"'<>)\]]+")
+URL_RX = re.compile(r"https?://(?:[^\s\"'<>)\]]+|\([^\s\"'<>()]*\))+")
 DOI_RX = re.compile(r"\b(10\.\d{4,9}/[^\s\"'<>)\],;]+)", re.I)
 YEAR_RX = re.compile(r"\b(19\d{2}|20\d{2})\b")
+REDIRECT_DOMAINS = (
+    "vertexaisearch.cloud.google.com/grounding-api-redirect",
+    "google.com/url?",
+    "www.google.com/url?",
+    "bing.com/ck/a",
+)
+VALID_TRACE_COMPLETENESS = frozenset({"full", "vendor_filtered", "unknown"})
 
 XML_NS_BOILERPLATE = frozenset(
     {
@@ -49,7 +56,11 @@ XML_NS_BOILERPLATE = frozenset(
 
 
 def _norm_url(u: str) -> str:
-    return u.strip().rstrip(".,;:").rstrip("/")
+    s = u.strip().rstrip(".,;:")
+    # Strip unbalanced trailing ')' from markdown links like [x](https://en.wikipedia.org/wiki/A_(B))
+    while s.endswith(")") and s.count(")") > s.count("("):
+        s = s[:-1]
+    return s.rstrip("/")
 
 
 def _load_ledger(path: pathlib.Path) -> list[dict[str, Any]]:
@@ -230,6 +241,7 @@ def verify_ledger(
     *,
     max_age_years: int | None = None,
     ref_year: int | None = None,
+    strict_provenance: bool = False,
     check_live: bool = False,
     check_wayback: bool = True,
     live_timeout: float = 6.0,
@@ -256,9 +268,27 @@ def verify_ledger(
         resolved = entry.get("final_resolved_url")
         doi = entry.get("doi")
         if url:
-            ledger_urls.add(_norm_url(str(url)))
+            u_norm = _norm_url(str(url))
+            ledger_urls.add(u_norm)
+            if any(rd in u_norm.lower() for rd in REDIRECT_DOMAINS):
+                errors.append(
+                    {
+                        "category": "grounding",
+                        "gate": "ledger_redirect_url",
+                        "message": f"Ledger {sid}: unresolved search-proxy redirect URL stored in ledger: {u_norm[:100]}",
+                    }
+                )
         if resolved:
-            ledger_urls.add(_norm_url(str(resolved)))
+            r_norm = _norm_url(str(resolved))
+            ledger_urls.add(r_norm)
+            if any(rd in r_norm.lower() for rd in REDIRECT_DOMAINS):
+                errors.append(
+                    {
+                        "category": "grounding",
+                        "gate": "ledger_redirect_url",
+                        "message": f"Ledger {sid}: unresolved search-proxy redirect in final_resolved_url: {r_norm[:100]}",
+                    }
+                )
         if doi:
             d_clean = str(doi).strip().lower().rstrip(".")
             ledger_dois.add(d_clean)
@@ -268,6 +298,7 @@ def verify_ledger(
 
         data_yr = _extract_year(entry.get("data_period"))
         pub_yr = _extract_year(entry.get("published_date"))
+        claim_yr = _extract_year(entry.get("claim_date"))
         if data_yr and pub_yr and (pub_yr - data_yr) >= 2:
             warnings.append(
                 {
@@ -276,12 +307,66 @@ def verify_ledger(
                     "message": f"Ledger {sid}: published_date ({pub_yr}) is {pub_yr - data_yr}y newer than data_period ({data_yr}); cite underlying data_period in prose",
                 }
             )
+        if claim_yr and pub_yr and pub_yr > claim_yr:
+            warnings.append(
+                {
+                    "category": "temporal",
+                    "gate": "evidence_postdates_claim",
+                    "message": f"Ledger {sid}: evidence published_date ({pub_yr}) postdates claim_date ({claim_yr}); verify temporal validity",
+                }
+            )
         if max_age_years is not None and data_yr and (cur_year - data_yr) > max_age_years and not entry.get("historical_baseline"):
             errors.append(
                 {
                     "category": "temporal",
                     "gate": "stale_data_period",
                     "message": f"Ledger {sid}: data_period {data_yr} exceeds max_age_years={max_age_years} relative to {cur_year} (set historical_baseline=true if intentional)",
+                }
+            )
+
+        # Gate A1–A5 literature provenance checks (arXiv:2508.00838, 2405.02228, 2406.19415)
+        tc = entry.get("trace_completeness")
+        if tc is not None:
+            tc_s = str(tc).strip().lower()
+            if tc_s not in VALID_TRACE_COMPLETENESS:
+                warnings.append(
+                    {
+                        "category": "grounding",
+                        "gate": "invalid_trace_completeness",
+                        "message": f"Ledger {sid}: trace_completeness={tc!r} not in {sorted(VALID_TRACE_COMPLETENESS)}",
+                    }
+                )
+            elif tc_s == "vendor_filtered":
+                warnings.append(
+                    {
+                        "category": "grounding",
+                        "gate": "vendor_filtered_trace",
+                        "message": f"Ledger {sid}: retrieval trace is vendor_filtered; verify coverage against full primary text",
+                    }
+                )
+        excerpt = (entry.get("verbatim_excerpt") or entry.get("excerpt") or "").strip()
+        if str(entry.get("excerpt_scope", "")).strip().lower() == "metadata_only":
+            warnings.append(
+                {
+                    "category": "grounding",
+                    "gate": "metadata_only_citation",
+                    "message": f"Ledger {sid}: metadata-only citation must be downgraded to PARTIALLY_SUPPORTED until body text is verified",
+                }
+            )
+        elif strict_provenance and not excerpt:
+            warnings.append(
+                {
+                    "category": "grounding",
+                    "gate": "missing_verbatim_excerpt",
+                    "message": f"Ledger {sid}: missing body-text verbatim_excerpt under --strict-provenance",
+                }
+            )
+        if str(entry.get("evidence_language", "")).strip().lower() == "translated" and not entry.get("native_verified"):
+            warnings.append(
+                {
+                    "category": "grounding",
+                    "gate": "translated_evidence_unverified",
+                    "message": f"Ledger {sid}: translated low-resource evidence without native_verified=true should not be promoted to ENTAILED",
                 }
             )
 
@@ -412,6 +497,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("reports", nargs="+", help="Report file(s) (.html, .md, .json, .docx, .pdf).")
     p.add_argument("--max-age-years", type=int, help="Optional maximum allowed data_period age in years.")
     p.add_argument("--ref-year", type=int, help="Reference year for age calculations (default: current year).")
+    p.add_argument("--strict-provenance", action="store_true", help="Warn on ledger entries missing body-text verbatim_excerpt.")
     p.add_argument("--check-live", action="store_true", help="Enable live HTTP/Wayback/Crossref verification (opt-in).")
     p.add_argument("--no-wayback", action="store_true", help="Skip Wayback Machine CDX lookup on 404/410 during --check-live.")
     p.add_argument("--timeout", type=float, default=6.0, help="Per-request live HTTP timeout in seconds (default: 6).")
@@ -436,6 +522,7 @@ def main(argv: list[str] | None = None) -> int:
         rps,
         max_age_years=args.max_age_years,
         ref_year=args.ref_year,
+        strict_provenance=args.strict_provenance,
         check_live=args.check_live,
         check_wayback=not args.no_wayback,
         live_timeout=args.timeout,
