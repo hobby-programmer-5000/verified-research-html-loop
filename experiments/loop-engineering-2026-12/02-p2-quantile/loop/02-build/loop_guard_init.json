@@ -1,0 +1,7 @@
+{
+  "status": "INITIALIZED",
+  "exit_code": 0,
+  "state_file": ".loop-engineering/loop_guard.json",
+  "max_iterations": 5,
+  "locked_test_files": 2
+}

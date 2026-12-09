@@ -1,0 +1,39 @@
+## run2 iter1
+[PASS] Grounded 3 URL(s) and 0 DOI(s) against 4 ledger record(s), excerpts=31 verified in 4 local cop(ies) (0 warning(s)).
+A_exit=0
+[PASS] brief.html (html): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] spec.md (md): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] evidence_ledger.json (json): 0 table(s), math, citations & hygiene verified (0 warning(s)).
+B_exit=0
+[PASS] brief.html: Static security, 0 SVG(s), WCAG AAA, min WCAG ratio 11.28:1, links & hygiene verified (0 warning(s)).
+C_exit=0
+## run2 iter1 Gate D: 1 defect: 'items used have same values in both UCD versions' was supported only by sample lines in run1. Fixed: probe compares all 118 jamo decompositions (0 mismatches); brief sentence narrowed to that scope.
+## run2 iter2
+[PASS] Grounded 3 URL(s) and 0 DOI(s) against 4 ledger record(s), excerpts=32 verified in 4 local cop(ies) (0 warning(s)).
+A_exit=0
+[PASS] brief.html (html): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] spec.md (md): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] evidence_ledger.json (json): 0 table(s), math, citations & hygiene verified (0 warning(s)).
+B_exit=0
+[PASS] brief.html: Static security, 0 SVG(s), WCAG AAA, min WCAG ratio 11.28:1, links & hygiene verified (0 warning(s)).
+C_exit=0
+Gate D iter2: 12 brief claims checked against ledger excerpts (31+1 machine-verified verbatim): all ENTAILED; 0 CONTRADICTED; core spec 3.12 prose remains unread (network), disclosed in limits.
+
+# research run 2 (after back-edge perf -> research)
+## iteration 1
+### Gate A (with --check-live)
+[WARN][live_url_http_error] Live URL check returned status=403: https://github.com/python/cpython/blob/main/Modules/unicodedata.c
+[WARN][live_url_http_error] Live URL check returned status=403: https://github.com/unicode-org/unicodetools/blob/main/unicodetools/data/ucd/dev/NormalizationTest.tx
+[WARN][live_url_http_error] Live URL check returned status=403: https://github.com/unicode-org/unicodetools/blob/main/unicodetools/data/ucd/dev/UnicodeData.txt
+[WARN][live_url_unreachable] Live URL check returned status=0: https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3
+[PASS] Grounded 4 URL(s) and 0 DOI(s) against 5 ledger record(s), live=4 URLs/0 DOIs, excerpts=38 verified in 5 local cop(ies) (4 warning(s)).
+gateA_exit=0
+### Gate B
+[PASS] brief.html (html): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] spec.md (md): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit=0
+### Gate C
+[PASS] brief.html: Static security, 0 SVG(s), WCAG AAA, min WCAG ratio 11.28:1, links & hygiene verified (0 warning(s)).
+gateC_exit=0
+### Gate D (iteration 1): 0 defects. New claims checked against src-5 excerpts: LIndex = SIndex div NCount; SBase/LBase/LCount/VCount/TCount/NCount/SCount values; version note (18.0.0 text vs UCD 15.1.0 / test data 19.0.0).
+Live-check warnings: 3 github.com blob URLs return 403 (site-side, contents pinned by SHA-256 of raw snapshots); unicode.org URL checked without its trailing slash gets a 301 to plain http://, which this proxy cannot resolve (status 0). The https URL with the slash returned 200 when fetched.

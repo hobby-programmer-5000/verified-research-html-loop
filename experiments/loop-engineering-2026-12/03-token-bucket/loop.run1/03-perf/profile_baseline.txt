@@ -1,0 +1,17 @@
+         5669549 function calls in 1.697 seconds
+
+   Ordered by: internal time
+   List reduced from 16 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   572888    0.315    0.000    1.012    0.000 /home/user/loop-experiment/03-token-bucket/bench/baseline_token_bucket.py:17(_positive)
+  1145776    0.260    0.000    0.648    0.000 {built-in method builtins.isinstance}
+   200000    0.233    0.000    1.697    0.000 /home/user/loop-experiment/03-token-bucket/bench/baseline_token_bucket.py:77(try_acquire)
+   200000    0.165    0.000    0.642    0.000 /home/user/loop-experiment/03-token-bucket/bench/baseline_token_bucket.py:48(try_acquire)
+   572888    0.134    0.000    0.275    0.000 {built-in method _abc._abc_instancecheck}
+   572888    0.113    0.000    0.389    0.000 <frozen abc>:117(__instancecheck__)
+   200000    0.085    0.000    0.085    0.000 {method 'get' of 'dict' objects}
+   200000    0.080    0.000    0.093    0.000 /home/user/loop-experiment/03-token-bucket/bench/baseline_token_bucket.py:39(_tokens_at)
+
+
+

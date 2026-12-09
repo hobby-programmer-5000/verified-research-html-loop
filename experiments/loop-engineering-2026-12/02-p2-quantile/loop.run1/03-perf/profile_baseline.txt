@@ -1,0 +1,17 @@
+         4999974 function calls in 1.491 seconds
+
+   Ordered by: internal time
+   List reduced from 13 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   400000    0.482    0.000    1.373    0.000 /home/user/loop-experiment/02-p2-quantile/bench/baseline_p2.py:56(add)
+  1199970    0.208    0.000    0.208    0.000 /home/user/loop-experiment/02-p2-quantile/bench/baseline_p2.py:92(_adjust)
+   400000    0.203    0.000    0.683    0.000 /home/user/loop-experiment/02-p2-quantile/bench/baseline_p2.py:23(_check_observation)
+   800000    0.132    0.000    0.448    0.000 {built-in method builtins.isinstance}
+   400000    0.103    0.000    0.241    0.000 {built-in method _abc._abc_instancecheck}
+   200000    0.087    0.000    1.461    0.000 /home/user/loop-experiment/02-p2-quantile/bench/baseline_p2.py:142(add)
+   400000    0.075    0.000    0.138    0.000 <frozen abc>:121(__subclasscheck__)
+   400000    0.074    0.000    0.315    0.000 <frozen abc>:117(__instancecheck__)
+
+
+

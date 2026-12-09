@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "source": "src/chosung.py",
+  "mutants_tested": 9,
+  "mutants_killed": 9,
+  "mutants_timed_out": 0,
+  "timeouts_counted_as_killed": false,
+  "mutants_declared_equivalent": 0,
+  "filtered_dead_or_equiv": 0,
+  "kill_rate_pct": 100.0,
+  "kill_rate_base": 9,
+  "min_killed_required": 8,
+  "warnings": [],
+  "results": [
+    {
+      "id": 0,
+      "kind": "cmp",
+      "line": 25,
+      "in_func": true,
+      "from": "NotEq",
+      "to": "Eq",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 1,
+      "kind": "binop",
+      "line": 27,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 2,
+      "kind": "binop",
+      "line": 35,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 3,
+      "kind": "cmp",
+      "line": 42,
+      "in_func": true,
+      "from": "Eq",
+      "to": "NotEq",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 4,
+      "kind": "bool",
+      "line": 43,
+      "in_func": true,
+      "from": "True",
+      "to": "False",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 5,
+      "kind": "cmp",
+      "line": 44,
+      "in_func": true,
+      "from": "Eq",
+      "to": "NotEq",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 6,
+      "kind": "binop",
+      "line": 69,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 7,
+      "kind": "binop",
+      "line": 69,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 8,
+      "kind": "binop",
+      "line": 70,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한글 초성 검색: 유니코드 근거 브리프</title>
+<style>
+:root { --bg: #ffffff; --fg: #111111; --muted: #333333; --rule: #595959; --accent: #003a75; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111111; --fg: #f2f2f2; --muted: #d6d6d6; --rule: #a6a6a6; --accent: #c2ddff; }
+}
+body { background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.6; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+h1, h2 { line-height: 1.3; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.5rem; text-align: left; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<h1>한글 초성 검색: 유니코드 근거 브리프</h1>
+<p class="muted">Loop Engineering 실험 1 · 1단계 리서치 (재실행 run2) · 2026-12-09</p>
+
+<h2 id="summary">요약</h2>
+<p>현대 한글 완성형 음절은 U+AC00부터 U+D7A3까지 연속 배치되어 있고 <a href="#src-1">[1]</a>, 초성 번호는 <code>(코드포인트 − 0xAC00) ÷ 588</code>의 몫으로 계산됩니다. 유니코드 표준 18.0.0의 3.12절은 이를 <code>LIndex = SIndex div NCount</code>로 정의하고 <a href="#src-5">[5]</a>, CPython 구현도 같은 값을 씁니다 <a href="#src-2">[2]</a>. 설치된 Python 유니코드 데이터베이스(UCD 15.1.0)로 11,172개 음절 전부를 분해해 이 산식과 대조한 결과 불일치는 0건이었습니다 <a href="#src-3">[3]</a>.</p>
+<p>검색어에 쓰이는 호환 자모(ㄱ, ㄴ 등) 중 초성 자모 U+1100–U+1112로 호환 분해되는 문자는 19개입니다 <a href="#src-1">[1]</a> <a href="#src-3">[3]</a>. ㄳ(U+3133)처럼 받침 자모로 분해되는 겹자음은 초성이 될 수 없으므로 초성 검색에서는 일반 문자로 취급해야 합니다.</p>
+
+<h2 id="constants">분해 상수</h2>
+<table>
+<thead><tr><th>상수</th><th>값</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td><code>SBase</code></td><td>0xAC00</td><td><a href="#src-5">[5]</a>, <a href="#src-2">[2]</a></td></tr>
+<tr><td><code>LBase</code></td><td>0x1100</td><td><a href="#src-5">[5]</a>, <a href="#src-2">[2]</a></td></tr>
+<tr><td><code>LCount</code></td><td>19</td><td><a href="#src-5">[5]</a>, <a href="#src-2">[2]</a></td></tr>
+<tr><td><code>VCount</code></td><td>21</td><td><a href="#src-5">[5]</a>, <a href="#src-2">[2]</a></td></tr>
+<tr><td><code>TCount</code></td><td>28</td><td><a href="#src-5">[5]</a>, <a href="#src-2">[2]</a></td></tr>
+<tr><td><code>NCount</code> = VCount × TCount</td><td>588</td><td><a href="#src-5">[5]</a></td></tr>
+<tr><td><code>SCount</code> = LCount × NCount</td><td>11172</td><td><a href="#src-5">[5]</a>, <a href="#src-3">[3]</a></td></tr>
+</tbody>
+</table>
+<p>마지막 음절은 0xAC00 + 11172 − 1 = 0xD7A3이고, 이는 UCD의 <code>&lt;Hangul Syllable, Last&gt;</code> 범위 끝과 일치합니다 <a href="#src-1">[1]</a>.</p>
+
+<h2 id="mapping">초성과 호환 자모 대응</h2>
+<p>UCD는 호환 자모마다 <code>&lt;compat&gt;</code> 분해를 적어 둡니다. 예: <code>3131;HANGUL LETTER KIYEOK;…;&lt;compat&gt; 1100</code>은 ㄱ(U+3131)이 초성 ㄱ(U+1100)에 대응한다는 뜻입니다 <a href="#src-1">[1]</a>. 같은 방식으로 U+3131–U+314E 중 19개가 U+1100–U+1112의 19개 초성에 일대일로 대응합니다 <a href="#src-3">[3]</a>. 나머지 호환 자모(예: ㄳ U+3133 → U+11AA, ㅀ U+3140 → U+111A)는 현대 초성 19개에 속하지 않습니다 <a href="#src-1">[1]</a>.</p>
+
+<h2 id="normalization">정규화와 재조합</h2>
+<p>유니코드 컨소시엄의 정규화 테스트 데이터는 각 줄을 <code>source; NFC; NFD; NFKC; NFKD</code> 순서로 적고, 적합한 구현이라면 NFD 열을 NFC로 바꾸면 NFC 열과 같아야 한다고 명시합니다 <a href="#src-4">[4]</a>. 이 데이터에는 11,172개 음절이 모두 실려 있고, NFD 열은 분해 산식과 전부 일치했으며, 로컬 Python으로 NFD 열을 NFC로 재조합하면 원래 음절로 돌아왔습니다(불일치 0건) <a href="#src-3">[3]</a>. 따라서 NFD로 들어온 검색 대상도 NFC로 정규화하면 완성형 음절과 같은 방식으로 비교할 수 있습니다.</p>
+
+<h2 id="limits">한계와 미확인 사항</h2>
+<ul>
+<li>표준 본문은 18.0.0판 <a href="#src-5">[5]</a>을 읽었고, 전수 대조는 로컬 Python의 UCD 15.1.0과 테스트 데이터 19.0.0으로 했습니다 <a href="#src-3">[3]</a> <a href="#src-4">[4]</a>. 판이 서로 다르지만 상수와 산식은 세 출처에서 같았습니다.</li>
+<li>UCD 파일은 유니코드 컨소시엄 저장소의 개발용 스냅숏입니다 <a href="#src-1">[1]</a>. 로컬 대조에 쓴 UCD는 15.1.0입니다. 이 브리프가 쓰는 자모 118개(초성, 중성, 종성, 호환 자모)의 분해 값은 두 버전에서 모두 같았습니다 <a href="#src-3">[3]</a>.</li>
+<li>옛한글 초성(U+1113 이후)과 반각 자모는 범위 밖입니다.</li>
+</ul>
+
+<h2 id="sources">출처</h2>
+<ol>
+<li id="src-1"><a href="https://github.com/unicode-org/unicodetools/blob/main/unicodetools/data/ucd/dev/UnicodeData.txt">UnicodeData.txt, Unicode Character Database (unicode-org/unicodetools, dev)</a>, 2026-12-09 조회.</li>
+<li id="src-2"><a href="https://github.com/python/cpython/blob/main/Modules/unicodedata.c">CPython Modules/unicodedata.c, Hangul decomposition constants</a>, 2026-12-09 조회.</li>
+<li id="src-3">로컬 검증: Python 3.13.18 <code>unicodedata</code> (UCD 15.1.0)와 정규화 테스트 데이터로 11,172개 음절 전수 대조, 2026-12-09 실행. 스크립트 <code>probe_unicode.py</code>, 출력 <code>probe_output.txt</code>.</li>
+<li id="src-4"><a href="https://github.com/unicode-org/unicodetools/blob/main/unicodetools/data/ucd/dev/NormalizationTest.txt">NormalizationTest.txt, Unicode Character Database 테스트 데이터 19.0.0 (unicode-org/unicodetools, dev)</a>, 2026-12-09 조회.</li>
+<li id="src-5"><a href="https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/">The Unicode Standard, Version 18.0.0, Core Specification, 3장, 3.12절 Conjoining Jamo Behavior</a>, 2026-12-10 조회.</li>
+</ol>
+</body>
+</html>

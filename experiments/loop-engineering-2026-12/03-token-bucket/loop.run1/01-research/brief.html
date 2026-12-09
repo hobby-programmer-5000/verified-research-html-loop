@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>토큰 버킷 레이트 리미터: 근거 브리프</title>
+<style>
+:root { --bg: #ffffff; --fg: #111111; --muted: #333333; --rule: #595959; --accent: #003a75; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111111; --fg: #f2f2f2; --muted: #d6d6d6; --rule: #a6a6a6; --accent: #c2ddff; }
+}
+body { background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.6; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+h1, h2 { line-height: 1.3; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.5rem; text-align: left; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<h1>토큰 버킷 레이트 리미터: 근거 브리프</h1>
+<p class="muted">Loop Engineering 실험 3 · 1단계 리서치 · 2026-12-09</p>
+
+<h2 id="summary">요약</h2>
+<p>토큰 버킷은 크기 b의 버킷에 초당 r개씩 토큰을 채우고, 요청 하나가 토큰을 소비하는 방식입니다 <a href="#src-1">[1]</a>. Linux TBF는 이를 검사 가능한 조건으로 정의합니다. 허용된 요청 i부터 k까지의 크기 합은 B + R·(t_k − t_i)를 넘지 않아야 합니다 <a href="#src-2">[2]</a>. Go 구현을 옮긴 로컬 대조에서 허용된 2,505건 전부가 이 조건을 지켰습니다 <a href="#src-4">[4]</a>.</p>
+<p>IETF의 RFC 2697/2698은 이 환경에서 접속할 수 없어 출처로 쓰지 않았습니다. 대신 널리 쓰이는 구현 세 개를 대조했습니다.</p>
+
+<h2 id="conflicts">구현 간 차이</h2>
+<table>
+<thead><tr><th>항목</th><th>Go x/time/rate <a href="#src-1">[1]</a></th><th>Linux TBF <a href="#src-2">[2]</a></th><th>Guava <a href="#src-3">[3]</a></th></tr></thead>
+<tbody>
+<tr><td>처음 상태</td><td>가득 참</td><td>가득 참</td><td>비어 있음 (SmoothBursty)</td></tr>
+<tr><td>토큰이 모자란 요청</td><td>Allow는 거절하고 소비하지 않음</td><td>토큰이 찰 때까지 대기</td><td>바로 허용하고 다음 요청을 늦춤</td></tr>
+</tbody>
+</table>
+<p>Go 구현은 시계가 뒤로 가면 경과 시간을 0으로 보지만, 허용에 성공하면 마지막 갱신 시각을 그 과거 시각으로 되돌립니다 <a href="#src-1">[1]</a>. 로컬 대조에서 t=10에서 t=5로 갔다가 다시 t=10이 되자, 실제로는 시간이 흐르지 않았는데도 5건이 추가로 허용됐습니다 <a href="#src-4">[4]</a>. 빌드 단계는 마지막 갱신 시각을 되돌리지 않는 쪽을 택합니다.</p>
+
+<h2 id="limits">한계와 미확인 사항</h2>
+<ul>
+<li>RFC 원문을 읽지 못했으므로 RFC 2697/2698의 색상 표시(srTCM, trTCM) 규칙은 범위 밖입니다.</li>
+<li>세 출처 모두 구현 코드와 주석입니다. 동작 근거는 코드와 로컬 대조로 확인했고, 설계 의도는 주석에 적힌 만큼만 인용했습니다.</li>
+<li>Go 구현은 대기 시간을 나노초 정수(<code>time.Duration</code>)로 변환하므로 <a href="#src-1">[1]</a>, 부동소수 초를 쓰는 이 실험의 구현과 경계값에서 결과가 다를 수 있습니다.</li>
+</ul>
+
+<h2 id="sources">출처</h2>
+<ol>
+<li id="src-1"><a href="https://github.com/golang/time/blob/master/rate/rate.go">golang.org/x/time/rate, rate.go</a>, 2026-12-09 조회.</li>
+<li id="src-2"><a href="https://github.com/torvalds/linux/blob/master/net/sched/sch_tbf.c">Linux net/sched/sch_tbf.c</a>, 2026-12-09 조회.</li>
+<li id="src-3"><a href="https://github.com/google/guava/blob/master/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java">Guava SmoothRateLimiter.java</a>, 2026-12-09 조회.</li>
+<li id="src-4">로컬 검증: Python 3.13.18, Go 구현의 advance/AllowN을 옮긴 스크립트 <code>probe_tb.py</code>, 출력 <code>probe_output.txt</code>.</li>
+</ol>
+</body>
+</html>

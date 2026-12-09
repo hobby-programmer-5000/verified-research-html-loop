@@ -1,0 +1,18 @@
+test_ac1_new_bucket_is_full (test_token_bucket.TestTokenBucket.test_ac1_new_bucket_is_full) ... ok
+test_ac2_refill_is_capped_linear (test_token_bucket.TestTokenBucket.test_ac2_refill_is_capped_linear) ... ok
+test_ac3_differential_vs_oracle (test_token_bucket.TestTokenBucket.test_ac3_differential_vs_oracle) ... ok
+test_ac3_refusal_changes_no_state (test_token_bucket.TestTokenBucket.test_ac3_refusal_changes_no_state) ... ok
+test_ac4_conformance_property (test_token_bucket.TestTokenBucket.test_ac4_conformance_property) ... ok
+test_ac5_request_above_burst_always_refused (test_token_bucket.TestTokenBucket.test_ac5_request_above_burst_always_refused) ... ok
+test_d1_clock_used_when_now_omitted (test_token_bucket.TestTokenBucket.test_d1_clock_used_when_now_omitted) ... ok
+test_d2_invalid_arguments (test_token_bucket.TestTokenBucket.test_d2_invalid_arguments) ... ok
+test_d3_clock_backwards_no_double_credit (test_token_bucket.TestTokenBucket.test_d3_clock_backwards_no_double_credit) ... ok
+test_d4_thread_safety_conformance (test_token_bucket.TestTokenBucket.test_d4_thread_safety_conformance) ... ok
+test_d5_eviction_is_unobservable (test_token_bucket.TestTokenBucket.test_d5_eviction_is_unobservable) ... ok
+test_d5_keyed_matches_per_key_buckets (test_token_bucket.TestTokenBucket.test_d5_keyed_matches_per_key_buckets) ... ok
+test_d5_recent_bucket_not_evicted (test_token_bucket.TestTokenBucket.test_d5_recent_bucket_not_evicted) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.608s
+
+OK

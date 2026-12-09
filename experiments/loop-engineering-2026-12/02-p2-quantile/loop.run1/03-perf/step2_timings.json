@@ -1,0 +1,11 @@
+{
+  "impl": "src/p2.py",
+  "n": 1000000,
+  "repeats": 3,
+  "ingest_s_median": 1.376,
+  "ingest_s_min": 1.3621,
+  "ns_per_obs_median": 1376.0,
+  "quantiles_repr": "[(0.95, 5.173460323547896), (0.99, 10.243615788995413)]",
+  "sha256": "2b83842c7cc8629b2d4d05ebfa61e423e9bb9d4eee81279b0693933aa1e01638",
+  "python": "3.13.18"
+}

@@ -1,0 +1,13 @@
+{
+  "impl": "src/token_bucket.py",
+  "calls": 1000000,
+  "keys": 100000,
+  "repeats": 7,
+  "s_median": 0.7928,
+  "s_min": 0.6178,
+  "ns_per_call_median": 792.8,
+  "granted": 821762,
+  "buckets": 96515,
+  "sha256": "998d40c00700f6b396848700c066d8d11be535620cfc89713f5a0836a412e338",
+  "python": "3.13.18"
+}

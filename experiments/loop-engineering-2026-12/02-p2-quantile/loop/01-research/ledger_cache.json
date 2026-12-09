@@ -1,0 +1,50 @@
+{
+  "url:https://aakinshin.net/posts/p2-quantile-estimator-adjusting-order": {
+    "url": "https://aakinshin.net/posts/p2-quantile-estimator-adjusting-order",
+    "http_status": 200,
+    "final_url": "https://aakinshin.net/posts/p2-quantile-estimator-adjusting-order/",
+    "classification": "ok"
+  },
+  "url:https://aakinshin.net/posts/p2-quantile-estimator-initialization": {
+    "url": "https://aakinshin.net/posts/p2-quantile-estimator-initialization",
+    "http_status": 200,
+    "final_url": "https://aakinshin.net/posts/p2-quantile-estimator-initialization/",
+    "classification": "ok"
+  },
+  "url:https://aakinshin.net/posts/p2-quantile-estimator-rounding-issue": {
+    "url": "https://aakinshin.net/posts/p2-quantile-estimator-rounding-issue",
+    "http_status": 200,
+    "final_url": "https://aakinshin.net/posts/p2-quantile-estimator-rounding-issue/",
+    "classification": "ok"
+  },
+  "url:https://github.com/AndreyAkinshin/perfolizer/blob/master/src/Perfolizer/Perfolizer/Mathematics/QuantileEstimators/P2QuantileEstimator.cs": {
+    "url": "https://github.com/AndreyAkinshin/perfolizer/blob/master/src/Perfolizer/Perfolizer/Mathematics/QuantileEstimators/P2QuantileEstimator.cs",
+    "http_status": 403,
+    "final_url": "https://github.com/AndreyAkinshin/perfolizer/blob/master/src/Perfolizer/Perfolizer/Mathematics/QuantileEstimators/P2QuantileEstimator.cs",
+    "classification": "http_error"
+  },
+  "url:https://github.com/boostorg/accumulators/blob/develop/include/boost/accumulators/statistics/p_square_quantile.hpp": {
+    "url": "https://github.com/boostorg/accumulators/blob/develop/include/boost/accumulators/statistics/p_square_quantile.hpp",
+    "http_status": 403,
+    "final_url": "https://github.com/boostorg/accumulators/blob/develop/include/boost/accumulators/statistics/p_square_quantile.hpp",
+    "classification": "http_error"
+  },
+  "url:https://github.com/boostorg/accumulators/blob/develop/test/p_square_quantile.cpp": {
+    "url": "https://github.com/boostorg/accumulators/blob/develop/test/p_square_quantile.cpp",
+    "http_status": 403,
+    "final_url": "https://github.com/boostorg/accumulators/blob/develop/test/p_square_quantile.cpp",
+    "classification": "http_error"
+  },
+  "url:https://www.cse.wustl.edu/~jain/papers/ftp/psqr.pdf": {
+    "url": "https://www.cse.wustl.edu/~jain/papers/ftp/psqr.pdf",
+    "http_status": 200,
+    "final_url": "https://www.cse.wustl.edu/~jain/papers/ftp/psqr.pdf",
+    "classification": "ok"
+  },
+  "doi:10.1145/4372.4378": {
+    "doi": "10.1145/4372.4378",
+    "http_status": 200,
+    "classification": "ok",
+    "title": "The P\n            <sup>2</sup>\n            algorithm for dynamic calculation of quantiles and histograms without storing observations"
+  }
+}

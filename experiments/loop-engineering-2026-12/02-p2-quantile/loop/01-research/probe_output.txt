@@ -1,0 +1,8 @@
+n_per_stream 100000 seed 1985
+uniform p=0.5 exact=0.499412 boost=0.499460 perfolizer=0.499460 relerr_boost=0.010% relerr_perf=0.010% boost_vs_perf_absdiff=0.000e+00
+uniform p=0.95 exact=0.950080 boost=0.950130 perfolizer=0.950132 relerr_boost=0.005% relerr_perf=0.005% boost_vs_perf_absdiff=2.022e-06
+uniform p=0.99 exact=0.989937 boost=0.989944 perfolizer=0.989944 relerr_boost=0.001% relerr_perf=0.001% boost_vs_perf_absdiff=1.292e-07
+lognormal(0,1) p=0.5 exact=1.000188 boost=1.000279 perfolizer=1.000279 relerr_boost=0.009% relerr_perf=0.009% boost_vs_perf_absdiff=4.441e-16
+lognormal(0,1) p=0.95 exact=5.232578 boost=5.230209 perfolizer=5.228412 relerr_boost=0.045% relerr_perf=0.080% boost_vs_perf_absdiff=1.798e-03
+lognormal(0,1) p=0.99 exact=10.249766 boost=10.227143 perfolizer=10.222992 relerr_boost=0.221% relerr_perf=0.261% boost_vs_perf_absdiff=4.151e-03
+desired_pos_drift p=0.99 steps=999995 incremented=990000.0099922225 recomputed=990000.01 absdiff=7.777e-06

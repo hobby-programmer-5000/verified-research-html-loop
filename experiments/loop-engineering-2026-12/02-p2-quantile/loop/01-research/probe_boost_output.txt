@@ -1,0 +1,17 @@
+BOOST_VERSION 108300; installed header sha256 93609a2b37171274c5ebb1733094c956763e0cdf73c7c8b4fc4dc978bbf6d2a4; sources/ copy sha256 93609a2b37171274c5ebb1733094c956763e0cdf73c7c8b4fc4dc978bbf6d2a4; identical True
+== 1. transliteration vs compiled Boost (value after every observation from the 5th) ==
+uniform: compared 2996 x 6 p values
+lognormal: compared 2996 x 6 p values
+integers-with-ties: compared 2996 x 6 p values
+ascending: compared 1996 x 6 p values
+descending: compared 1996 x 6 p values
+pareto-heavy-tail: compared 2996 x 6 p values
+TOTAL compared 95856 values, bit mismatches 0, max abs diff 0.000e+00
+== 2. AC-8 on the src-3 stream: lagged_fibonacci607 default seed, 100000 samples ==
+first three samples 0.395621831304215 0.794197046286591 0.9830411063146585; n=100000
+estimator: perfolizer_classic (src-2 transliteration, probe_p2.py)
+p=0.5 impl=0.5022781820952233 exact_sample=0.5020732858534078 boost=0.5022781820952231 relerr_vs_sample=0.0408% relerr_vs_true_p=0.4556% boost_relerr_vs_true_p=0.4556%
+p=0.95 impl=0.9495466426879203 exact_sample=0.9495233279040767 boost=0.9495504228691243 relerr_vs_sample=0.0025% relerr_vs_true_p=0.0477% boost_relerr_vs_true_p=0.0473%
+p=0.99 impl=0.9904736337760032 exact_sample=0.990371405106104 boost=0.9904790373828983 relerr_vs_sample=0.0103% relerr_vs_true_p=0.0478% boost_relerr_vs_true_p=0.0484%
+AC-8 max relerr vs exact sample quantile 0.0408% (limit 1%) -> PASS
+src-3 criterion (relerr vs true p <= 1% for p=0.5,0.99) max 0.4556% -> PASS

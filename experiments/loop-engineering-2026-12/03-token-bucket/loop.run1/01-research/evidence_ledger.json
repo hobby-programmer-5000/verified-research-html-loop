@@ -1,0 +1,93 @@
+{
+ "ledger_version": 1,
+ "topic": "Token bucket rate limiter",
+ "sources": [
+  {
+   "source_id": "src-1",
+   "title": "golang.org/x/time/rate rate.go (Go project)",
+   "canonical_url": "https://github.com/golang/time/blob/master/rate/rate.go",
+   "final_resolved_url": "https://raw.githubusercontent.com/golang/time/master/rate/rate.go",
+   "doi": null,
+   "authority_tier": 2,
+   "data_period": "2026",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T20:40:00Z",
+   "trace_completeness": "full",
+   "sha256": "91e9f16a4b3b71c524d64b6125f1a8059f2fd1f1f0b7046c0708df0322d29330",
+   "verbatim_excerpt": "It implements a \"token bucket\" of size b, initially full and refilled at rate r tokens per second. | Informally, in any large enough time interval, the Limiter limits the rate to r tokens per second, with a maximum burst size of b events. | Burst is the maximum number of tokens that can be consumed in a single call to Allow, Reserve, or Wait | tokens: float64(b), | return lim.reserveN(t, n, 0).ok | ok := n <= lim.burst && waitDuration <= maxFutureReserve | lim.last = t | if t.Before(last) { last = t } | if burst := float64(lim.burst); tokens > burst { tokens = burst } | Limiter is safe for simultaneous use by multiple goroutines. | if ok { r.tokens = n r.timeToAct = t.Add(waitDuration) // Update state lim.last = t lim.tokens = tokens | return time.Duration(duration)",
+   "note": "Widely used Go-team implementation; RFC 2697/2698 were unreachable (network policy), so implementations are the best available sources."
+  },
+  {
+   "source_id": "src-2",
+   "title": "Linux net/sched/sch_tbf.c (Token Bucket Filter qdisc)",
+   "canonical_url": "https://github.com/torvalds/linux/blob/master/net/sched/sch_tbf.c",
+   "final_resolved_url": "https://raw.githubusercontent.com/torvalds/linux/master/net/sched/sch_tbf.c",
+   "doi": null,
+   "authority_tier": 2,
+   "data_period": "2026",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T20:40:00Z",
+   "trace_completeness": "full",
+   "sha256": "418bbc522960c69f264fe76ca20a23158a9f93c84738e6f75d08de71c94e3813",
+   "verbatim_excerpt": "A data flow obeys TBF with rate R and depth B, if for any time interval t_i...t_f the number of transmitted bits does not exceed B + R*(t_f-t_i). | s_i+....+s_k <= B + R*(t_k - t_i) | Let N(t_i) be B/R initially and N(t) grow continuously with time as: | N(t+delta) = min{B/R, N(t) + delta} | it may be transmitted only at the time t_* when S/R <= N(t_*),"
+  },
+  {
+   "source_id": "src-3",
+   "title": "Guava SmoothRateLimiter.java",
+   "canonical_url": "https://github.com/google/guava/blob/master/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java",
+   "final_resolved_url": "https://raw.githubusercontent.com/google/guava/master/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java",
+   "doi": null,
+   "authority_tier": 2,
+   "data_period": "2026",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T20:40:00Z",
+   "trace_completeness": "full",
+   "sha256": "f2e0b3b73950f6e8133919007057b003ddd4b898ce7c1fbadffe4f75bb33fdb9",
+   "verbatim_excerpt": "A much better approach is to /allow/ the request right away (as if it was an acquire(1) request instead), and postpone /subsequent/ requests as needed. | ? 0.0 // initial state | storedPermits = min(maxPermits, storedPermits + newPermits);"
+  },
+  {
+   "source_id": "src-4",
+   "title": "Local probe: transliteration of src-1 advance/allow in float seconds",
+   "canonical_url": "probe_output.txt",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026-12-09",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T20:45:00Z",
+   "trace_completeness": "full",
+   "sha256": "61ca3b4474160c8949388e40bfbcadb945d2b1af38cfaa4fb715984587381b4a",
+   "note": "Script probe_tb.py; Python 3.13.18.",
+   "verbatim_excerpt": "clock_backwards r=1 b=10: tokens 1 at last=10, allow at t=5 -> True, last=5.0; then at t=10 granted=5 | tbf_conformance r=50 b=20 granted_events=2505 max_excess_over_B_plus_R_dt=0.000e+00"
+  }
+ ],
+ "conflicts": [
+  {
+   "between": [
+    "src-1",
+    "src-2",
+    "src-3"
+   ],
+   "topic": "initial bucket state",
+   "detail": "src-1 and src-2 start full; src-3 SmoothBursty starts with 0 stored permits.",
+   "disclosed_in": "brief.html#conflicts"
+  },
+  {
+   "between": [
+    "src-1",
+    "src-3"
+   ],
+   "topic": "request larger than available tokens",
+   "detail": "src-1 Allow refuses without consuming; src-3 grants immediately and delays subsequent requests.",
+   "disclosed_in": "brief.html#conflicts"
+  },
+  {
+   "between": [
+    "src-1",
+    "src-4"
+   ],
+   "topic": "clock stepping backwards",
+   "detail": "src-1 sets last = t on success; probe src-4 shows the interval is then credited twice (5 extra grants).",
+   "disclosed_in": "brief.html#conflicts"
+  }
+ ]
+}

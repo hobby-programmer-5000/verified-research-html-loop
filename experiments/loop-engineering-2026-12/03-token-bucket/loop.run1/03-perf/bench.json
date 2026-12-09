@@ -1,0 +1,53 @@
+{
+  "target": {
+    "P-1": "<= 1.0 s for 1,000,000 KeyedLimiter.try_acquire calls over 100,000 keys (unsourced assumption)",
+    "P-2": "identical decision sequence (SHA-256)"
+  },
+  "workload": "Zipf-like keys (s=0.8) over 100,000 keys, 20,000 req/s Poisson arrivals, n in {1,1,1,2}, rate 5/s, burst 10; seed 2698",
+  "steps": [
+    {
+      "step": "baseline",
+      "s_median": 1.7624,
+      "s_min": 1.548,
+      "repeats": 7,
+      "sha256": "998d40c00700f6b396848700c066d8d11be535620cfc89713f5a0836a412e338"
+    },
+    {
+      "step": "step1",
+      "change": "validation fast path for int/float + validated internal paths (no double n check, no rate/burst re-check per new bucket)",
+      "evidence": "profile_baseline.txt: _positive 1.012 of 1.697 s cumulative",
+      "s_median": 0.9357,
+      "repeats": 3,
+      "sha256": "998d40c00700f6b396848700c066d8d11be535620cfc89713f5a0836a412e338",
+      "remeasured_7_repeats": {
+        "s_median": 1.0773,
+        "s_min": 0.9045,
+        "note": "median above 1.0 s on re-measurement: step 1 alone did not meet P-1 robustly"
+      }
+    },
+    {
+      "step": "step2",
+      "change": "KeyedLimiter decides inline under its single lock (same float expressions), no per-bucket lock/method layers",
+      "evidence": "profile_step1.txt: 3 call layers, 2 lock acquisitions per call",
+      "s_median": 0.7928,
+      "s_min": 0.6178,
+      "repeats": 7,
+      "sha256": "998d40c00700f6b396848700c066d8d11be535620cfc89713f5a0836a412e338"
+    }
+  ],
+  "in_process_speedup_median": 2.22,
+  "subprocess_ab": {
+    "status": "PASS",
+    "before_median_ms": 2394.9937,
+    "after_median_ms": 1337.2443,
+    "speedup": 1.79,
+    "note": "includes workload generation and interpreter start",
+    "output_sha256_equal": true
+  },
+  "P-1_met": true,
+  "P-1_margin_pct": 20.7,
+  "P-2_met": true,
+  "measurement_noise": "baseline median varied 1.55-1.80 s across sessions on this 4-vCPU container; step-2 numbers are from the same session as the 1.76 s baseline",
+  "parity_probe": "loop/03-perf/parity_probe.py: 300,000 decisions incl. clock steps backwards, fractional n, eviction; 0 mismatches",
+  "mutant_note": "first regression mutant smoke 11/12: line 26 survivor exposed a coverage gap (slow validation path untested after the fast path); test_d2 extended with Fraction inputs; re-run 12/12"
+}

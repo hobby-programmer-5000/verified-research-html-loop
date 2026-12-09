@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "failures": [],
+  "warnings": [],
+  "cgroup": {
+    "host_cpus": 4,
+    "cgroup_v2_quota_cpus": null,
+    "env_threads": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null
+    },
+    "warnings": []
+  },
+  "before": {
+    "cmd": "python3 -B bench/bench.py --impl bench/baseline_token_bucket.py",
+    "warmup_iters": 1,
+    "runs": 7,
+    "median_ms": 2394.9937,
+    "p95_ms": 2575.4728,
+    "iqr_ms": 207.5162,
+    "rel_iqr_pct": 8.66,
+    "ci95_ms": [
+      2229.4369,
+      2502.8914
+    ],
+    "min_ms": 2221.6533,
+    "max_ms": 2606.5792,
+    "deterministic_output": true,
+    "output_sha256": "15481d2021de022c7125edf8d7e81dd1b58fd905f7bb67f7a6e09ca4358622b0",
+    "output_sample": "998d40c00700f6b396848700c066d8d11be535620cfc89713f5a0836a412e338",
+    "warnings": []
+  },
+  "after": {
+    "cmd": "python3 -B bench/bench.py --impl src/token_bucket.py",
+    "warmup_iters": 1,
+    "runs": 7,
+    "median_ms": 1337.2443,
+    "p95_ms": 1492.4847,
+    "iqr_ms": 98.2649,
+    "rel_iqr_pct": 7.35,
+    "ci95_ms": [
+      1329.6699,
+      1452.2977
+    ],
+    "min_ms": 1297.0202,
+    "max_ms": 1509.7077,
+    "deterministic_output": true,
+    "output_sha256": "15481d2021de022c7125edf8d7e81dd1b58fd905f7bb67f7a6e09ca4358622b0",
+    "output_sample": "998d40c00700f6b396848700c066d8d11be535620cfc89713f5a0836a412e338",
+    "warnings": []
+  },
+  "parity": {
+    "ok": true,
+    "detail": "exact_sha256_match"
+  },
+  "comparison": {
+    "speedup_x": 1.791,
+    "latency_reduction_pct": 44.17
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "run": "run2",
+  "target": {
+    "P-1": "ingest 1,000,000 lognormal observations into MultiQuantile((0.95, 0.99)) <= 1.0 s (user assumption, unsourced)",
+    "P-2": "bit-identical estimates (SHA-256 of repr)"
+  },
+  "profile": "loop/03-perf/profile_baseline.txt: add + _check_observation (ABC isinstance) + _adjust dominate",
+  "steps": [
+    {
+      "step": 1,
+      "change": "run1 optimizations re-applied (float fast path in validation, inlined adjust, unrolled increments, 2-estimator extend)",
+      "ingest_s_median_pinned": 1.2225
+    },
+    {
+      "step": 2,
+      "change": "new axis: loop fusion; for a list/tuple of finite floats each estimator runs the whole stream in one method with state in locals",
+      "ingest_s_median_pinned": 1.0028
+    },
+    {
+      "step": 3,
+      "change": "compute d1..d3 first (each depends only on its own marker) and skip the adjustment loop when all lie in (-1, 1)",
+      "ingest_s_median_pinned": 0.9055
+    }
+  ],
+  "interleaved_ab_vs_build": {
+    "tool": "tools/ab_interleaved.py",
+    "cpu_pinned": 3,
+    "runs_per_side": 7,
+    "baseline_median_s": 2.2951,
+    "after_median_s": 0.9202,
+    "after_median_ci95": [
+      0.906,
+      0.9441
+    ],
+    "speedup_median": 2.494,
+    "speedup_ci95": [
+      2.395,
+      2.581
+    ],
+    "target_met_by_ci_upper": true,
+    "checksum_parity": true,
+    "checksum": "2b83842c7cc8629b2d4d05ebfa61e423e9bb9d4eee81279b0693933aa1e01638"
+  },
+  "interleaved_ab_vs_run1": {
+    "run1_median_s": 1.2216,
+    "after_median_s": 0.941,
+    "speedup_median": 1.298,
+    "speedup_ci95": [
+      1.252,
+      1.366
+    ],
+    "checksum_parity": true
+  },
+  "scope_of_speedup": "fast path applies to list/tuple input of finite floats; other iterables and inputs with ints or invalid values take the run1 path (about 1.2 s per million)",
+  "parity_probe": "loop/03-perf/parity_probe.py (compares by repr, so the sign of zero counts): 92,148 add() steps, 2,000 extend() fast-path configurations, 30 generic-path cases; 0 mismatches. Checked to fail on 2 of 3 injected faults; the third (count*(p1/2)) is an exact rewrite, since division by 2 is exact",
+  "oracle_gaps_found_and_closed": [
+    "fast path signed-zero max branch: parity probe caught an injected fault, locked tests did not -> added test_d3_extend_equals_add_bitwise",
+    "extend() accepted NaN on mutants #3, #101, #103 (the run1 code had the same untested guard) -> added test_d2_extend_rejects_non_finite_on_every_path"
+  ],
+  "mutants": "105 tested: 100 killed, 5 declared equivalent (path selection only; reasons in regression.log), 0 survivors, 0 timeouts. #100 was declared equivalent by mistake (1 or 3 estimators would hit the 2-way unpack); the new test killed it",
+  "regression": "loop/03-perf/regression.log: static 0, 15/15 tests, parity probe 0 mismatches, loop_guard 0 (test update recorded), mutants as above, leak scan 0, 15/15 on 3.10, 3.12, 3.14 and free-threaded 3.13t",
+  "limits": [
+    "P-1 is a user assumption",
+    "n=7 per side",
+    "one 4-CPU container"
+  ],
+  "reverify_run3": {
+    "why": "back-edge perf->research (P² paper Box 1, src-2 author's posts; AC-7 relabelled ENTAILED); build run 2 confirmed AC-7 is enforced by the locked suite",
+    "code_changed": false,
+    "in_process_interleaved": {
+      "tool": "tools/ab_interleaved.py",
+      "cpu_pinned": 3,
+      "runs_per_side": 7,
+      "baseline_median_s": 2.1874,
+      "after_median_s": 0.9096,
+      "after_median_ci95": [
+        0.885,
+        0.9338
+      ],
+      "after_rel_iqr_pct": 5.36,
+      "speedup_median": 2.405,
+      "speedup_ci95": [
+        2.31,
+        2.54
+      ],
+      "target_met_by_ci_upper": true,
+      "checksum": "2b83842c7cc8629b2d4d05ebfa61e423e9bb9d4eee81279b0693933aa1e01638",
+      "checksum_parity": true,
+      "raw": "loop/03-perf/ab_ingest_run3.json"
+    },
+    "regression": "loop/03-perf/regression.log: static 0, 15/15 tests, parity probe 0, loop_guard VERIFIED_PASS, mutants 105 (100 killed, 5 equivalent, 0 timeouts), leak scan 0, 3.10/3.12/3.14/3.13t OK, OVERALL PASS"
+  }
+}

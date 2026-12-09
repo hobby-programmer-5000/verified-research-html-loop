@@ -1,0 +1,3 @@
+burst 3, rate 1: acquire 3 at now=inf -> True tokens 0.0 last inf
+then available(now=inf) -> 0.0 (inf <= inf, no refill)
+a variant using now < last computes 0.0 + (inf - inf) * 1.0 = nan -> min(3, nan) = 3.0

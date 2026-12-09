@@ -1,0 +1,275 @@
+{
+ "about": "Third-party files the experiments read but this repository does not redistribute. tools/fetch_sources.py downloads or rebuilds each one and checks sha256. Upstream main/master files drift: on a mismatch, find the pinned version with `git log --all --find-object=<git_blob_sha1> -- <path>` in a clone of that repository.",
+ "files": [
+  {
+   "path": "01-hangul-chosung/loop/01-research/sources/NormalizationTest.txt",
+   "sha256": "b6d0f62697440af6e27b9f10b87fede9315b76ce09d99a948209abf13d3ef759",
+   "git_blob_sha1": "032ce48364a51f16ded193fce98255ab42543d5a",
+   "bytes": 2867961,
+   "method": "download",
+   "url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/dev/NormalizationTest.txt"
+  },
+  {
+   "path": "01-hangul-chosung/loop/01-research/sources/UnicodeData.txt",
+   "sha256": "43ec1b5ada9adcf304f330dbfa2d42d458ab60e1db70c14d7d70942a8077ac54",
+   "git_blob_sha1": "cd0d4a74693c743e67cd52664f91f3ecdb3ae4ab",
+   "bytes": 2332700,
+   "method": "download",
+   "url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/dev/UnicodeData.txt"
+  },
+  {
+   "path": "01-hangul-chosung/loop/01-research/sources/core_spec_18_ch03.html",
+   "sha256": "f9e158a640c88cb0aebf60e5f724ea4f957eca539c620fb1e161cb6c8f8fb22e",
+   "git_blob_sha1": "7f9ca17f09c77b1ec99b00c5455afc4d847b847f",
+   "bytes": 428731,
+   "method": "download",
+   "url": "https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/"
+  },
+  {
+   "path": "01-hangul-chosung/loop/01-research/sources/unicodedata.c",
+   "sha256": "5aa3e0dc0b7006ad75d18d2196291288445eb4686ae2583a3e7c002333e2ea0a",
+   "git_blob_sha1": "811d6af7220a73e5c5edba51f86d6648f22f7cb8",
+   "bytes": 70222,
+   "method": "download",
+   "url": "https://raw.githubusercontent.com/python/cpython/main/Modules/unicodedata.c"
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/P2QuantileEstimator.cs",
+   "sha256": "b17f7124f78887845ccf2178aad8260c44db125379d23125b7e94212de4f94ad",
+   "git_blob_sha1": "37aa942fbed0754eb645264fe9169535495a7f49",
+   "bytes": 4277,
+   "method": "download",
+   "url": "https://raw.githubusercontent.com/AndreyAkinshin/perfolizer/master/src/Perfolizer/Perfolizer/Mathematics/QuantileEstimators/P2QuantileEstimator.cs"
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/net/p2-quantile-estimator-adjusting-order",
+   "sha256": "c20920f5c633681a78848862d2a1ebb07f8bf2d427549e9c0425ae48571e2317",
+   "git_blob_sha1": "3e0ada9d7a272f389c7db1b3b29cfc223a49c9ef",
+   "bytes": 62832,
+   "method": "download",
+   "url": "https://aakinshin.net/posts/p2-quantile-estimator-adjusting-order/"
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/net/p2-quantile-estimator-initialization",
+   "sha256": "0a7d3f99c9a68c0c7f77fe91b596fb9f45e68f849b0cf5bfca7f32abbb0b1f1c",
+   "git_blob_sha1": "663086928ede861951a4bf96c6492b897e449a62",
+   "bytes": 53287,
+   "method": "download",
+   "url": "https://aakinshin.net/posts/p2-quantile-estimator-initialization/"
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/net/p2-quantile-estimator-rounding-issue",
+   "sha256": "e9139ab20eb7650774296df85e7b692abeb26547716a8dcf5638d59a82946893",
+   "git_blob_sha1": "e47b2e262f60506b2f337f3d222e983a957de456",
+   "bytes": 87363,
+   "method": "download",
+   "url": "https://aakinshin.net/posts/p2-quantile-estimator-rounding-issue/"
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/net/psqr.htm",
+   "sha256": "4d7e334a0798c155f0061a993d07616fbb959b934b17f65dafb35aa9a0cadfcd",
+   "git_blob_sha1": "cd95d43ccfc6cde61e5da525729b4222f654648c",
+   "bytes": 2340,
+   "method": "download",
+   "url": "https://www.cse.wustl.edu/~jain/papers/psqr.htm"
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/net/psqr.pdf",
+   "sha256": "b9545f47bf17556aa2facbffa34577455ecf080b8384c2fb1a8f42f1af0fd99e",
+   "git_blob_sha1": "b49be1e7dccd23a637e818d5cae929d5ec0671ed",
+   "bytes": 874620,
+   "method": "download",
+   "url": "https://www.cse.wustl.edu/~jain/papers/ftp/psqr.pdf",
+   "note": "scan of the CACM article on the first author's site; not redistributed here"
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/p_square_quantile.cpp",
+   "sha256": "aac63027af504bd0bd9f8ef9cfed7b5c2f36f235561e6f4a702f6fe57af45414",
+   "git_blob_sha1": "178a65440f15fa8960def371ee4d854aad52e032",
+   "bytes": 4111,
+   "method": "download",
+   "url": "https://raw.githubusercontent.com/boostorg/accumulators/develop/test/p_square_quantile.cpp"
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/p_square_quantile.hpp",
+   "sha256": "93609a2b37171274c5ebb1733094c956763e0cdf73c7c8b4fc4dc978bbf6d2a4",
+   "git_blob_sha1": "d87c1b3dbe11e9e813be6e824cdea002194dbbe5",
+   "bytes": 10086,
+   "method": "download",
+   "url": "https://raw.githubusercontent.com/boostorg/accumulators/develop/include/boost/accumulators/statistics/p_square_quantile.hpp"
+  },
+  {
+   "path": "03-token-bucket/loop/01-research/sources/SmoothRateLimiter.java",
+   "sha256": "f2e0b3b73950f6e8133919007057b003ddd4b898ce7c1fbadffe4f75bb33fdb9",
+   "git_blob_sha1": "d6c1eeb35a0d1b2a395d0548b363ec1f12449997",
+   "bytes": 19744,
+   "method": "download",
+   "url": "https://raw.githubusercontent.com/google/guava/master/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java"
+  },
+  {
+   "path": "03-token-bucket/loop/01-research/sources/SmoothRateLimiter_33.3.1.java",
+   "sha256": "4ba4bd9fe74dc4d468dd77c7d37751c0d088f0ace273eb9d78db9ca989bff1b9",
+   "git_blob_sha1": "6f21ab6a3364a49dbb7474608b92e9b9943c5599",
+   "bytes": 19764,
+   "method": "jar_member",
+   "url": "https://repo1.maven.org/maven2/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre-sources.jar",
+   "member": "com/google/common/util/concurrent/SmoothRateLimiter.java"
+  },
+  {
+   "path": "03-token-bucket/loop/01-research/sources/rate.go",
+   "sha256": "91e9f16a4b3b71c524d64b6125f1a8059f2fd1f1f0b7046c0708df0322d29330",
+   "git_blob_sha1": "563270c15494f828a99eadca099849c529dffbd6",
+   "bytes": 12635,
+   "method": "download",
+   "url": "https://raw.githubusercontent.com/golang/time/master/rate/rate.go"
+  },
+  {
+   "path": "03-token-bucket/loop/01-research/sources/rfc2697.txt",
+   "sha256": "a5f862a1997cf6fe230242ce04a726e75af798f07af7bbc012f20fa8540b6541",
+   "git_blob_sha1": "bfa6882324ae75fcd923730f66bc8db0f61b3fdd",
+   "bytes": 10309,
+   "method": "download",
+   "url": "https://www.rfc-editor.org/rfc/rfc2697.txt"
+  },
+  {
+   "path": "03-token-bucket/loop/01-research/sources/rfc2698.txt",
+   "sha256": "5ed1953c5d027b87b97316312e117ff747fdb8a73503e4af62fe7977361520bd",
+   "git_blob_sha1": "d3d7999807d8d2288d7c64fcad0b269b4cfeb486",
+   "bytes": 9368,
+   "method": "download",
+   "url": "https://www.rfc-editor.org/rfc/rfc2698.txt"
+  },
+  {
+   "path": "03-token-bucket/loop/01-research/sources/sch_tbf.c",
+   "sha256": "418bbc522960c69f264fe76ca20a23158a9f93c84738e6f75d08de71c94e3813",
+   "git_blob_sha1": "58c9687efb0fd87aaa8c5666ab004fe40c23ba1f",
+   "bytes": 15837,
+   "method": "download",
+   "url": "https://raw.githubusercontent.com/torvalds/linux/master/net/sched/sch_tbf.c"
+  },
+  {
+   "path": "tools/toolchains/guava.jar",
+   "sha256": "4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90",
+   "git_blob_sha1": "9a88e1674d34fbeff6602950bf86e19bd5baea93",
+   "bytes": 3079289,
+   "method": "download",
+   "url": "https://repo1.maven.org/maven2/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar",
+   "note": "Maven Central also publishes a .sha1 next to the jar"
+  },
+  {
+   "path": "01-hangul-chosung/loop/01-research/sources/core_spec_18_ch03.txt",
+   "sha256": "545d4e42cd9647dbaafcdb250c01a15f6b21a4614331006db63f7b475ca5e6f1",
+   "git_blob_sha1": "c5364ebfc5f168d6fd8ddbee549cffe7dd6b9656",
+   "bytes": 215485,
+   "method": "html_text",
+   "from": "01-hangul-chosung/loop/01-research/sources/core_spec_18_ch03.html",
+   "strip_script_style": false
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/net/p2-quantile-estimator-adjusting-order.txt",
+   "sha256": "a15b4f1e431d8dfe0fbc8ec461abf9e59e266a13f3ee2f7b3ec1bafa5c83547a",
+   "git_blob_sha1": "c3d472426a72337ba8a82e3e255c5d9225966f15",
+   "bytes": 10366,
+   "method": "html_text",
+   "from": "02-p2-quantile/loop/01-research/sources/net/p2-quantile-estimator-adjusting-order",
+   "strip_script_style": true
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/net/p2-quantile-estimator-initialization.txt",
+   "sha256": "6d59fd6d62ca41697dc74ccc012e6330036e3b5e397cb7315de73b98bfbe0a53",
+   "git_blob_sha1": "e97f9201a1b50a91ae4bf750e3d0251aa507b899",
+   "bytes": 9489,
+   "method": "html_text",
+   "from": "02-p2-quantile/loop/01-research/sources/net/p2-quantile-estimator-initialization",
+   "strip_script_style": true
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/net/p2-quantile-estimator-rounding-issue.txt",
+   "sha256": "63963577d323b71f0bcf7723f1633815c98636a3e8408ef84304db6f9db4bb09",
+   "git_blob_sha1": "5ff3c9cbae44866c7fc1cff25c55a857319cd6a1",
+   "bytes": 10527,
+   "method": "html_text",
+   "from": "02-p2-quantile/loop/01-research/sources/net/p2-quantile-estimator-rounding-issue",
+   "strip_script_style": true
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/net/psqr.txt",
+   "sha256": "e312a51ba12ca230443a73c0f27398c4282d7d9c48b4bf33869a6d5649da7230",
+   "git_blob_sha1": "965f240c03ef7a068473294e19ed115f66a44164",
+   "bytes": 58280,
+   "method": "pdftotext",
+   "from": "02-p2-quantile/loop/01-research/sources/net/psqr.pdf",
+   "args": [
+    "-layout"
+   ],
+   "note": "pdftotext 24.02.0"
+  },
+  {
+   "path": "02-p2-quantile/loop/01-research/sources/net/psqr_flow.txt",
+   "sha256": "964999e9c34089aa6b6e625653d50c56c81662ff50707ae42c7b092c9c2f68d0",
+   "git_blob_sha1": "361853e0abf3583448ed5f49a48079b489f3783e",
+   "bytes": 32233,
+   "method": "pdftotext",
+   "from": "02-p2-quantile/loop/01-research/sources/net/psqr.pdf",
+   "args": [],
+   "note": "made with pdftotext 24.02.0 (poppler); another version may give different bytes"
+  },
+  {
+   "path": "03-token-bucket/loop/01-research/sources/SmoothRateLimiter_master_vs_33.3.1.diff",
+   "sha256": "37eb55da58878f975d565d0ce15e2e583f5ee703f51e4d3a76f3b1cc4e82b602",
+   "git_blob_sha1": "9de364e3df27de550843ac02f1d2555e30837b87",
+   "bytes": 222,
+   "method": "diff",
+   "a": "03-token-bucket/loop/01-research/sources/SmoothRateLimiter_33.3.1.java",
+   "b": "03-token-bucket/loop/01-research/sources/SmoothRateLimiter.java"
+  },
+  {
+   "path": "02-p2-quantile/loop.run1/01-research/sources/P2QuantileEstimator.cs",
+   "sha256": "b17f7124f78887845ccf2178aad8260c44db125379d23125b7e94212de4f94ad",
+   "git_blob_sha1": "37aa942fbed0754eb645264fe9169535495a7f49",
+   "bytes": 4277,
+   "method": "copy_of",
+   "from": "02-p2-quantile/loop/01-research/sources/P2QuantileEstimator.cs"
+  },
+  {
+   "path": "02-p2-quantile/loop.run1/01-research/sources/p_square_quantile.cpp",
+   "sha256": "aac63027af504bd0bd9f8ef9cfed7b5c2f36f235561e6f4a702f6fe57af45414",
+   "git_blob_sha1": "178a65440f15fa8960def371ee4d854aad52e032",
+   "bytes": 4111,
+   "method": "copy_of",
+   "from": "02-p2-quantile/loop/01-research/sources/p_square_quantile.cpp"
+  },
+  {
+   "path": "02-p2-quantile/loop.run1/01-research/sources/p_square_quantile.hpp",
+   "sha256": "93609a2b37171274c5ebb1733094c956763e0cdf73c7c8b4fc4dc978bbf6d2a4",
+   "git_blob_sha1": "d87c1b3dbe11e9e813be6e824cdea002194dbbe5",
+   "bytes": 10086,
+   "method": "copy_of",
+   "from": "02-p2-quantile/loop/01-research/sources/p_square_quantile.hpp"
+  },
+  {
+   "path": "03-token-bucket/loop.run1/01-research/sources/SmoothRateLimiter.java",
+   "sha256": "f2e0b3b73950f6e8133919007057b003ddd4b898ce7c1fbadffe4f75bb33fdb9",
+   "git_blob_sha1": "d6c1eeb35a0d1b2a395d0548b363ec1f12449997",
+   "bytes": 19744,
+   "method": "copy_of",
+   "from": "03-token-bucket/loop/01-research/sources/SmoothRateLimiter.java"
+  },
+  {
+   "path": "03-token-bucket/loop.run1/01-research/sources/rate.go",
+   "sha256": "91e9f16a4b3b71c524d64b6125f1a8059f2fd1f1f0b7046c0708df0322d29330",
+   "git_blob_sha1": "563270c15494f828a99eadca099849c529dffbd6",
+   "bytes": 12635,
+   "method": "copy_of",
+   "from": "03-token-bucket/loop/01-research/sources/rate.go"
+  },
+  {
+   "path": "03-token-bucket/loop.run1/01-research/sources/sch_tbf.c",
+   "sha256": "418bbc522960c69f264fe76ca20a23158a9f93c84738e6f75d08de71c94e3813",
+   "git_blob_sha1": "58c9687efb0fd87aaa8c5666ab004fe40c23ba1f",
+   "bytes": 15837,
+   "method": "copy_of",
+   "from": "03-token-bucket/loop/01-research/sources/sch_tbf.c"
+  }
+ ]
+}

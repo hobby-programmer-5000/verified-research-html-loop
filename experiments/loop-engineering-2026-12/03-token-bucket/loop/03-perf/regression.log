@@ -1,0 +1,125 @@
+## static gates
+[PASS] Checked 2 file(s) across 2 target(s) with 0 errors.
+static_gates_exit=0
+
+## unittest
+test_ac1_new_bucket_is_full (test_token_bucket.TestTokenBucket.test_ac1_new_bucket_is_full) ... ok
+test_ac2_refill_is_capped_linear (test_token_bucket.TestTokenBucket.test_ac2_refill_is_capped_linear) ... ok
+test_ac3_differential_vs_oracle (test_token_bucket.TestTokenBucket.test_ac3_differential_vs_oracle) ... ok
+test_ac3_refusal_changes_no_state (test_token_bucket.TestTokenBucket.test_ac3_refusal_changes_no_state) ... ok
+test_ac4_conformance_property (test_token_bucket.TestTokenBucket.test_ac4_conformance_property) ... ok
+test_ac5_request_above_burst_always_refused (test_token_bucket.TestTokenBucket.test_ac5_request_above_burst_always_refused) ... ok
+test_d1_clock_used_when_now_omitted (test_token_bucket.TestTokenBucket.test_d1_clock_used_when_now_omitted) ... ok
+test_d2_invalid_arguments (test_token_bucket.TestTokenBucket.test_d2_invalid_arguments) ... ok
+test_d2_time_values_must_be_finite_reals (test_token_bucket.TestTokenBucket.test_d2_time_values_must_be_finite_reals) ... ok
+test_d3_clock_backwards_no_double_credit (test_token_bucket.TestTokenBucket.test_d3_clock_backwards_no_double_credit) ... ok
+test_d4_keyed_concurrent_acquire_and_evict_never_exceed_burst (test_token_bucket.TestTokenBucket.test_d4_keyed_concurrent_acquire_and_evict_never_exceed_burst) ... ok
+test_d4_thread_safety_conformance (test_token_bucket.TestTokenBucket.test_d4_thread_safety_conformance) ... ok
+test_d5_eviction_is_unobservable (test_token_bucket.TestTokenBucket.test_d5_eviction_is_unobservable) ... ok
+test_d5_keyed_matches_per_key_buckets (test_token_bucket.TestTokenBucket.test_d5_keyed_matches_per_key_buckets) ... ok
+test_d5_recent_bucket_not_evicted (test_token_bucket.TestTokenBucket.test_d5_recent_bucket_not_evicted) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.779s
+
+OK
+unittest_exit=0
+
+## edge probe
+results checked=601200 mismatches=0
+edge_probe_exit=0
+
+## loop_guard record
+{
+  "iteration": 7,
+  "passed": [
+    "test_ac1_new_bucket_is_full",
+    "test_ac2_refill_is_capped_linear",
+    "test_ac3_differential_vs_oracle",
+    "test_ac3_refusal_changes_no_state",
+    "test_ac4_conformance_property",
+    "test_ac5_request_above_burst_always_refused",
+    "test_d1_clock_used_when_now_omitted",
+    "test_d2_invalid_arguments",
+    "test_d2_time_values_must_be_finite_reals",
+    "test_d3_clock_backwards_no_double_credit",
+    "test_d4_keyed_concurrent_acquire_and_evict_never_exceed_burst",
+    "test_d4_thread_safety_conformance",
+    "test_d5_eviction_is_unobservable",
+    "test_d5_keyed_matches_per_key_buckets",
+    "test_d5_recent_bucket_not_evicted"
+  ],
+  "failed": [],
+  "holdout_passed": [],
+  "holdout_failed": [],
+  "visible_pass_rate": 1.0,
+  "holdout_pass_rate": null,
+  "behavioral_signature": "d1180438f59d",
+  "error_signature": "4c9db6ee293aa9d8",
+  "diff_fingerprint": "4d88125a68e31d0a",
+  "diff_files": null,
+  "diff_loc": null,
+  "regressions": [],
+  "tampered_tests": [],
+  "warnings": [],
+  "decision": "VERIFIED_PASS",
+  "exit_code": 0,
+  "max_iterations": 5,
+  "next_action": "All recorded checks passed with zero regressions. Ready for clean-room audit & handoff."
+}
+loop_guard_record_exit=0
+
+## mutant smoke
+{"status": "PASS", "mutants_tested": 24, "mutants_killed": 20, "mutants_timed_out": 0, "mutants_declared_equivalent": 4, "kill_rate_pct": 100.0, "warnings": []}
+  #0 line 20 cmp Gt->GtE: KILLED
+  #1 line 20 cmp NotEq->Eq: KILLED
+  #2 line 26 cmp Gt->GtE: KILLED
+  #3 line 35 cmp Eq->NotEq: KILLED
+  #4 line 35 binop Sub->Add: KILLED
+  #5 line 60 cmp LtE->Lt: EQUIVALENT  [if now <= self._last:]  equivalent: TokenBucket._tokens_at now<=last -> <: at now==last (finite: D-2 rejects inf) the mutant returns min(burst, tokens+0.0) == tokens since 0 <= tokens <= burst and tokens is never -0.0; loop/03-perf/probe_equivalent_mutants.py: 60000 sequences, 0 differing public results; controls tokens>=n -> > differ in 37398 (TokenBucket) and 50430 (inlined KeyedLimiter path)
+  #6 line 62 binop Add->Sub: KILLED
+  #7 line 62 binop Sub->Add: KILLED
+  #8 line 81 cmp LtE->Lt: KILLED
+  #9 line 81 cmp GtE->Gt: KILLED
+  #10 line 82 binop Sub->Add: KILLED
+  #11 line 83 cmp Gt->GtE: EQUIVALENT  [if now > self._last:]  equivalent: TokenBucket.try_acquire now>last -> >=: at now==last it stores an equal value (0.0 vs -0.0 only, unobservable by later subtraction); loop/03-perf/probe_equivalent_mutants.py: 60000 sequences, 0 differing public results; controls tokens>=n -> > differ in 37398 (TokenBucket) and 50430 (inlined KeyedLimiter path)
+  #12 line 85 bool True->False: KILLED
+  #13 line 86 bool False->True: KILLED
+  #14 line 118 cmp LtE->Lt: EQUIVALENT  [if now <= last:]  equivalent: KeyedLimiter inlined now<=last -> <: at now==last (finite: D-2 rejects inf) the mutant returns min(burst, tokens+0.0) == tokens since 0 <= tokens <= burst and tokens is never -0.0; loop/03-perf/probe_equivalent_mutants.py: 60000 sequences, 0 differing public results; controls tokens>=n -> > differ in 37398 (TokenBucket) and 50430 (inlined KeyedLimiter path)
+  #15 line 121 binop Add->Sub: KILLED
+  #16 line 121 binop Sub->Add: KILLED
+  #17 line 122 cmp LtE->Lt: KILLED
+  #18 line 122 cmp GtE->Gt: KILLED
+  #19 line 123 binop Sub->Add: KILLED
+  #20 line 124 cmp Gt->GtE: EQUIVALENT  [if now > last:]  equivalent: KeyedLimiter inlined now>last -> >=: at now==last it stores an equal value (0.0 vs -0.0 only, unobservable by later subtraction); loop/03-perf/probe_equivalent_mutants.py: 60000 sequences, 0 differing public results; controls tokens>=n -> > differ in 37398 (TokenBucket) and 50430 (inlined KeyedLimiter path)
+  #21 line 126 bool True->False: KILLED
+  #22 line 127 bool False->True: KILLED
+  #23 line 133 cmp GtE->Gt: KILLED
+mutant_smoke_exit=0
+
+## leak scan
+[SCAN] files=1 | findings=0 (HIGH=0, MEDIUM=0)
+leak_scan_exit=0
+
+## python 3.10
+3.10.20 UCD 13.0.0 GIL True
+OK  (Ran 15 tests in 26.695s)
+python_3.10_exit=0
+
+## python 3.12
+3.12.13 UCD 15.0.0 GIL True
+OK  (Ran 15 tests in 20.778s)
+python_3.12_exit=0
+
+## python 3.14
+3.14.6 UCD 16.0.0 GIL True
+OK  (Ran 15 tests in 0.699s)
+python_3.14_exit=0
+
+## python 3.13t
+3.13.14 UCD 15.1.0 GIL False
+OK  (Ran 15 tests in 3.777s)
+python_3.13t_exit=0
+
+OVERALL PASS
+regress_exit=0

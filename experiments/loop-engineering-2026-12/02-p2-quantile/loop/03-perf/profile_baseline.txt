@@ -1,0 +1,20 @@
+Wed Dec  9 20:26:06 2026    /tmp/claude-0/s/928834112816/scratchpad/p2.prof
+
+         32621506 function calls (32621135 primitive calls) in 9.528 seconds
+
+   Ordered by: internal time
+   List reduced from 429 to 10 due to restriction <10>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  2040000    2.557    0.000    7.246    0.000 /home/user/loop-experiment/02-p2-quantile/src/p2.py:56(add)
+  6119940    1.088    0.000    1.088    0.000 /home/user/loop-experiment/02-p2-quantile/src/p2.py:92(_adjust)
+  2040000    1.070    0.000    3.601    0.000 /home/user/loop-experiment/02-p2-quantile/src/p2.py:23(_check_observation)
+  4080668    0.695    0.000    2.359    0.000 {built-in method builtins.isinstance}
+  1000000    0.668    0.000    1.011    0.000 /usr/local/lib/python3.13/random.py:534(normalvariate)
+  2040004    0.549    0.000    1.274    0.000 {built-in method _abc._abc_instancecheck}
+  1020000    0.464    0.000    7.710    0.000 /home/user/loop-experiment/02-p2-quantile/src/p2.py:142(add)
+  2040007    0.391    0.000    0.725    0.000 <frozen abc>:121(__subclasscheck__)
+  2040004    0.390    0.000    1.665    0.000 <frozen abc>:117(__instancecheck__)
+  1000000    0.343    0.000    1.447    0.000 /usr/local/lib/python3.13/random.py:593(lognormvariate)
+
+

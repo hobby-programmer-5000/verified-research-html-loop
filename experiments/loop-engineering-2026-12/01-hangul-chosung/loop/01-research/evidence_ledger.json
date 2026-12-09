@@ -1,0 +1,124 @@
+{
+ "ledger_version": 2,
+ "topic": "Hangul choseong search",
+ "sources": [
+  {
+   "source_id": "src-1",
+   "title": "UnicodeData.txt (Unicode Character Database, unicode-org/unicodetools, dev snapshot)",
+   "canonical_url": "https://github.com/unicode-org/unicodetools/blob/main/unicodetools/data/ucd/dev/UnicodeData.txt",
+   "final_resolved_url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/dev/UnicodeData.txt",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T21:10:00Z",
+   "trace_completeness": "full",
+   "sha256": "43ec1b5ada9adcf304f330dbfa2d42d458ab60e1db70c14d7d70942a8077ac54",
+   "note": "Development snapshot of the UCD maintained by the Unicode Consortium; the released file on www.unicode.org was unreachable from this environment (network policy).",
+   "verbatim_excerpts": [
+    "1100;HANGUL CHOSEONG KIYEOK;Lo;0;L;;;;;N;;;;;",
+    "1112;HANGUL CHOSEONG HIEUH;Lo;0;L;;;;;N;;;;;",
+    "3131;HANGUL LETTER KIYEOK;Lo;0;L;<compat> 1100;;;;N;HANGUL LETTER GIYEOG;;;;",
+    "3133;HANGUL LETTER KIYEOK-SIOS;Lo;0;L;<compat> 11AA;;;;N;HANGUL LETTER GIYEOG SIOS;;;;",
+    "314E;HANGUL LETTER HIEUH;Lo;0;L;<compat> 1112;;;;N;;;;;",
+    "AC00;<Hangul Syllable, First>;Lo;0;L;;;;;N;;;;;",
+    "D7A3;<Hangul Syllable, Last>;Lo;0;L;;;;;N;;;;;",
+    "11AA;HANGUL JONGSEONG KIYEOK-SIOS;Lo;0;L;;;;;N;;;;;",
+    "3140;HANGUL LETTER RIEUL-HIEUH;Lo;0;L;<compat> 111A;;;;N;HANGUL LETTER LIEUL HIEUH;;;;",
+    "111A;HANGUL CHOSEONG RIEUL-HIEUH;Lo;0;L;;;;;N;;;;;"
+   ],
+   "local_copy": "sources/UnicodeData.txt"
+  },
+  {
+   "source_id": "src-2",
+   "title": "CPython Modules/unicodedata.c (Hangul decomposition constants)",
+   "canonical_url": "https://github.com/python/cpython/blob/main/Modules/unicodedata.c",
+   "final_resolved_url": "https://raw.githubusercontent.com/python/cpython/main/Modules/unicodedata.c",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T21:10:00Z",
+   "trace_completeness": "full",
+   "sha256": "5aa3e0dc0b7006ad75d18d2196291288445eb4686ae2583a3e7c002333e2ea0a",
+   "verbatim_excerpts": [
+    "#define SBase   0xAC00",
+    "#define LBase   0x1100",
+    "#define LCount  19",
+    "#define VCount  21",
+    "#define TCount  28",
+    "#define NCount  (VCount*TCount)",
+    "#define SCount  (LCount*NCount)",
+    "// See section 3.12.2, \"Hangul Syllable Decomposition\"",
+    "int L = LBase + SIndex / NCount;"
+   ],
+   "local_copy": "sources/unicodedata.c"
+  },
+  {
+   "source_id": "src-3",
+   "title": "Local probe: Python 3.13.18 unicodedata (UCD 15.1.0) and NormalizationTest Part1, all 11,172 syllables",
+   "source_type": "local_probe",
+   "local_path": "probe_output.txt",
+   "sha256": "7ce623fa5e7e7e07b5cb934db49889088fbfde04a6a0cc923c16e0fb9212320f",
+   "authority_tier": 1,
+   "data_period": "2026-12-09",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T21:12:00Z",
+   "trace_completeness": "full",
+   "note": "Script probe_unicode.py.",
+   "verbatim_excerpts": [
+    "python 3.13.18 unidata_version 15.1.0",
+    "syllables 11172 hex_last 0xd7a3 NFD mismatches 0",
+    "compat->choseong count 19",
+    "NFD len 8 NFC roundtrip True",
+    "NormalizationTest Part1 syllable rows 11172 of 11172",
+    "NFD column vs L/V/T formula mismatches 0",
+    "NFC column == source mismatches 0",
+    "local toNFC(NFD column) == source mismatches 0",
+    "dev UnicodeData vs local decomposition, 118 jamo code points: mismatches 0"
+   ]
+  },
+  {
+   "source_id": "src-4",
+   "title": "NormalizationTest.txt (Unicode Character Database test data, unicode-org/unicodetools, dev 19.0.0)",
+   "canonical_url": "https://github.com/unicode-org/unicodetools/blob/main/unicodetools/data/ucd/dev/NormalizationTest.txt",
+   "final_resolved_url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/dev/NormalizationTest.txt",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-11-09",
+   "retrieved_utc": "2026-12-09T21:10:00Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/NormalizationTest.txt",
+   "sha256": "b6d0f62697440af6e27b9f10b87fede9315b76ce09d99a948209abf13d3ef759",
+   "verbatim_excerpts": [
+    "#   source; NFC; NFD; NFKC; NFKD",
+    "#      c2 ==  toNFC(c1) ==  toNFC(c2) ==  toNFC(c3)",
+    "AC00;AC00;1100 1161;AC00;1100 1161;",
+    "D7A3;D7A3;1112 1175 11C2;D7A3;1112 1175 11C2;"
+   ]
+  },
+  {
+   "source_id": "src-5",
+   "title": "The Unicode Standard, Version 18.0.0, Core Specification, Chapter 3 (Conformance), Section 3.12 Conjoining Jamo Behavior",
+   "canonical_url": "https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "Unicode 18.0.0",
+   "published_date": "2026",
+   "retrieved_utc": "2026-12-09T23:05:00Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/core_spec_18_ch03.txt",
+   "sha256": "545d4e42cd9647dbaafcdb250c01a15f6b21a4614331006db63f7b475ca5e6f1",
+   "note": "local_copy is the HTML page with tags removed and whitespace collapsed (to match quotes); the fetched HTML is sources/core_spec_18_ch03.html, sha256 f9e158a640c88cb0aebf60e5f724ea4f957eca539c620fb1e161cb6c8f8fb22e. /versions/latest/ redirected to 18.0.0. published_date is the version year as labelled on the page; the exact release day was not read.",
+   "verbatim_excerpts": [
+    "3.12 Conjoining Jamo Behavior",
+    "SBase = 0xAC00, LBase = 0x1100, VBase = 0x1161, TBase = 0x11A7, LCount = 19, VCount = 21, TCount = 28, NCount = VCount * TCount, // 588 SCount = LCount * NCount; // 11172",
+    "SIndex = s - SBase",
+    "LIndex = SIndex div NCount",
+    "LPart = LBase + LIndex",
+    "LCount = 19 VCount = 21 TCount = 28 NCount = 588 (VCount * TCount) SCount = 11172 (LCount * NCount)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "ledger_version": 1,
+ "topic": "P² streaming quantile estimator (Jain & Chlamtac 1985)",
+ "sources": [
+  {
+   "source_id": "src-1",
+   "title": "Boost.Accumulators p_square_quantile.hpp (P² single-quantile accumulator)",
+   "canonical_url": "https://github.com/boostorg/accumulators/blob/develop/include/boost/accumulators/statistics/p_square_quantile.hpp",
+   "final_resolved_url": "https://raw.githubusercontent.com/boostorg/accumulators/develop/include/boost/accumulators/statistics/p_square_quantile.hpp",
+   "doi": null,
+   "authority_tier": 2,
+   "data_period": "2026",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T20:05:00Z",
+   "trace_completeness": "full",
+   "sha256": "93609a2b37171274c5ebb1733094c956763e0cdf73c7c8b4fc4dc978bbf6d2a4",
+   "note": "Peer-reviewed open-source implementation that cites the 1985 paper; used because the paper itself was unreachable.",
+   "verbatim_excerpt": "only five points (markers) are stored. The heights of these markers are the minimum and the maximum of the samples and the current estimates of the \\f$(p/2)\\f$-, \\f$p\\f$- and \\f$(1+p)/2\\f$-quantiles. | this->desired_positions[1] = float_type(1.) + float_type(2.) * this->p; | this->desired_positions[i] += this->positions_increments[i]; | if((d >= float_type(1.) && dp > float_type(1.)) || (d <= float_type(-1.) && dm < float_type(-1.))) | float_type h = this->heights[i] + sign_d / (dp - dm) * ((sign_d - dm) * hp + (dp - sign_d) * hm); | for(std::size_t i = 1; i <= 3; ++i) | return this->heights[2];"
+  },
+  {
+   "source_id": "src-2",
+   "title": "Perfolizer P2QuantileEstimator.cs (A. Akinshin)",
+   "canonical_url": "https://github.com/AndreyAkinshin/perfolizer/blob/master/src/Perfolizer/Perfolizer/Mathematics/QuantileEstimators/P2QuantileEstimator.cs",
+   "final_resolved_url": "https://raw.githubusercontent.com/AndreyAkinshin/perfolizer/master/src/Perfolizer/Perfolizer/Mathematics/QuantileEstimators/P2QuantileEstimator.cs",
+   "doi": null,
+   "authority_tier": 2,
+   "data_period": "2026",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T20:05:00Z",
+   "trace_completeness": "full",
+   "sha256": "b17f7124f78887845ccf2178aad8260c44db125379d23125b7e94212de4f94ad",
+   "note": "Implementation citing the paper (DOI 10.1145/4372.4378) plus the author's blog posts on rounding, initialization and adjusting order; the blog posts were not retrieved.",
+   "verbatim_excerpt": "ns[1] = Count * p / 2; ns[2] = Count * p; ns[3] = Count * (1 + p) / 2; ns[4] = Count; | if (p >= 0.5) { for (int i = 1; i <= 3; i++) Adjust(i); } else { for (int i = 3; i >= 1; i--) Adjust(i); } | if (d >= 1 && n[i + 1] - n[i] > 1 || d <= -1 && n[i - 1] - n[i] < -1) | return q[i] + d * (q[i + d] - q[i]) / (n[i + d] - n[i]); | if (Count <= 5) { Array.Sort(q, 0, Count); int index = (int)Math.Round((Count - 1) * p); return q[index]; } | InitializationStrategy strategy = InitializationStrategy.Adaptive | return q[i] + d / (n[i + 1] - n[i - 1]) * ( (n[i] - n[i - 1] + d) * (q[i + 1] - q[i]) / (n[i + 1] - n[i]) + (n[i + 1] - n[i] - d) * (q[i] - q[i - 1]) / (n[i] - n[i - 1]) );"
+  },
+  {
+   "source_id": "src-3",
+   "title": "Boost.Accumulators test/p_square_quantile.cpp (accuracy tolerance)",
+   "canonical_url": "https://github.com/boostorg/accumulators/blob/develop/test/p_square_quantile.cpp",
+   "final_resolved_url": "https://raw.githubusercontent.com/boostorg/accumulators/develop/test/p_square_quantile.cpp",
+   "doi": null,
+   "authority_tier": 2,
+   "data_period": "2026",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T20:05:00Z",
+   "trace_completeness": "full",
+   "sha256": "aac63027af504bd0bd9f8ef9cfed7b5c2f36f235561e6f4a702f6fe57af45414",
+   "verbatim_excerpt": "// tolerance in % double epsilon = 1; | boost::lagged_fibonacci607 rng; | for (int i=0; i<100000; ++i) | BOOST_CHECK_CLOSE( p_square_quantile(acc4), 0.5  , epsilon ); | BOOST_CHECK_CLOSE( p_square_quantile(acc5), 0.75 , epsilon ); | BOOST_CHECK_CLOSE( p_square_quantile(acc6), 0.9  , epsilon ); | BOOST_CHECK_CLOSE( p_square_quantile(acc7), 0.99 , epsilon ); | BOOST_CHECK_CLOSE( p_square_quantile(acc8), 0.999, epsilon );"
+  },
+  {
+   "source_id": "src-4",
+   "title": "Jain, R. & Chlamtac, I. (1985). The P² algorithm for dynamic calculation of quantiles and histograms without storing observations. Communications of the ACM 28(10), 1076-1085.",
+   "canonical_url": "https://doi.org/10.1145/4372.4378",
+   "doi": "10.1145/4372.4378",
+   "authority_tier": 1,
+   "data_period": "1985",
+   "published_date": "1985-10-01",
+   "retrieved_utc": "2026-12-09T20:05:00Z",
+   "trace_completeness": "unknown",
+   "note": "Body NOT retrieved: doi.org, dl.acm.org, api.crossref.org and the author's site are blocked by this environment's network policy. Bibliographic metadata only, as quoted in src-1 and src-2. Metadata-only citation => PARTIALLY_SUPPORTED for any content claim.",
+   "verbatim_excerpt": "R. Jain and I. Chlamtac, The P^2 algorithm for dynamic calculation of quantiles and histograms without storing observations, Communications of the ACM, Volume 28 (October), Number 10, 1985, p. 1076-1085."
+  },
+  {
+   "source_id": "src-5",
+   "title": "Local probe: transliterations of src-1 and src-2 run on identical streams",
+   "canonical_url": "probe_output.txt",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026-12-09",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T20:10:00Z",
+   "trace_completeness": "full",
+   "sha256": "07ddf987c2bbf6dd12cd7c6ee0399ad640ee11da624f1848cd6e0024bab3a15e",
+   "note": "Script probe_p2.py; Python 3.13.18; seed 1985; n=100000 per stream.",
+   "verbatim_excerpt": "uniform p=0.99 exact=0.989937 boost=0.989944 perfolizer=0.989944 relerr_boost=0.001% relerr_perf=0.001% | lognormal(0,1) p=0.95 exact=5.232578 boost=5.230209 perfolizer=5.228412 relerr_boost=0.045% relerr_perf=0.080% boost_vs_perf_absdiff=1.798e-03 | lognormal(0,1) p=0.99 exact=10.249766 boost=10.227143 perfolizer=10.222992 relerr_boost=0.221% relerr_perf=0.261% boost_vs_perf_absdiff=4.151e-03 | desired_pos_drift p=0.99 steps=999995 incremented=990000.0099922225 recomputed=990000.01 absdiff=7.777e-06"
+  }
+ ],
+ "conflicts": [
+  {
+   "between": [
+    "src-1",
+    "src-2"
+   ],
+   "topic": "desired marker positions",
+   "detail": "src-1 increments by dn each step (float accumulation); src-2 recomputes from the count. Probe src-5: estimates differ by up to 4.151e-03 (lognormal p99).",
+   "disclosed_in": "brief.html#conflicts"
+  },
+  {
+   "between": [
+    "src-1",
+    "src-2"
+   ],
+   "topic": "adjustment order",
+   "detail": "src-1 always adjusts markers 1..3 ascending; src-2 descends when p < 0.5. No effect for p95/p99.",
+   "disclosed_in": "brief.html#conflicts"
+  },
+  {
+   "between": [
+    "src-1",
+    "src-2"
+   ],
+   "topic": "result before 5 observations",
+   "detail": "src-1 returns heights[2] regardless of count; src-2 returns sorted sample at round((n-1)p) for n <= 5.",
+   "disclosed_in": "brief.html#conflicts"
+  },
+  {
+   "between": [
+    "src-1",
+    "src-2"
+   ],
+   "topic": "initialization",
+   "detail": "src-1 classic only; src-2 defaults to an Adaptive strategy whose rationale (blog) was not retrieved.",
+   "disclosed_in": "brief.html#conflicts"
+  }
+ ]
+}

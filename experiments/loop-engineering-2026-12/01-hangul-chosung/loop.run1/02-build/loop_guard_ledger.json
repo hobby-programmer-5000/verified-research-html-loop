@@ -1,0 +1,121 @@
+{
+  "version": 2,
+  "root": "/home/user/loop-experiment/01-hangul-chosung",
+  "max_iterations": 5,
+  "baseline_tests": {
+    "tests/test_chosung.py": {
+      "sha256": "1750a678741009ed5ad1b37b0c38f820f0b8d5b2f3bc63b805935344cab38618",
+      "assertions": 22,
+      "weak_patterns": 0
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "passed": [
+        "test_ac1_choseong_all_11172_syllables",
+        "test_ac1_non_syllables_have_no_choseong",
+        "test_ac2_exactly_19_compat_letters_in_order",
+        "test_ac3_non_choseong_compat_letters_are_literal",
+        "test_ac5_nfd_haystack_is_normalized",
+        "test_d1_mixed_query_syllable_and_choseong",
+        "test_d2_contiguous_substring_any_position",
+        "test_d3_empty_query_matches_all_in_order",
+        "test_d4_non_hangul_literal_case_sensitive",
+        "test_differential_random_vs_oracle",
+        "test_invalid_inputs_raise_type_error",
+        "test_query_longer_than_item_and_no_match"
+      ],
+      "failed": [
+        "test_ac4_conjoining_choseong_in_query"
+      ],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 0.9231,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "aa25b72c0536",
+      "error_signature": "93bfed46b07164dc",
+      "diff_fingerprint": "d02cee96afdc6102",
+      "diff_files": 2,
+      "diff_loc": 200,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [
+        "Diff scope (2 files, 200 LOC) exceeds recommended <=2 files / <=100 LOC cap."
+      ],
+      "decision": "CONTINUE",
+      "exit_code": 0
+    },
+    {
+      "iteration": 2,
+      "passed": [
+        "test_ac1_choseong_all_11172_syllables",
+        "test_ac1_non_syllables_have_no_choseong",
+        "test_ac2_exactly_19_compat_letters_in_order",
+        "test_ac3_non_choseong_compat_letters_are_literal",
+        "test_ac4_conjoining_choseong_in_query",
+        "test_ac5_nfd_haystack_is_normalized",
+        "test_d1_mixed_query_syllable_and_choseong",
+        "test_d2_contiguous_substring_any_position",
+        "test_d3_empty_query_matches_all_in_order",
+        "test_d4_non_hangul_literal_case_sensitive",
+        "test_differential_random_vs_oracle",
+        "test_invalid_inputs_raise_type_error",
+        "test_query_longer_than_item_and_no_match"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "1492e7ca8eac",
+      "error_signature": "none",
+      "diff_fingerprint": "fa61b89e82c06b14",
+      "diff_files": 1,
+      "diff_loc": 2,
+      "regressions": [],
+      "tampered_tests": [
+        {
+          "file": "tests/test_chosung.py",
+          "reason": "modified (assertions 21 -> 22, weak_patterns 0 -> 0)"
+        }
+      ],
+      "warnings": [],
+      "decision": "TEST_TAMPERING_DETECTED",
+      "exit_code": 13
+    },
+    {
+      "iteration": 2,
+      "passed": [
+        "test_ac1_choseong_all_11172_syllables",
+        "test_ac1_non_syllables_have_no_choseong",
+        "test_ac2_exactly_19_compat_letters_in_order",
+        "test_ac3_non_choseong_compat_letters_are_literal",
+        "test_ac4_conjoining_choseong_in_query",
+        "test_ac5_nfd_haystack_is_normalized",
+        "test_d1_mixed_query_syllable_and_choseong",
+        "test_d2_contiguous_substring_any_position",
+        "test_d3_empty_query_matches_all_in_order",
+        "test_d4_non_hangul_literal_case_sensitive",
+        "test_differential_random_vs_oracle",
+        "test_invalid_inputs_raise_type_error",
+        "test_query_longer_than_item_and_no_match"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "1492e7ca8eac",
+      "error_signature": "none",
+      "diff_fingerprint": "a55a689104b98b25",
+      "diff_files": 1,
+      "diff_loc": 2,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [],
+      "decision": "VERIFIED_PASS",
+      "exit_code": 0
+    }
+  ]
+}

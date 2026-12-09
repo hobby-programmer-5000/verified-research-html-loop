@@ -1,0 +1,55 @@
+{
+  "run": "run2",
+  "target": {
+    "P-1": "<= 1.0 s for 1,000,000 KeyedLimiter.try_acquire calls over 100,000 keys with explicit now (user assumption, unsourced)",
+    "P-2": "identical decision sequence (SHA-256)"
+  },
+  "workload": "bench/bench.py: Zipf-like keys (s=0.8) over 100,000 keys, 20,000 req/s Poisson arrivals, n in {1,1,1,2}, rate 5/s, burst 10; seed 2698",
+  "baseline": "bench/baseline_run2_token_bucket.py = build run 2 source (single-lock decision, _time validation)",
+  "profile": "loop/03-perf/profile_baseline.txt (300k calls, cProfile): isinstance/ABC checks in _positive and _time ~2.3 s of 3.43 s cumulative in KeyedLimiter.try_acquire; second layer TokenBucket.try_acquire 1.54 s",
+  "steps": [
+    {
+      "step": "baseline",
+      "s_median": 2.3359,
+      "repeats": 5,
+      "cpu": "2 (shared with a regress job on 0-2: indicative only)"
+    },
+    {
+      "step": "step1",
+      "change": "type-exact fast path for int/float in _positive and _time (same checks and messages; others take the original path)",
+      "s_median": 1.2643
+    },
+    {
+      "step": "step2",
+      "change": "KeyedLimiter decides inline under its single lock (TokenBucket arithmetic copied, bucket lock not taken: buckets are private and only touched under the limiter lock); trusted bucket constructor",
+      "s_median": 0.781
+    }
+  ],
+  "interleaved_ab_vs_build": {
+    "tool": "tools/ab_interleaved.py",
+    "cpu_pinned": 3,
+    "runs_per_side": 7,
+    "repeats_per_run": 3,
+    "baseline_median_s": 2.2601,
+    "after_median_s": 0.709,
+    "after_median_ci95": [
+      0.6943,
+      0.7877
+    ],
+    "after_rel_iqr_pct": 13.17,
+    "speedup_median": 3.188,
+    "speedup_ci95": [
+      2.869,
+      3.275
+    ],
+    "target_met_by_ci_upper": true,
+    "checksum": "998d40c00700f6b396848700c066d8d11be535620cfc89713f5a0836a412e338",
+    "checksum_parity": true,
+    "raw": "loop/03-perf/ab_acquire.json",
+    "note": "a regress job ran on CPUs 0-2 during part of the A/B; A and B are interleaved so both sides saw it"
+  },
+  "parity_probe": "loop/03-perf/parity_probe.py: 601,200 results (decisions, available, evict_idle, len, exceptions by type and message incl. bool/str/nan/inf/10**400/Fraction) vs baseline: 0 mismatches; control (accept inf) gives 31,747 mismatches",
+  "race_probe": "loop/03-perf/race_probe_after.txt: 0/40000 keys over burst on 3.13 GIL and 3.13t free-threaded",
+  "equivalent_mutants": "loop/03-perf/probe_equivalent_mutants_output.txt: #5/#11/#14/#20 0 differing of 60,000 sequences; controls 37,398 and 50,430",
+  "regression": "loop/03-perf/regression.log: static 0, 15/15 tests, parity probe 0, loop_guard VERIFIED_PASS, mutants 24 (20 killed, 4 equivalent, 0 timeouts), leak scan 0, 3.10/3.12/3.14/3.13t OK, OVERALL PASS (iteration 1 with the 4 survivors: regression_iter1.log)"
+}

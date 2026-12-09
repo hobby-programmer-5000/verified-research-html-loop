@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "source": "src/p2.py",
+  "mutants_tested": 10,
+  "mutants_killed": 10,
+  "filtered_dead_or_equiv": 0,
+  "kill_rate_pct": 100.0,
+  "min_killed_required": 8,
+  "results": [
+    {
+      "id": 0,
+      "kind": "cmp",
+      "line": 46,
+      "in_func": true,
+      "from": "GtE",
+      "to": "Gt",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 6,
+      "kind": "cmp",
+      "line": 71,
+      "in_func": true,
+      "from": "Lt",
+      "to": "LtE",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 12,
+      "kind": "binop",
+      "line": 90,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 17,
+      "kind": "binop",
+      "line": 95,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 23,
+      "kind": "binop",
+      "line": 97,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 29,
+      "kind": "binop",
+      "line": 98,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 35,
+      "kind": "binop",
+      "line": 99,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 40,
+      "kind": "binop",
+      "line": 99,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 46,
+      "kind": "binop",
+      "line": 103,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 52,
+      "kind": "cmp",
+      "line": 134,
+      "in_func": true,
+      "from": "NotEq",
+      "to": "Eq",
+      "result": "KILLED",
+      "test_rc": 1
+    }
+  ]
+}

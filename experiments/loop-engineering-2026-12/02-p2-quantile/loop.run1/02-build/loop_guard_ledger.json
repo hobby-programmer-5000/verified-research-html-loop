@@ -1,0 +1,115 @@
+{
+  "version": 2,
+  "root": "/home/user/loop-experiment/02-p2-quantile",
+  "max_iterations": 5,
+  "baseline_tests": {
+    "tests/test_p2.py": {
+      "sha256": "fdb00a8c643bba8328564b6c8e88cd032a7708dcaba7884aa86b09cf260c582e",
+      "assertions": 28,
+      "weak_patterns": 0
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "passed": [
+        "test_ac1_initialization_after_five",
+        "test_ac2_extremes_are_min_and_max",
+        "test_ac3_ac4_ac7_differential_vs_src2_reference",
+        "test_ac4_desired_positions_not_accumulated",
+        "test_ac5_small_n_exact_with_half_even_rounding",
+        "test_ac6_marker_invariants",
+        "test_ac8_accuracy_uniform_100k",
+        "test_d1_extend_equals_repeated_add",
+        "test_d1_int_observations_accepted",
+        "test_d1_multiquantile_equals_independent_estimators",
+        "test_d2_invalid_inputs",
+        "test_d4_constant_size_state"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "60d023689474",
+      "error_signature": "none",
+      "diff_fingerprint": "2579f6507b9bdcd3",
+      "diff_files": null,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [],
+      "decision": "VERIFIED_PASS",
+      "exit_code": 0
+    },
+    {
+      "iteration": 2,
+      "passed": [
+        "test_ac1_initialization_after_five",
+        "test_ac2_extremes_are_min_and_max",
+        "test_ac3_ac4_ac7_differential_vs_src2_reference",
+        "test_ac4_desired_positions_not_accumulated",
+        "test_ac5_small_n_exact_with_half_even_rounding",
+        "test_ac6_marker_invariants",
+        "test_ac8_accuracy_uniform_100k",
+        "test_d1_extend_equals_repeated_add",
+        "test_d1_int_observations_accepted",
+        "test_d1_multiquantile_equals_independent_estimators",
+        "test_d2_invalid_inputs",
+        "test_d4_constant_size_state"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "60d023689474",
+      "error_signature": "none",
+      "diff_fingerprint": "243f74dea13bd9d9",
+      "diff_files": null,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [
+        {
+          "file": "tests/test_p2.py",
+          "reason": "modified (assertions 26 -> 28, weak_patterns 0 -> 0)"
+        }
+      ],
+      "warnings": [],
+      "decision": "TEST_TAMPERING_DETECTED",
+      "exit_code": 13
+    },
+    {
+      "iteration": 3,
+      "passed": [
+        "test_ac1_initialization_after_five",
+        "test_ac2_extremes_are_min_and_max",
+        "test_ac3_ac4_ac7_differential_vs_src2_reference",
+        "test_ac4_desired_positions_not_accumulated",
+        "test_ac5_small_n_exact_with_half_even_rounding",
+        "test_ac6_marker_invariants",
+        "test_ac8_accuracy_uniform_100k",
+        "test_d1_extend_equals_repeated_add",
+        "test_d1_int_observations_accepted",
+        "test_d1_multiquantile_equals_independent_estimators",
+        "test_d2_invalid_inputs",
+        "test_d4_constant_size_state"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "60d023689474",
+      "error_signature": "none",
+      "diff_fingerprint": "bc4944c3bb6b2e16",
+      "diff_files": null,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [],
+      "decision": "VERIFIED_PASS",
+      "exit_code": 0
+    }
+  ]
+}

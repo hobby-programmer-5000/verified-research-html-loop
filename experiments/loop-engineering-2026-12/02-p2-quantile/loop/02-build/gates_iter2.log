@@ -1,0 +1,145 @@
+## static gates
+[PASS] Checked 3 file(s) across 2 target(s) with 0 errors.
+static_gates_exit=0
+
+## unittest
+test_ac1_initialization_after_five (test_p2.TestP2.test_ac1_initialization_after_five) ... ok
+test_ac2_extremes_are_min_and_max (test_p2.TestP2.test_ac2_extremes_are_min_and_max) ... ok
+test_ac3_ac4_ac7_differential_vs_src2_reference (test_p2.TestP2.test_ac3_ac4_ac7_differential_vs_src2_reference) ... ok
+test_ac4_desired_positions_not_accumulated (test_p2.TestP2.test_ac4_desired_positions_not_accumulated) ... ok
+test_ac5_small_n_exact_with_half_even_rounding (test_p2.TestP2.test_ac5_small_n_exact_with_half_even_rounding) ... ok
+test_ac6_marker_invariants (test_p2.TestP2.test_ac6_marker_invariants) ... ok
+test_ac8_accuracy_on_boost_test_stream (test_p2.TestP2.test_ac8_accuracy_on_boost_test_stream) ... ok
+test_d1_extend_equals_repeated_add (test_p2.TestP2.test_d1_extend_equals_repeated_add) ... ok
+test_d1_int_observations_accepted (test_p2.TestP2.test_d1_int_observations_accepted) ... ok
+test_d1_multiquantile_equals_independent_estimators (test_p2.TestP2.test_d1_multiquantile_equals_independent_estimators) ... ok
+test_d2_invalid_inputs (test_p2.TestP2.test_d2_invalid_inputs) ... ok
+test_d3_signed_zero_follows_src2_max_branch (test_p2.TestP2.test_d3_signed_zero_follows_src2_max_branch) ... ok
+test_d4_constant_size_state (test_p2.TestP2.test_d4_constant_size_state) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.504s
+
+OK
+unittest_exit=0
+
+## loop_guard record
+{
+  "iteration": 2,
+  "passed": [
+    "test_ac1_initialization_after_five",
+    "test_ac2_extremes_are_min_and_max",
+    "test_ac3_ac4_ac7_differential_vs_src2_reference",
+    "test_ac4_desired_positions_not_accumulated",
+    "test_ac5_small_n_exact_with_half_even_rounding",
+    "test_ac6_marker_invariants",
+    "test_ac8_accuracy_on_boost_test_stream",
+    "test_d1_extend_equals_repeated_add",
+    "test_d1_int_observations_accepted",
+    "test_d1_multiquantile_equals_independent_estimators",
+    "test_d2_invalid_inputs",
+    "test_d3_signed_zero_follows_src2_max_branch",
+    "test_d4_constant_size_state"
+  ],
+  "failed": [],
+  "holdout_passed": [],
+  "holdout_failed": [],
+  "visible_pass_rate": 1.0,
+  "holdout_pass_rate": null,
+  "behavioral_signature": "2cb908a9afa3",
+  "error_signature": "4c9db6ee293aa9d8",
+  "diff_fingerprint": "6fd38124d43c0229",
+  "diff_files": null,
+  "diff_loc": null,
+  "regressions": [],
+  "tampered_tests": [],
+  "warnings": [],
+  "decision": "VERIFIED_PASS",
+  "exit_code": 0,
+  "max_iterations": 5,
+  "next_action": "All recorded checks passed with zero regressions. Ready for clean-room audit & handoff."
+}
+loop_guard_record_exit=0
+
+## mutant smoke
+{"status": "PASS", "mutants_tested": 53, "mutants_killed": 51, "mutants_timed_out": 0, "mutants_declared_equivalent": 2, "kill_rate_pct": 100.0, "warnings": []}
+  #0 line 46 cmp GtE->Gt: KILLED
+  #1 line 60 cmp Lt->LtE: KILLED
+  #2 line 62 binop Add->Sub: KILLED
+  #3 line 63 cmp Eq->NotEq: KILLED
+  #4 line 66 binop Add->Sub: EQUIVALENT  [ns[:] = [0, 2 * p, 4 * p, 2 + 2 * p, 4]]  equivalent: dead store: ns[3] set at count 5 is overwritten by 'ns[3] = count * (1 + p) / 2' before _adjust (the only reader) runs; ns is not exposed
+  #5 line 68 cmp Lt->LtE: KILLED
+  #6 line 71 cmp Lt->LtE: KILLED
+  #7 line 73 cmp Lt->LtE: KILLED
+  #8 line 75 cmp Lt->LtE: KILLED
+  #9 line 77 cmp Lt->LtE: KILLED
+  #10 line 82 binop Add->Sub: KILLED
+  #11 line 86 binop Add->Sub: KILLED
+  #12 line 90 binop Add->Sub: KILLED
+  #13 line 94 binop Sub->Add: KILLED
+  #14 line 95 cmp GtE->Gt: KILLED
+  #15 line 95 cmp Gt->GtE: KILLED
+  #16 line 95 binop Sub->Add: KILLED
+  #17 line 95 binop Add->Sub: KILLED
+  #18 line 95 cmp LtE->Lt: KILLED
+  #19 line 95 cmp Lt->LtE: KILLED
+  #20 line 95 binop Sub->Add: KILLED
+  #21 line 95 binop Sub->Add: KILLED
+  #22 line 96 cmp Gt->GtE: EQUIVALENT  [s = 1 if d > 0 else -1]  equivalent: unreachable difference: inside the branch d >= 1 or d <= -1, so d == 0 never occurs and d > 0 equals d >= 0
+  #23 line 97 binop Add->Sub: KILLED
+  #24 line 97 binop Sub->Add: KILLED
+  #25 line 97 binop Add->Sub: KILLED
+  #26 line 97 binop Sub->Add: KILLED
+  #27 line 98 binop Add->Sub: KILLED
+  #28 line 98 binop Add->Sub: KILLED
+  #29 line 98 binop Sub->Add: KILLED
+  #30 line 98 binop Sub->Add: KILLED
+  #31 line 98 binop Sub->Add: KILLED
+  #32 line 98 binop Add->Sub: KILLED
+  #33 line 98 binop Sub->Add: KILLED
+  #34 line 98 binop Add->Sub: KILLED
+  #35 line 99 binop Sub->Add: KILLED
+  #36 line 99 binop Sub->Add: KILLED
+  #37 line 99 binop Add->Sub: KILLED
+  #38 line 99 binop Sub->Add: KILLED
+  #39 line 99 binop Sub->Add: KILLED
+  #40 line 99 binop Sub->Add: KILLED
+  #41 line 99 binop Sub->Add: KILLED
+  #42 line 100 binop Sub->Add: KILLED
+  #43 line 100 binop Add->Sub: KILLED
+  #44 line 103 binop Add->Sub: KILLED
+  #45 line 103 binop Sub->Add: KILLED
+  #46 line 103 binop Add->Sub: KILLED
+  #47 line 103 binop Sub->Add: KILLED
+  #48 line 103 binop Add->Sub: KILLED
+  #49 line 113 cmp Eq->NotEq: KILLED
+  #50 line 115 cmp LtE->Lt: KILLED
+  #51 line 116 binop Sub->Add: KILLED
+  #52 line 134 cmp NotEq->Eq: KILLED
+mutant_smoke_exit=0
+
+## leak scan
+[SCAN] files=1 | findings=0 (HIGH=0, MEDIUM=0)
+leak_scan_exit=0
+
+## python 3.10
+3.10.20 UCD 13.0.0 GIL True
+OK  (Ran 13 tests in 4.523s)
+python_3.10_exit=0
+
+## python 3.12
+3.12.13 UCD 15.0.0 GIL True
+OK  (Ran 13 tests in 3.357s)
+python_3.12_exit=0
+
+## python 3.14
+3.14.6 UCD 16.0.0 GIL True
+OK  (Ran 13 tests in 3.480s)
+python_3.14_exit=0
+
+## python 3.13t
+3.13.14 UCD 15.1.0 GIL False
+OK  (Ran 13 tests in 5.287s)
+python_3.13t_exit=0
+
+OVERALL PASS

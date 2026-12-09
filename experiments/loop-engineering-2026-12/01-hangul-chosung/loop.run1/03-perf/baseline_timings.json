@@ -1,0 +1,12 @@
+{
+  "impl": "bench/baseline_chosung.py",
+  "n_items": 100000,
+  "n_queries": 200,
+  "warmup_queries": 6,
+  "build_ms": 5.93,
+  "p50_ms": 69.186,
+  "p95_ms": 130.86,
+  "max_ms": 157.599,
+  "sha256": "7470b80b69d816cb16a2412307ca5cb30e91706839b51b68aa4f18cd88532458",
+  "python": "3.13.18"
+}

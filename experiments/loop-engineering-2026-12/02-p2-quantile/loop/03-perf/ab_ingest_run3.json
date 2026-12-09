@@ -1,0 +1,57 @@
+{
+  "metric": "ingest_s_median",
+  "runs_per_side": 7,
+  "cpu_pinned": 3,
+  "order": "ABBAABBAABBAAB",
+  "checksum_parity": true,
+  "checksum": "2b83842c7cc8629b2d4d05ebfa61e423e9bb9d4eee81279b0693933aa1e01638",
+  "A": {
+    "cmd": "python3 -B bench/bench.py --impl bench/baseline_p2.py --repeats 3 --timings-out {out}",
+    "n": 7,
+    "median": 2.1874,
+    "p25": 2.1545,
+    "p75": 2.2731,
+    "min": 2.1008,
+    "max": 2.2984,
+    "rel_iqr_pct": 5.42,
+    "values": [
+      2.2483,
+      2.1008,
+      2.157,
+      2.2731,
+      2.2984,
+      2.1545,
+      2.1874
+    ]
+  },
+  "B": {
+    "cmd": "python3 -B bench/bench.py --impl src/p2.py --repeats 3 --timings-out {out}",
+    "n": 7,
+    "median": 0.9096,
+    "p25": 0.885,
+    "p75": 0.9338,
+    "min": 0.8826,
+    "max": 0.9977,
+    "rel_iqr_pct": 5.36,
+    "values": [
+      0.9338,
+      0.9246,
+      0.9977,
+      0.8964,
+      0.885,
+      0.8826,
+      0.9096
+    ]
+  },
+  "B_median_ci95": [
+    0.885,
+    0.9338
+  ],
+  "speedup_median": 2.405,
+  "speedup_ci95": [
+    2.31,
+    2.54
+  ],
+  "target": 1.0,
+  "target_met": true
+}

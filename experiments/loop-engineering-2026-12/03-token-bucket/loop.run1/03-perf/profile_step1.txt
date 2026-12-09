@@ -1,0 +1,17 @@
+         1686445 function calls in 0.624 seconds
+
+   Ordered by: internal time
+   List reduced from 10 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   200000    0.199    0.000    0.624    0.000 /home/user/loop-experiment/03-token-bucket/src/token_bucket.py:92(try_acquire)
+   200000    0.121    0.000    0.223    0.000 /home/user/loop-experiment/03-token-bucket/src/token_bucket.py:64(_acquire_valid)
+   200000    0.072    0.000    0.084    0.000 /home/user/loop-experiment/03-token-bucket/src/token_bucket.py:44(_tokens_at)
+   200000    0.069    0.000    0.069    0.000 {method 'get' of 'dict' objects}
+    86444    0.054    0.000    0.064    0.000 /home/user/loop-experiment/03-token-bucket/src/token_bucket.py:53(_trusted)
+   200000    0.046    0.000    0.046    0.000 /home/user/loop-experiment/03-token-bucket/src/token_bucket.py:17(_positive)
+   400000    0.042    0.000    0.042    0.000 {method '__exit__' of '_thread.lock' objects}
+   113556    0.012    0.000    0.012    0.000 {built-in method builtins.min}
+
+
+

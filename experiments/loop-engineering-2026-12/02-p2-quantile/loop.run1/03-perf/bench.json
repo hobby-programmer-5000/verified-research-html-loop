@@ -1,0 +1,63 @@
+{
+  "target": {
+    "P-1": "<= 1.0 s to ingest 1,000,000 observations into MultiQuantile((0.95, 0.99)) (unsourced assumption)",
+    "P-2": "bit-exact estimates before/after"
+  },
+  "stream": "1,000,000 lognormal(0,1), seed 1985; in-process timing, median of 3",
+  "steps": [
+    {
+      "step": "baseline",
+      "change": "-",
+      "evidence": null,
+      "ingest_s_median": 2.3396,
+      "ns_per_obs": 2339.6,
+      "sha256": "2b83842c7cc8629b2d4d05ebfa61e423e9bb9d4eee81279b0693933aa1e01638"
+    },
+    {
+      "step": "step1",
+      "change": "validation fast path (type(x) is float) + validate once per observation in MultiQuantile",
+      "evidence": "profile_baseline.txt: _check_observation 0.683 of 1.373 s cumulative in add (ABC isinstance)",
+      "ingest_s_median": 1.7241,
+      "ns_per_obs": 1724.1,
+      "sha256": "2b83842c7cc8629b2d4d05ebfa61e423e9bb9d4eee81279b0693933aa1e01638"
+    },
+    {
+      "step": "step2",
+      "change": "inline _adjust into the add loop, neighbours read into locals, same float operation order",
+      "evidence": "profile_step1.txt: _adjust 1.2M calls; markers move on 80.0% (p95) / 82.7% (p99) of steps, so a skip fast path was rejected",
+      "ingest_s_median": 1.376,
+      "ns_per_obs": 1376.0,
+      "sha256": "2b83842c7cc8629b2d4d05ebfa61e423e9bb9d4eee81279b0693933aa1e01638"
+    },
+    {
+      "step": "step3",
+      "change": "MultiQuantile.extend specialized loop (bound methods, no per-observation add call)",
+      "evidence": null,
+      "ingest_s_median": 1.3185,
+      "ns_per_obs": 1318.5,
+      "sha256": "2b83842c7cc8629b2d4d05ebfa61e423e9bb9d4eee81279b0693933aa1e01638"
+    },
+    {
+      "step": "step4",
+      "change": "desired positions as a local tuple, unrolled position increments",
+      "evidence": null,
+      "ingest_s_median": 1.204,
+      "ns_per_obs": 1204.0,
+      "sha256": "2b83842c7cc8629b2d4d05ebfa61e423e9bb9d4eee81279b0693933aa1e01638"
+    }
+  ],
+  "in_process_speedup": 1.94,
+  "subprocess_ab": {
+    "status": "PASS",
+    "before_median_ms": 2543.4751,
+    "after_median_ms": 1593.0802,
+    "speedup": 1.6,
+    "note": "includes generating 1M observations and interpreter start",
+    "output_sha256_equal": true
+  },
+  "P-1_met": false,
+  "P-2_met": true,
+  "stop_reason": "diminishing returns (step3 +4%, step4 +9%); the remaining 17% would need unrolling the marker loop three times, rejected as complexity disproportionate to an unsourced target",
+  "parity_probe": "loop/03-perf/parity_probe.py: 431,590 per-step checks + 80 multi-quantile configs, 0 mismatches",
+  "mutant_note": "regression mutant smoke 9/10; survivor id 56 (line 177 x - x -> x + x) is equivalent: only routes nonzero floats through the slow validator, same results"
+}

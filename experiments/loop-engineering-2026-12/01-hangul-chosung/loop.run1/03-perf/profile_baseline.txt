@@ -1,0 +1,17 @@
+         55761126 function calls in 15.793 seconds
+
+   Ordered by: internal time
+   List reduced from 12 to 8 due to restriction <8>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       40    6.647    0.166   15.793    0.395 /home/user/loop-experiment/01-hangul-chosung/bench/baseline_chosung.py:61(search)
+ 18048207    3.181    0.000    6.631    0.000 /home/user/loop-experiment/01-hangul-chosung/bench/baseline_chosung.py:70(<genexpr>)
+  8913339    1.762    0.000    7.428    0.000 {built-in method builtins.all}
+  9134868    1.449    0.000    3.449    0.000 /home/user/loop-experiment/01-hangul-chosung/bench/baseline_chosung.py:41(_char_matches)
+  3877947    1.377    0.000    2.001    0.000 /home/user/loop-experiment/01-hangul-chosung/bench/baseline_chosung.py:23(choseong)
+ 11877947    1.048    0.000    1.048    0.000 {built-in method builtins.len}
+  3878030    0.325    0.000    0.325    0.000 {built-in method builtins.ord}
+    30584    0.005    0.000    0.005    0.000 {method 'append' of 'list' objects}
+
+
+

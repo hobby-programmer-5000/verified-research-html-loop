@@ -1,0 +1,2 @@
+lagged_fibonacci607 port vs compiled Boost 1.83: 1000000 samples, bit mismatches 0
+sha256(hex of first 100000) boost 34dfaf33716bdffbaf05c18ff756f108d5c91d4197514ed8d8c175126b5b703c port 34dfaf33716bdffbaf05c18ff756f108d5c91d4197514ed8d8c175126b5b703c

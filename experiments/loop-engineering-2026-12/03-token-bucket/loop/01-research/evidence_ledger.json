@@ -1,0 +1,242 @@
+{
+ "ledger_version": 2,
+ "topic": "Token bucket rate limiter",
+ "sources": [
+  {
+   "source_id": "src-1",
+   "title": "golang.org/x/time/rate rate.go (Go project)",
+   "canonical_url": "https://github.com/golang/time/blob/master/rate/rate.go",
+   "final_resolved_url": "https://raw.githubusercontent.com/golang/time/master/rate/rate.go",
+   "doi": null,
+   "authority_tier": 2,
+   "data_period": "2026",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T20:40:00Z",
+   "trace_completeness": "full",
+   "sha256": "91e9f16a4b3b71c524d64b6125f1a8059f2fd1f1f0b7046c0708df0322d29330",
+   "note": "Widely used Go-team implementation; RFC 2697/2698 were unreachable (network policy), so implementations are the best available sources. The snapshot is byte-identical to module golang.org/x/time v0.16.0 (same SHA-256), which src-5 runs.",
+   "verbatim_excerpts": [
+    "It implements a \"token bucket\" of size b, initially full and refilled at rate r tokens per second.",
+    "Informally, in any large enough time interval, the Limiter limits the rate to r tokens per second, with a maximum burst size of b events.",
+    "Burst is the maximum number of tokens that can be consumed in a single call to Allow, Reserve, or Wait",
+    "tokens: float64(b),",
+    "return lim.reserveN(t, n, 0).ok",
+    "ok := n <= lim.burst && waitDuration <= maxFutureReserve",
+    "lim.last = t",
+    "if t.Before(last) { last = t }",
+    "if burst := float64(lim.burst); tokens > burst { tokens = burst }",
+    "Limiter is safe for simultaneous use by multiple goroutines.",
+    "if ok { r.tokens = n r.timeToAct = t.Add(waitDuration) // Update state lim.last = t lim.tokens = tokens",
+    "return time.Duration(duration)"
+   ],
+   "local_copy": "sources/rate.go"
+  },
+  {
+   "source_id": "src-2",
+   "title": "Linux net/sched/sch_tbf.c (Token Bucket Filter qdisc)",
+   "canonical_url": "https://github.com/torvalds/linux/blob/master/net/sched/sch_tbf.c",
+   "final_resolved_url": "https://raw.githubusercontent.com/torvalds/linux/master/net/sched/sch_tbf.c",
+   "doi": null,
+   "authority_tier": 2,
+   "data_period": "2026",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T20:40:00Z",
+   "trace_completeness": "full",
+   "sha256": "418bbc522960c69f264fe76ca20a23158a9f93c84738e6f75d08de71c94e3813",
+   "verbatim_excerpts": [
+    "A data flow obeys TBF with rate R and depth B, if for any time interval t_i...t_f the number of transmitted bits does not exceed B + R*(t_f-t_i).",
+    "s_i+....+s_k <= B + R*(t_k - t_i)",
+    "Let N(t_i) be B/R initially and N(t) grow continuously with time as:",
+    "N(t+delta) = min{B/R, N(t) + delta}",
+    "it may be transmitted only at the time t_* when S/R <= N(t_*),"
+   ],
+   "local_copy": "sources/sch_tbf.c"
+  },
+  {
+   "source_id": "src-3",
+   "title": "Guava SmoothRateLimiter.java",
+   "canonical_url": "https://github.com/google/guava/blob/master/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java",
+   "final_resolved_url": "https://raw.githubusercontent.com/google/guava/master/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java",
+   "doi": null,
+   "authority_tier": 2,
+   "data_period": "2026",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-09T20:40:00Z",
+   "trace_completeness": "full",
+   "sha256": "f2e0b3b73950f6e8133919007057b003ddd4b898ce7c1fbadffe4f75bb33fdb9",
+   "verbatim_excerpts": [
+    "A much better approach is to /allow/ the request right away (as if it was an acquire(1) request instead), and postpone /subsequent/ requests as needed.",
+    "? 0.0 // initial state",
+    "storedPermits = min(maxPermits, storedPermits + newPermits);"
+   ],
+   "local_copy": "sources/SmoothRateLimiter.java"
+  },
+  {
+   "source_id": "src-4",
+   "title": "Local probe: float-seconds transliteration of src-1 advance/AllowN (probe_tb.py)",
+   "authority_tier": 1,
+   "data_period": "2026-12-09",
+   "published_date": "2026-12-09",
+   "retrieved_utc": "2026-12-10T00:20:00Z",
+   "trace_completeness": "full",
+   "sha256": "10a3c84535021fa772acea1016f6b91172e3f5c37661993af10313491b6ba5be",
+   "note": "Script probe_tb.py; Python 3.13.18; TBF conformance checked exactly (Fraction) over all pairs of granted events.",
+   "verbatim_excerpts": [
+    "clock_backwards r=1 b=10: tokens 1 at last=10, allow at t=5 -> True, last=5.0; then at t=10 granted=5 (no time passed since t=10; a monotonic-last design grants 0)",
+    "tbf_conformance r=50 b=20 granted_events=2505 max_excess_over_B_plus_R_dt_all_pairs=-7.942e-05 (<=0 means conformant)"
+   ],
+   "source_type": "local_probe",
+   "local_path": "probe_output.txt"
+  },
+  {
+   "source_id": "src-5",
+   "title": "Local probe: real golang.org/x/time/rate v0.16.0 (go1.26) - clock step back, 4 decision traces vs the float model, exact TBF conformance",
+   "source_type": "local_probe",
+   "local_path": "probe_go_output.txt",
+   "sha256": "c8d74f2b7776311c910323e4f736603181ed3d0e44299889b14c2dd6844d0fc3",
+   "authority_tier": 1,
+   "data_period": "2026-12-10",
+   "published_date": "2026-12-10",
+   "retrieved_utc": "2026-12-10T00:25:00Z",
+   "trace_completeness": "full",
+   "note": "Scripts go_probe/main.go and probe_go_crosscheck.py. Traces use integer-nanosecond times; conformance is checked with Fraction arithmetic over all pairs of granted events (O(n) prefix-minimum form, checked equal to brute force).",
+   "verbatim_excerpts": [
+    "go x/time/rate v0.16.0 r=1 b=10: granted 9 at t=10, tokens left 1.0",
+    "AllowN at t=5 (clock stepped back 5 s) -> true",
+    "then at t=10 again: granted 5 of 10 (a design that never moves last backwards grants 0)",
+    "trace r=50.0 b=20: events 20000, go granted 2505, go-vs-float-model decision differences 0, max excess over B+R*dt -4.434e-04 over all pairs (conformant)",
+    "trace r=3.7 b=5: events 20000, go granted 2462, go-vs-float-model decision differences 0, max excess over B+R*dt -8.485e-05 over all pairs (conformant)",
+    "trace r=1000.0 b=1: events 20000, go granted 5028, go-vs-float-model decision differences 0, max excess over B+R*dt 0.000e+00 over all pairs (conformant)",
+    "trace r=0.25 b=3: events 20000, go granted 2509, go-vs-float-model decision differences 0, max excess over B+R*dt 0.000e+00 over all pairs (conformant)",
+    "TOTAL decisions compared 80000, differences 0"
+   ]
+  },
+  {
+   "source_id": "src-6",
+   "title": "Local probe: real Guava 33.3.1 RateLimiter (SmoothBursty) with a fake clock",
+   "source_type": "local_probe",
+   "local_path": "probe_guava_output.txt",
+   "sha256": "2e33634a9ef03010de326d3daa3d63182f0cf6f976f1138943b97cbb84d84a7d",
+   "authority_tier": 1,
+   "data_period": "2026-12-10",
+   "published_date": "2026-12-10",
+   "retrieved_utc": "2026-12-10T00:30:00Z",
+   "trace_completeness": "full",
+   "note": "guava_probe/.../GuavaProbe.java, placed in Guava's package to reach RateLimiter.create(double, SleepingStopwatch). Jar SHA-1 852f8b36... equals Maven Central's published .sha1.",
+   "verbatim_excerpts": [
+    "guava 33.3.1 SmoothBursty r=5/s at t=0 (fresh): granted 1 of 10 single permits",
+    "fresh limiter, tryAcquire(10) at t=0 -> true (10 > 5 = 1 s of permits)",
+    "then tryAcquire(1) at t=1.0 -> false, at t=1.999 -> false, at t=2.0 -> true",
+    "after 10 s idle (stored permits capped at 5): granted 6 of 20 single permits at t=10"
+   ]
+  },
+  {
+   "source_id": "src-7",
+   "title": "Guava 33.3.1-jre sources jar, SmoothRateLimiter.java (Maven Central)",
+   "canonical_url": "https://repo1.maven.org/maven2/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre-sources.jar",
+   "doi": null,
+   "authority_tier": 2,
+   "data_period": "2024",
+   "published_date": "2024-09-23",
+   "retrieved_utc": "2026-12-10T00:28:00Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/SmoothRateLimiter_33.3.1.java",
+   "sha256": "4ba4bd9fe74dc4d468dd77c7d37751c0d088f0ace273eb9d78db9ca989bff1b9",
+   "note": "Jar SHA-1 e788c9bc... equals Maven Central's .sha1. Differs from the src-3 (master) snapshot only in an annotation, two 'final' modifiers and a blank line (sources/SmoothRateLimiter_master_vs_33.3.1.diff). published_date is the HTTP Last-Modified of the sources jar on Maven Central (Mon, 23 Sep 2024 20:12:57 GMT).",
+   "verbatim_excerpts": [
+    "? 0.0 // initial state",
+    "storedPermits = min(maxPermits, storedPermits + newPermits);"
+   ]
+  },
+  {
+   "source_id": "src-8",
+   "title": "RFC 2697: A Single Rate Three Color Marker (Heinanen, Guerin; Informational, September 1999)",
+   "canonical_url": "https://www.rfc-editor.org/rfc/rfc2697.txt",
+   "doi": "10.17487/RFC2697",
+   "local_copy": "sources/rfc2697.txt",
+   "sha256": "a5f862a1997cf6fe230242ce04a726e75af798f07af7bbc012f20fa8540b6541",
+   "note": "IETF publication, category Informational (not standards track).",
+   "verbatim_excerpts": [
+    "The token buckets C and E are initially (at time 0) full, i.e., the token count Tc(0) = CBS and the token count Te(0) = EBS.",
+    "the token counts Tc and Te are updated CIR times per second as follows:",
+    "If Tc is less than CBS, Tc is incremented by one, else",
+    "If Tc(t)-B >= 0, the packet is green and Tc is decremented by B down to the minimum value of 0, else",
+    "the packet is red and neither Tc nor Te is decremented.",
+    "Category: Informational"
+   ],
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-10T01:40:00Z",
+   "data_period": "1999",
+   "published_date": "1999-09-01"
+  },
+  {
+   "source_id": "src-9",
+   "title": "RFC 2698: A Two Rate Three Color Marker (Heinanen, Guerin; Informational, September 1999)",
+   "canonical_url": "https://www.rfc-editor.org/rfc/rfc2698.txt",
+   "doi": "10.17487/RFC2698",
+   "local_copy": "sources/rfc2698.txt",
+   "sha256": "5ed1953c5d027b87b97316312e117ff747fdb8a73503e4af62fe7977361520bd",
+   "note": "IETF publication, category Informational.",
+   "verbatim_excerpts": [
+    "The token buckets P and C are initially (at time 0) full, i.e., the token count Tp(0) = PBS and the token count Tc(0) = CBS.",
+    "the token count Tp is incremented by one PIR times per second up to PBS",
+    "If Tp(t)-B < 0, the packet is red, else"
+   ],
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-10T01:40:00Z",
+   "data_period": "1999",
+   "published_date": "1999-09-01"
+  },
+  {
+   "source_id": "src-10",
+   "title": "Local probe: build-version TokenBucket with now = inf (probe_inf_now.py)",
+   "source_type": "local_probe",
+   "local_path": "probe_inf_output.txt",
+   "sha256": "2fa14e96c5fecb1b0c14c60d55b32e0605273936b9362a5100d274e16993f0e6",
+   "authority_tier": 1,
+   "data_period": "2026-12-10",
+   "published_date": "2026-12-10",
+   "retrieved_utc": "2026-12-10T01:55:00Z",
+   "trace_completeness": "full",
+   "note": "Motivates the D-2 time-value rule (design decision, not a sourced fact).",
+   "verbatim_excerpts": [
+    "burst 3, rate 1: acquire 3 at now=inf -> True tokens 0.0 last inf",
+    "then available(now=inf) -> 0.0 (inf <= inf, no refill)",
+    "a variant using now < last computes 0.0 + (inf - inf) * 1.0 = nan -> min(3, nan) = 3.0"
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "between": [
+    "src-1",
+    "src-2",
+    "src-3"
+   ],
+   "topic": "initial bucket state",
+   "detail": "src-1 and src-2 start full; src-3 SmoothBursty starts with 0 stored permits. Real Guava 33.3.1 (src-6): a fresh r=5/s limiter grants 1 of 10 immediate single permits.",
+   "disclosed_in": "brief.html#conflicts"
+  },
+  {
+   "between": [
+    "src-1",
+    "src-3"
+   ],
+   "topic": "request larger than available tokens",
+   "detail": "src-1 Allow refuses without consuming; src-3 grants immediately and delays subsequent requests. Real Guava 33.3.1 (src-6): tryAcquire(10) on a fresh r=5/s limiter succeeds; the next permit is refused until t=2.0 s.",
+   "disclosed_in": "brief.html#conflicts"
+  },
+  {
+   "between": [
+    "src-1",
+    "src-4",
+    "src-5"
+   ],
+   "topic": "clock stepping backwards",
+   "detail": "src-1 sets last = t on success; the transliteration (src-4) and the real library v0.16.0 (src-5) both grant 5 extra tokens after the clock steps back from t=10 to t=5 and returns.",
+   "disclosed_in": "brief.html#conflicts"
+  }
+ ]
+}

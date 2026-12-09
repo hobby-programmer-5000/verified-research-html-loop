@@ -1,0 +1,24 @@
+1843fa93af4cedd162719fde027122a020aa57fb858156f16b575faa9ac61153
+Wed Dec  9 23:13:45 2026    /tmp/claude-0/s/928834112816/scratchpad/exp3_prof
+
+         16799607 function calls (16799224 primitive calls) in 4.460 seconds
+
+   Ordered by: internal time
+   List reduced from 492 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  2829518    0.480    0.000    1.505    0.000 {built-in method builtins.isinstance}
+   742942    0.397    0.000    1.175    0.000 /home/user/loop-experiment/03-token-bucket/bench/baseline_run2_token_bucket.py:17(_positive)
+   300000    0.387    0.000    3.434    0.000 /home/user/loop-experiment/03-token-bucket/bench/baseline_run2_token_bucket.py:86(try_acquire)
+  1414412    0.334    0.000    0.763    0.000 {built-in method _abc._abc_instancecheck}
+   671470    0.333    0.000    1.171    0.000 /home/user/loop-experiment/03-token-bucket/bench/baseline_run2_token_bucket.py:26(_time)
+   300000    0.310    0.000    1.544    0.000 /home/user/loop-experiment/03-token-bucket/bench/baseline_run2_token_bucket.py:58(try_acquire)
+  1414412    0.262    0.000    1.025    0.000 <frozen abc>:117(__instancecheck__)
+1114417/1114415    0.249    0.000    0.429    0.000 <frozen abc>:121(__subclasscheck__)
+        1    0.232    0.232    4.426    4.426 bench/bench.py:11(main)
+1114417/1114415    0.180    0.000    0.180    0.000 {built-in method _abc._abc_subclasscheck}
+   300000    0.132    0.000    0.203    0.000 /usr/local/lib/python3.13/random.py:245(_randbelow_with_getrandbits)
+   300000    0.128    0.000    0.374    0.000 /usr/local/lib/python3.13/random.py:345(choice)
+
+
+

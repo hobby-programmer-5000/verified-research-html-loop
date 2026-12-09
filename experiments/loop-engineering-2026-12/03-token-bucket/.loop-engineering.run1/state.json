@@ -1,0 +1,81 @@
+{
+  "schema": "loop-engineering/state@1",
+  "created_utc": "2026-12-09T19:49:44Z",
+  "goal": "토큰 버킷 레이트 리미터: 근거 → 구현·테스트 → 키별 처리량",
+  "max_backedges": 2,
+  "backedges": 0,
+  "stages": {
+    "research": {
+      "skill": "verified-research-html-loop",
+      "status": "VERIFIED_PASS",
+      "artifacts": [
+        "loop/01-research/spec.md",
+        "loop/01-research/brief.html",
+        "loop/01-research/evidence_ledger.json",
+        "loop/01-research/gates.log"
+      ],
+      "note": "RFC 2697/2698 unreachable: grounded on Go, Linux TBF, Guava sources + local probe; D-3 deliberately deviates from Go; P-1 unsourced",
+      "runs": 1
+    },
+    "build": {
+      "skill": "sandbox-build-verify-loop",
+      "status": "VERIFIED_PASS",
+      "artifacts": [
+        "loop/02-build/verification.md",
+        "loop/02-build/tests_iter2.log",
+        "loop/02-build/mutant_smoke.json",
+        "loop/02-build/loop_guard_ledger.json"
+      ],
+      "note": "",
+      "runs": 1
+    },
+    "perf": {
+      "skill": "perf-debug-engineering",
+      "status": "VERIFIED_PASS",
+      "artifacts": [
+        "loop/03-perf/bench.json",
+        "loop/03-perf/regression.log"
+      ],
+      "note": "",
+      "runs": 1
+    }
+  },
+  "history": [
+    {
+      "utc": "2026-12-09T19:49:44Z",
+      "event": "start",
+      "stage": "research",
+      "run": 1
+    },
+    {
+      "utc": "2026-12-09T19:49:44Z",
+      "event": "finish",
+      "stage": "research",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-09T19:50:45Z",
+      "event": "start",
+      "stage": "build",
+      "run": 1
+    },
+    {
+      "utc": "2026-12-09T19:51:42Z",
+      "event": "finish",
+      "stage": "build",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-09T19:51:54Z",
+      "event": "start",
+      "stage": "perf",
+      "run": 1
+    },
+    {
+      "utc": "2026-12-09T19:55:46Z",
+      "event": "finish",
+      "stage": "perf",
+      "status": "VERIFIED_PASS"
+    }
+  ]
+}

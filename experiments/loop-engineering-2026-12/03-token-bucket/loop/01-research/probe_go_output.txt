@@ -1,0 +1,8 @@
+go x/time/rate v0.16.0 r=1 b=10: granted 9 at t=10, tokens left 1.0
+AllowN at t=5 (clock stepped back 5 s) -> true
+then at t=10 again: granted 5 of 10 (a design that never moves last backwards grants 0)
+trace r=50.0 b=20: events 20000, go granted 2505, go-vs-float-model decision differences 0, max excess over B+R*dt -4.434e-04 over all pairs (conformant)
+trace r=3.7 b=5: events 20000, go granted 2462, go-vs-float-model decision differences 0, max excess over B+R*dt -8.485e-05 over all pairs (conformant)
+trace r=1000.0 b=1: events 20000, go granted 5028, go-vs-float-model decision differences 0, max excess over B+R*dt 0.000e+00 over all pairs (conformant)
+trace r=0.25 b=3: events 20000, go granted 2509, go-vs-float-model decision differences 0, max excess over B+R*dt 0.000e+00 over all pairs (conformant)
+TOTAL decisions compared 80000, differences 0
