@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""Optional zero-dependency offline Chromium/Edge CDP DOM SVG getBBox()+getCTM() probe.
+
+Launches a local headless browser with offline host isolation (`MAP * ~NOTFOUND , EXCLUDE 127.0.0.1`),
+measures exact rendered `<svg>` `<text>` bounding boxes via `getBBox()` + `getCTM()`, and verifies
+viewBox clipping and text-to-text overlaps. Gracefully reports `skipped_missing_tool` if no local
+Chromium/Edge binary is available.
+
+Exit codes:
+  0  PASS (or SKIPPED when --allow-missing and browser unavailable)
+  2  Rendered SVG clipping or severe overlap detected
+  4  Invalid arguments or file missing
+  5  Browser launch / CDP timeout or unavailable (without --allow-missing)
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import http.server
+import json
+import os
+import pathlib
+import shutil
+import signal
+import socket
+import struct
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import urllib.parse
+import urllib.request
+from typing import Any
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+
+def find_chromium_binary() -> str | None:
+    for name in ("chrome", "google-chrome", "chromium", "chromium-browser", "msedge"):
+        found = shutil.which(name)
+        if found:
+            return found
+    candidates = [
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+        "/usr/bin/google-chrome",
+        "/usr/bin/chromium",
+        "/usr/bin/chromium-browser",
+    ]
+    for c in candidates:
+        if pathlib.Path(c).exists():
+            return c
+    return None
+
+
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
+
+def _kill_tree(pid: int) -> None:
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(pid)], capture_output=True, check=False)
+    else:
+        try:
+            os.killpg(os.getpgid(pid), signal.SIGKILL)
+        except OSError:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except OSError:
+                pass
+
+
+class _MinimalCDPWebSocket:
+    """Tiny RFC 6455 loopback WebSocket client using stdlib socket only."""
+
+    def __init__(self, ws_url: str, timeout: float = 10.0) -> None:
+        parsed = urllib.parse.urlparse(ws_url)
+        host = parsed.hostname or "127.0.0.1"
+        port = parsed.port or 80
+        path = parsed.path + (f"?{parsed.query}" if parsed.query else "")
+        self.sock = socket.create_connection((host, port), timeout=timeout)
+        self.sock.settimeout(timeout)
+        key = base64.b64encode(os.urandom(16)).decode("ascii")
+        req = (
+            f"GET {path} HTTP/1.1\r\n"
+            f"Host: {host}:{port}\r\n"
+            "Upgrade: websocket\r\n"
+            "Connection: Upgrade\r\n"
+            f"Sec-WebSocket-Key: {key}\r\n"
+            "Sec-WebSocket-Version: 13\r\n\r\n"
+        )
+        self.sock.sendall(req.encode("ascii"))
+        buf = b""
+        while b"\r\n\r\n" not in buf:
+            chunk = self.sock.recv(4096)
+            if not chunk:
+                raise RuntimeError("Closed during WS handshake")
+            buf += chunk
+        if b" 101 " not in buf.split(b"\r\n", 1)[0]:
+            raise RuntimeError(f"WS handshake rejected: {buf[:120]!r}")
+        self._buf = buf.split(b"\r\n\r\n", 1)[1]
+        self._msg_id = 0
+
+    def _recv_exact(self, n: int) -> bytes:
+        while len(self._buf) < n:
+            chunk = self.sock.recv(65536)
+            if not chunk:
+                raise RuntimeError("WS closed unexpectedly")
+            self._buf += chunk
+        out, self._buf = self._buf[:n], self._buf[n:]
+        return out
+
+    def _send_frame(self, opcode: int, payload: bytes) -> None:
+        mask = os.urandom(4)
+        header = bytearray([0x80 | (opcode & 0x0F)])
+        length = len(payload)
+        if length < 126:
+            header.append(0x80 | length)
+        elif length < 65536:
+            header.append(0x80 | 126)
+            header.extend(struct.pack("!H", length))
+        else:
+            header.append(0x80 | 127)
+            header.extend(struct.pack("!Q", length))
+        header.extend(mask)
+        masked = bytes(b ^ mask[i % 4] for i, b in enumerate(payload))
+        self.sock.sendall(bytes(header) + masked)
+
+    def _send_text(self, text: str) -> None:
+        self._send_frame(0x1, text.encode("utf-8"))
+
+    def _recv_frame(self) -> tuple[bool, int, bytes]:
+        b1, b2 = self._recv_exact(2)
+        fin = bool(b1 & 0x80)
+        opcode = b1 & 0x0F
+        masked = bool(b2 & 0x80)
+        length = b2 & 0x7F
+        if length == 126:
+            length = struct.unpack("!H", self._recv_exact(2))[0]
+        elif length == 127:
+            length = struct.unpack("!Q", self._recv_exact(8))[0]
+        mask = self._recv_exact(4) if masked else b""
+        data = self._recv_exact(length)
+        if masked:
+            data = bytes(b ^ mask[i % 4] for i, b in enumerate(data))
+        return fin, opcode, data
+
+    def call(self, method: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
+        self._msg_id += 1
+        cid = self._msg_id
+        self._send_text(json.dumps({"id": cid, "method": method, "params": params or {}}))
+        fragments: list[bytes] = []
+        in_text_msg = False
+        while True:
+            fin, op, data = self._recv_frame()
+            if op == 0x8:
+                raise RuntimeError("WS closed by peer")
+            if op == 0x9:
+                # RFC 6455: reply to Ping with Pong carrying identical payload
+                self._send_frame(0xA, data)
+                continue
+            if op == 0xA:
+                continue
+            if op == 0x1:
+                fragments = [data]
+                in_text_msg = True
+            elif op == 0x0 and in_text_msg:
+                fragments.append(data)
+            else:
+                continue
+            if fin and in_text_msg:
+                full_data = b"".join(fragments)
+                fragments = []
+                in_text_msg = False
+                msg = json.loads(full_data.decode("utf-8", errors="replace"))
+                if msg.get("id") == cid:
+                    return msg
+
+    def close(self) -> None:
+        try:
+            self.sock.close()
+        except OSError:
+            pass
+
+
+SVG_INSPECT_JS = r"""
+(() => {
+  const results = [];
+  const svgs = Array.from(document.querySelectorAll('svg'));
+  svgs.forEach((svg, idx) => {
+    const vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!vb || vb.width <= 0 || vb.height <= 0) {
+      results.push({ svgIndex: idx + 1, error: 'missing_or_invalid_viewBox' });
+      return;
+    }
+    const rootCtm = svg.getScreenCTM();
+    if (!rootCtm) return;
+    const invRoot = rootCtm.inverse();
+    const minX = vb.x, minY = vb.y, maxX = vb.x + vb.width, maxY = vb.y + vb.height;
+    const boxes = [];
+    const clips = [];
+    const overlaps = [];
+    svg.querySelectorAll('text').forEach((el) => {
+      const txt = (el.textContent || '').trim();
+      if (!txt) return;
+      const bb = el.getBBox();
+      const ctm = el.getScreenCTM();
+      if (!bb || !ctm) return;
+      const localToVb = invRoot.multiply(ctm);
+      const pts = [
+        new DOMPoint(bb.x, bb.y).matrixTransform(localToVb),
+        new DOMPoint(bb.x + bb.width, bb.y).matrixTransform(localToVb),
+        new DOMPoint(bb.x, bb.y + bb.height).matrixTransform(localToVb),
+        new DOMPoint(bb.x + bb.width, bb.y + bb.height).matrixTransform(localToVb),
+      ];
+      const bx0 = Math.min(...pts.map(p => p.x));
+      const bx1 = Math.max(...pts.map(p => p.x));
+      const by0 = Math.min(...pts.map(p => p.y));
+      const by1 = Math.max(...pts.map(p => p.y));
+      const tol = 2.0;
+      if (bx0 < minX - tol || bx1 > maxX + tol || by0 < minY - tol || by1 > maxY + tol) {
+        clips.push({
+          text: txt.slice(0, 60),
+          box: [Number(bx0.toFixed(1)), Number(by0.toFixed(1)), Number(bx1.toFixed(1)), Number(by1.toFixed(1))],
+          viewBox: [minX, minY, maxX, maxY]
+        });
+      }
+      boxes.push({ text: txt.slice(0, 40), bx0, by0, bx1, by1 });
+    });
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i], b = boxes[j];
+        const ox = Math.min(a.bx1, b.bx1) - Math.max(a.bx0, b.bx0);
+        const oy = Math.min(a.by1, b.by1) - Math.max(a.by0, b.by0);
+        if (ox > 4.0 && oy > 4.0) {
+          overlaps.push({ a: a.text, b: b.text, ox: Number(ox.toFixed(1)), oy: Number(oy.toFixed(1)) });
+        }
+      }
+    }
+    results.push({ svgIndex: idx + 1, textCount: boxes.length, clips, overlaps });
+  });
+  return results;
+})()
+"""
+
+
+def probe_html_svg_bbox(html_path: str, timeout: float = 12.0) -> dict[str, Any]:
+    """Measure live rendered SVG text bounding boxes using offline headless Chromium/Edge."""
+    browser = find_chromium_binary()
+    if not browser:
+        return {"status": "SKIPPED", "skipped_tool": "chromium/msedge", "svgs": [], "errors": [], "warnings": []}
+
+    fp = pathlib.Path(html_path).resolve()
+    if not fp.exists():
+        return {"status": "ERROR", "exit_code": 4, "errors": [{"gate": "file_exists", "message": f"Not found: {fp}"}]}
+
+    # Serve single HTML directory on 127.0.0.1:0
+    class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *a: Any, **kw: Any) -> None:
+            super().__init__(*a, directory=str(fp.parent), **kw)
+
+        def log_message(self, *_: Any) -> None:
+            pass
+
+    class _QuietServer(http.server.HTTPServer):
+        def handle_error(self, request: Any, client_address: Any) -> None:
+            # Suppress benign ConnectionResetError / BrokenPipeError during browser teardown
+            exc = sys.exc_info()[1]
+            if isinstance(exc, (ConnectionResetError, BrokenPipeError, ConnectionAbortedError, OSError)):
+                return
+            super().handle_error(request, client_address)
+
+    srv = _QuietServer(("127.0.0.1", 0), _QuietHandler)
+    http_port = srv.server_address[1]
+    srv_thread = threading.Thread(target=srv.serve_forever, daemon=True)
+    srv_thread.start()
+
+    cdp_port = _free_port()
+    user_data_dir = tempfile.mkdtemp(prefix="vrl_bbox_")
+    target_url = f"http://127.0.0.1:{http_port}/{urllib.parse.quote(fp.name)}"
+
+    cmd = [
+        browser,
+        "--headless=new",
+        f"--remote-debugging-port={cdp_port}",
+        f"--user-data-dir={user_data_dir}",
+        "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
+        "--proxy-bypass-list=<-loopback>",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-networking",
+        "--disable-gpu",
+        "--window-size=1280,900",
+        target_url,
+    ]
+    env = os.environ.copy()
+    env["NO_PROXY"] = "127.0.0.1,localhost"
+    env["no_proxy"] = "127.0.0.1,localhost"
+
+    kwargs: dict[str, Any] = {
+        "env": env,
+        "stdout": subprocess.DEVNULL,
+        "stderr": subprocess.DEVNULL,
+    }
+    if os.name != "nt":
+        kwargs["start_new_session"] = True
+    else:
+        kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
+
+    proc = subprocess.Popen(cmd, **kwargs)
+    ws: _MinimalCDPWebSocket | None = None
+    try:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        deadline = time.monotonic() + timeout
+        ws_url = None
+        while time.monotonic() < deadline:
+            try:
+                with opener.open(f"http://127.0.0.1:{cdp_port}/json/list", timeout=1.5) as resp:
+                    targets = json.loads(resp.read().decode("utf-8", errors="replace"))
+                    for t in targets:
+                        if t.get("type") == "page" and t.get("webSocketDebuggerUrl"):
+                            ws_url = t["webSocketDebuggerUrl"]
+                            break
+                if ws_url:
+                    break
+            except Exception:
+                time.sleep(0.2)
+        if not ws_url:
+            return {"status": "ERROR", "exit_code": 5, "errors": [{"gate": "browser_cdp_timeout", "message": "Timed out waiting for headless browser CDP"}]}
+
+        ws = _MinimalCDPWebSocket(ws_url, timeout=timeout)
+        # Wait briefly for document.readyState === 'complete'
+        while time.monotonic() < deadline:
+            r_state = ws.call("Runtime.evaluate", {"expression": "document.readyState", "returnByValue": True})
+            val = r_state.get("result", {}).get("result", {}).get("value")
+            if val == "complete":
+                break
+            time.sleep(0.1)
+
+        ev = ws.call("Runtime.evaluate", {"expression": SVG_INSPECT_JS, "returnByValue": True})
+        svgs = ev.get("result", {}).get("result", {}).get("value") or []
+        errors: list[dict[str, Any]] = []
+        warnings: list[dict[str, Any]] = []
+        for s in svgs:
+            sidx = s.get("svgIndex")
+            if s.get("error"):
+                errors.append({"category": "svg", "gate": "browser_svg_viewbox", "line": 1, "message": f"SVG{sidx}: {s['error']}"})
+            for cl in s.get("clips", []):
+                errors.append(
+                    {
+                        "category": "svg",
+                        "gate": "browser_svg_clip",
+                        "line": 1,
+                        "message": f"SVG{sidx} rendered DOM clip: '{cl['text']}' box={cl['box']} outside viewBox={cl['viewBox']}",
+                    }
+                )
+            for ov in s.get("overlaps", []):
+                warnings.append(
+                    {
+                        "category": "svg",
+                        "gate": "browser_svg_overlap",
+                        "line": 1,
+                        "message": f"SVG{sidx} rendered DOM overlap ({ov['ox']}x{ov['oy']}px): '{ov['a']}' vs '{ov['b']}'",
+                    }
+                )
+        return {
+            "status": "PASS" if not errors else "FAIL",
+            "exit_code": 0 if not errors else 2,
+            "browser": pathlib.Path(browser).name,
+            "svg_count": len(svgs),
+            "svgs": svgs,
+            "errors": errors,
+            "warnings": warnings,
+        }
+    finally:
+        if ws is not None:
+            ws.close()
+        _kill_tree(proc.pid)
+        try:
+            proc.wait(timeout=3)
+        except Exception:
+            pass
+        srv.shutdown()
+        srv.server_close()
+        shutil.rmtree(user_data_dir, ignore_errors=True)
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description="Offline headless Chromium/Edge SVG getBBox()+getCTM() verifier.")
+    p.add_argument("html_file", help="Path to static HTML report.")
+    p.add_argument("--timeout", type=float, default=12.0, help="Hard timeout in seconds (default: 12).")
+    p.add_argument("--allow-missing", action="store_true", help="Exit 0 with SKIPPED if no browser binary is installed.")
+    p.add_argument("--json", action="store_true", help="Emit JSON to stdout.")
+    args = p.parse_args(argv)
+
+    res = probe_html_svg_bbox(args.html_file, timeout=args.timeout)
+    if res["status"] == "SKIPPED":
+        rc = 0 if args.allow_missing else 5
+    else:
+        rc = int(res.get("exit_code", 0))
+    if args.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+    else:
+        for w in res.get("warnings", []):
+            print(f"[WARN][{w['gate']}] {w['message']}", file=sys.stderr)
+        for e in res.get("errors", []):
+            print(f"[FAIL][{e['gate']}] {e['message']}", file=sys.stderr)
+        if res["status"] == "PASS":
+            print(f"[PASS] Browser DOM bbox ({res.get('browser')}): {res.get('svg_count', 0)} SVG(s) verified with 0 clips.")
+        elif res["status"] == "SKIPPED":
+            print("[SKIP] No local Chromium/Edge binary found for --browser-bbox.", file=sys.stderr)
+    return rc
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
