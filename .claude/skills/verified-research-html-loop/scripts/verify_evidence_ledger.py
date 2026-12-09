@@ -6,6 +6,14 @@ or optional PDF) are grounded in an immutable retrieval ledger (`evidence_ledger
 flags recency laundering (`published_date - data_period >= 2y`), checks Tier-1 conflict disclosures,
 and optionally performs cached live HTTP / Wayback Machine CDX / Crossref DOI checks (`--check-live`).
 
+Ledger record extensions:
+  verbatim_excerpts   list of body-text quotes (canonical); a single string `verbatim_excerpt` is also accepted.
+  local_copy          path (relative to the ledger file) of the retrieved snapshot, with optional `sha256`.
+  source_type         "local_probe" for evidence produced locally (a script's output): needs `local_path`
+                      (relative to the ledger) instead of canonical_url/doi; `sha256` is checked when given.
+  --check-excerpts    verifies every excerpt occurs in its local_copy / local_path, after whitespace
+                      normalization, also with source-code comment markers (//, #, *) stripped per line.
+
 Exit codes:
   0  All cited URLs/DOIs grounded (and live checks passed when --check-live enabled)
   1  Ungrounded URL/DOI, invalid ledger entry, or likely hallucinated/non-resolving live URL/DOI
@@ -75,6 +83,40 @@ def _load_ledger(path: pathlib.Path) -> list[dict[str, Any]]:
     if isinstance(data, dict) and isinstance(data.get("sources"), list):
         return data["sources"]
     raise ValueError("Ledger must be a JSON array, {'sources': [...]}, or JSONL file.")
+
+
+def _excerpts(entry: dict[str, Any]) -> list[str]:
+    """Body-text quotes of a ledger record: `verbatim_excerpts` (list) or the single-string `verbatim_excerpt`."""
+    out: list[str] = []
+    many = entry.get("verbatim_excerpts")
+    if isinstance(many, list):
+        out += [str(x).strip() for x in many if str(x).strip()]
+    elif isinstance(many, str) and many.strip():
+        out.append(many.strip())
+    for key in ("verbatim_excerpt", "excerpt"):
+        one = entry.get(key)
+        if isinstance(one, str) and one.strip():
+            out.append(one.strip())
+    return out
+
+
+_WS_RX = re.compile(r"\s+")
+_COMMENT_RX = re.compile(r"(?m)^[ \t]*(?://+|#+|/?\*+/?)[ \t]?")
+
+
+def _normalized_views(text: str) -> tuple[str, str]:
+    """Whitespace-normalized text, and the same with leading comment markers stripped from each line."""
+    return _WS_RX.sub(" ", text), _WS_RX.sub(" ", _COMMENT_RX.sub("", text))
+
+
+def _sha256_file(path: pathlib.Path) -> str:
+    import hashlib
+
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _extract_year(val: Any) -> int | None:
@@ -242,6 +284,7 @@ def verify_ledger(
     max_age_years: int | None = None,
     ref_year: int | None = None,
     strict_provenance: bool = False,
+    check_excerpts: bool = False,
     check_live: bool = False,
     check_wayback: bool = True,
     live_timeout: float = 6.0,
@@ -256,6 +299,7 @@ def verify_ledger(
 
     ledger_urls: set[str] = set()
     ledger_dois: set[str] = set()
+    excerpt_summary = {"enabled": check_excerpts, "records_checked": 0, "excerpts_checked": 0, "excerpts_not_found": 0}
     conflict_groups: dict[str, list[str]] = {}
     cur_year = ref_year or dt.date.today().year
 
@@ -293,8 +337,55 @@ def verify_ledger(
             d_clean = str(doi).strip().lower().rstrip(".")
             ledger_dois.add(d_clean)
             ledger_urls.add(_norm_url(f"https://doi.org/{d_clean}"))
-        if not url and not doi:
+        is_probe = str(entry.get("source_type", "")).strip().lower() == "local_probe"
+        snapshot_rel = entry.get("local_path") if is_probe else entry.get("local_copy")
+        snapshot = (ledger_path.parent / str(snapshot_rel)) if snapshot_rel else None
+        if is_probe:
+            if not snapshot_rel:
+                errors.append({"category": "grounding", "gate": "local_probe_missing_path", "message": f"Ledger {sid}: source_type=local_probe needs local_path"})
+            elif not snapshot.is_file():
+                errors.append({"category": "grounding", "gate": "local_probe_missing_file", "message": f"Ledger {sid}: local_path not found: {snapshot_rel}"})
+                snapshot = None
+        elif not url and not doi:
             errors.append({"category": "grounding", "gate": "ledger_missing_locator", "message": f"Ledger {sid}: missing canonical_url/url and doi"})
+        if snapshot is not None and snapshot_rel and not is_probe and not snapshot.is_file():
+            errors.append({"category": "grounding", "gate": "local_copy_missing_file", "message": f"Ledger {sid}: local_copy not found: {snapshot_rel}"})
+            snapshot = None
+        if snapshot is not None and entry.get("sha256"):
+            actual = _sha256_file(snapshot)
+            if actual != str(entry["sha256"]).strip().lower():
+                errors.append(
+                    {
+                        "category": "grounding",
+                        "gate": "snapshot_hash_mismatch",
+                        "message": f"Ledger {sid}: sha256 of {snapshot_rel} is {actual[:16]}..., ledger says {str(entry['sha256'])[:16]}...",
+                    }
+                )
+        if check_excerpts:
+            quotes = _excerpts(entry)
+            if quotes and snapshot is None:
+                warnings.append(
+                    {
+                        "category": "grounding",
+                        "gate": "excerpt_unverifiable",
+                        "message": f"Ledger {sid}: {len(quotes)} excerpt(s) but no local_copy/local_path to check them against",
+                    }
+                )
+            elif quotes:
+                excerpt_summary["records_checked"] += 1
+                views = _normalized_views(snapshot.read_text(encoding="utf-8", errors="replace"))
+                for q in quotes:
+                    excerpt_summary["excerpts_checked"] += 1
+                    nq = _WS_RX.sub(" ", q).strip()
+                    if not any(nq in v for v in views):
+                        excerpt_summary["excerpts_not_found"] += 1
+                        errors.append(
+                            {
+                                "category": "grounding",
+                                "gate": "excerpt_not_in_source",
+                                "message": f"Ledger {sid}: excerpt not found verbatim in {snapshot_rel}: {nq[:90]!r}",
+                            }
+                        )
 
         data_yr = _extract_year(entry.get("data_period"))
         pub_yr = _extract_year(entry.get("published_date"))
@@ -344,7 +435,7 @@ def verify_ledger(
                         "message": f"Ledger {sid}: retrieval trace is vendor_filtered; verify coverage against full primary text",
                     }
                 )
-        excerpt = (entry.get("verbatim_excerpt") or entry.get("excerpt") or "").strip()
+        excerpt = " ".join(_excerpts(entry))
         if str(entry.get("excerpt_scope", "")).strip().lower() == "metadata_only":
             warnings.append(
                 {
@@ -358,7 +449,7 @@ def verify_ledger(
                 {
                     "category": "grounding",
                     "gate": "missing_verbatim_excerpt",
-                    "message": f"Ledger {sid}: missing body-text verbatim_excerpt under --strict-provenance",
+                    "message": f"Ledger {sid}: missing body-text verbatim_excerpts under --strict-provenance",
                 }
             )
         if str(entry.get("evidence_language", "")).strip().lower() == "translated" and not entry.get("native_verified"):
@@ -477,6 +568,7 @@ def verify_ledger(
         "cited_urls_checked": len(cited_urls),
         "cited_dois_checked": len(cited_dois),
         "live_check": live_summary,
+        "excerpt_check": excerpt_summary,
         "skipped_tools": sorted(skipped_tools),
         "error_count": len(errors),
         "warning_count": len(warnings),
@@ -497,7 +589,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("reports", nargs="+", help="Report file(s) (.html, .md, .json, .docx, .pdf).")
     p.add_argument("--max-age-years", type=int, help="Optional maximum allowed data_period age in years.")
     p.add_argument("--ref-year", type=int, help="Reference year for age calculations (default: current year).")
-    p.add_argument("--strict-provenance", action="store_true", help="Warn on ledger entries missing body-text verbatim_excerpt.")
+    p.add_argument("--strict-provenance", action="store_true", help="Warn on ledger entries missing body-text verbatim_excerpts.")
+    p.add_argument(
+        "--check-excerpts", action="store_true",
+        help="Verify each excerpt occurs verbatim (whitespace/comment-marker normalized) in the record's local_copy or local_path.",
+    )
     p.add_argument("--check-live", action="store_true", help="Enable live HTTP/Wayback/Crossref verification (opt-in).")
     p.add_argument("--no-wayback", action="store_true", help="Skip Wayback Machine CDX lookup on 404/410 during --check-live.")
     p.add_argument("--timeout", type=float, default=6.0, help="Per-request live HTTP timeout in seconds (default: 6).")
@@ -523,6 +619,7 @@ def main(argv: list[str] | None = None) -> int:
         max_age_years=args.max_age_years,
         ref_year=args.ref_year,
         strict_provenance=args.strict_provenance,
+        check_excerpts=args.check_excerpts,
         check_live=args.check_live,
         check_wayback=not args.no_wayback,
         live_timeout=args.timeout,
@@ -542,9 +639,15 @@ def main(argv: list[str] | None = None) -> int:
                 if res["live_check"]["enabled"]
                 else ""
             )
+            ex = res["excerpt_check"]
+            excerpt_note = (
+                f", excerpts={ex['excerpts_checked']} verified in {ex['records_checked']} local cop(ies)"
+                if ex["enabled"]
+                else ""
+            )
             print(
                 f"[PASS] Grounded {res['cited_urls_checked']} URL(s) and {res['cited_dois_checked']} DOI(s) "
-                f"against {res['ledger_entries']} ledger record(s){live_note} ({res['warning_count']} warning(s))."
+                f"against {res['ledger_entries']} ledger record(s){live_note}{excerpt_note} ({res['warning_count']} warning(s))."
             )
     return int(res["exit_code"])
 

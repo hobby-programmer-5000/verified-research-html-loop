@@ -14,14 +14,18 @@ back-edges (re-opening an earlier stage), and forces a build re-gate after any
 performance change so speedups cannot silently break correctness.
 
 Exit codes:
-    0  ok (status: every stage finished with a passing or skipped status)
+    0  ok (status: every stage VERIFIED_PASS or SKIPPED)
     1  status: pipeline incomplete
     2  status: pipeline halted or blocked
+    3  status: complete, but at least one stage is PARTIAL_VERIFIED
     4  bad arguments or missing/corrupt state file
     20 ORDER_VIOLATION        upstream stage not passed, or stage not startable
     21 MISSING_EVIDENCE       artifact/regression evidence absent on disk
     22 BACKEDGE_BUDGET        back-edge budget exhausted (pipeline halted)
     23 INVALID_TRANSITION     transition not allowed from the current status
+    24 STALE_EVIDENCE         an artifact was last modified before the stage was started
+                              (work done outside the ledger); pass --allow-preexisting REASON
+                              to accept deliberately reused evidence, which is recorded
 """
 from __future__ import annotations
 
@@ -30,6 +34,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -45,8 +50,10 @@ FAILING = {"BLOCKED_SPEC_CONFLICT", "HALTED_LOOP_BUDGET"}
 FINISH_STATUSES = ("VERIFIED_PASS", "PARTIAL_VERIFIED", "BLOCKED_SPEC_CONFLICT", "HALTED_LOOP_BUDGET")
 DEFAULT_STATE = os.path.join(".loop-engineering", "state.json")
 
-EXIT_OK, EXIT_INCOMPLETE, EXIT_FAILED, EXIT_ARGS = 0, 1, 2, 4
-EXIT_ORDER, EXIT_EVIDENCE, EXIT_BACKEDGE, EXIT_TRANSITION = 20, 21, 22, 23
+EXIT_OK, EXIT_INCOMPLETE, EXIT_FAILED, EXIT_PARTIAL, EXIT_ARGS = 0, 1, 2, 3, 4
+EXIT_ORDER, EXIT_EVIDENCE, EXIT_BACKEDGE, EXIT_TRANSITION, EXIT_STALE = 20, 21, 22, 23, 24
+# Filesystem timestamps can be coarser than the wall clock; allow this much slack.
+MTIME_SLACK_S = 2.0
 
 
 class LoopError(Exception):
@@ -108,6 +115,21 @@ def _require_existing(paths: list[str], what: str) -> list[str]:
     return [_rel(p) for p in paths]
 
 
+def _newest_mtime(path: str) -> float:
+    p = Path(path)
+    if p.is_dir():
+        times = [f.stat().st_mtime for f in p.rglob("*") if f.is_file()]
+        return max(times, default=p.stat().st_mtime)
+    return p.stat().st_mtime
+
+
+def _stale(paths: list[str], started_epoch: float | None) -> list[str]:
+    """Artifacts whose newest content predates the stage start: produced outside the ledger."""
+    if started_epoch is None:  # ledgers written by an older version carry no start time
+        return []
+    return [p for p in paths if _newest_mtime(p) < started_epoch - MTIME_SLACK_S]
+
+
 def cmd_init(args) -> int:
     if os.path.exists(args.state) and not args.force:
         raise LoopError(EXIT_ARGS, f"state already exists: {args.state} (use --force to reset)")
@@ -144,6 +166,7 @@ def cmd_start(args) -> int:
     st = state["stages"][stage]
     st["status"] = "IN_PROGRESS"
     st["runs"] += 1
+    st["started_epoch"] = time.time()
     _event(state, "start", stage, run=st["runs"])
     save(args.state, state)
     print(f"{stage}: IN_PROGRESS (run {st['runs']}) -> invoke skill `{SKILLS[stage]}`")
@@ -171,12 +194,22 @@ def cmd_finish(args) -> int:
             artifacts += _require_existing([args.regression_evidence], "regression evidence")
         if status == "PARTIAL_VERIFIED" and not args.note:
             raise LoopError(EXIT_ARGS, "PARTIAL_VERIFIED requires --note naming what remains unverified")
+        evidence = list(args.artifact) + ([args.regression_evidence] if args.regression_evidence else [])
+        stale = _stale(evidence, st.get("started_epoch"))
+        if stale and not args.allow_preexisting:
+            raise LoopError(
+                EXIT_STALE,
+                f"STALE_EVIDENCE: {stage} was started after these were last modified: {', '.join(stale)}. "
+                "Re-produce them inside this stage, or pass --allow-preexisting REASON for deliberately reused evidence.",
+            )
+        if stale:
+            st["preexisting_evidence"] = {"paths": [_rel(p) for p in stale], "reason": args.allow_preexisting}
     elif args.artifact:
         artifacts = [_rel(p) for p in args.artifact]
     if status in FAILING and not args.note:
         raise LoopError(EXIT_ARGS, f"{status} requires --note with the failing evidence")
     st.update(status=status, artifacts=artifacts, note=args.note or "")
-    _event(state, "finish", stage, status=status)
+    _event(state, "finish", stage, status=status, **({"preexisting": args.allow_preexisting} if st.get("preexisting_evidence") else {}))
     save(args.state, state)
     print(f"{stage}: {status}")
     return EXIT_OK
@@ -229,12 +262,17 @@ def _overall(state: dict) -> int:
     if any(s in FAILING for s in statuses):
         return EXIT_FAILED
     if all(s in PASSING for s in statuses):
-        return EXIT_OK
+        return EXIT_PARTIAL if "PARTIAL_VERIFIED" in statuses else EXIT_OK
     return EXIT_INCOMPLETE
 
 
 def _markdown(state: dict) -> str:
-    verdict = {EXIT_OK: "COMPLETE", EXIT_INCOMPLETE: "INCOMPLETE", EXIT_FAILED: "HALTED"}[_overall(state)]
+    verdict = {
+        EXIT_OK: "COMPLETE",
+        EXIT_PARTIAL: "COMPLETE_WITH_PARTIAL",
+        EXIT_INCOMPLETE: "INCOMPLETE",
+        EXIT_FAILED: "HALTED",
+    }[_overall(state)]
     lines = [
         f"## Loop Engineering status: {verdict}",
         "",
@@ -247,7 +285,11 @@ def _markdown(state: dict) -> str:
     for i, s in enumerate(STAGES, 1):
         st = state["stages"][s]
         ev = "<br>".join(f"`{a}`" for a in st["artifacts"]) or "-"
-        note = (st["note"] or "-").replace("|", "\\|").replace("\n", " ")
+        note = st["note"] or "-"
+        if st.get("preexisting_evidence"):
+            pe = st["preexisting_evidence"]
+            note += f" (reused pre-existing evidence: {', '.join(pe['paths'])}; reason: {pe['reason']})"
+        note = note.replace("|", "\\|").replace("\n", " ")
         lines.append(f"| {i} | {s} | `{st['skill']}` | {st['status']} | {st['runs']} | {ev} | {note} |")
     return "\n".join(lines) + "\n"
 
@@ -288,6 +330,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--artifact", action="append", default=[], help="evidence path (repeatable)")
     s.add_argument("--regression-evidence", help="perf only: log of build gates/tests re-run after optimizing")
     s.add_argument("--note")
+    s.add_argument(
+        "--allow-preexisting", metavar="REASON",
+        help="accept evidence last modified before `start` (recorded with the reason)",
+    )
     s.set_defaults(fn=cmd_finish)
 
     s = sub.add_parser("skip", help="skip research or perf with a stated reason")
@@ -301,7 +347,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--reason", required=True)
     s.set_defaults(fn=cmd_backedge)
 
-    s = sub.add_parser("status", help="print pipeline status; exit 0 complete / 1 incomplete / 2 halted")
+    s = sub.add_parser("status", help="print pipeline status; exit 0 complete / 3 complete with partial / 1 incomplete / 2 halted")
     g = s.add_mutually_exclusive_group()
     g.add_argument("--json", action="store_true")
     g.add_argument("--markdown", action="store_true")

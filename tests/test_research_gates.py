@@ -210,6 +210,76 @@ Observers note adoption is dramatically transforming everything.
             self.assertEqual(r_bad.returncode, 1)
             self.assertEqual(json.loads(r_bad.stdout)["errors"][0]["gate"], "ungrounded_url")
 
+    def test_excerpt_check_local_copy_local_probe_and_both_field_names(self) -> None:
+        import hashlib
+
+        with tempfile.TemporaryDirectory() as td:
+            d = pathlib.Path(td)
+            (d / "sources").mkdir()
+            src = d / "sources" / "rate.go"
+            src.write_text(
+                "// It implements a \"token bucket\" of size b, initially full and refilled\n"
+                "// at rate r tokens per second.\n"
+                "func NewLimiter(r Limit, b int) *Limiter {\n\ttokens: float64(b),\n}\n",
+                encoding="utf-8",
+            )
+            probe = d / "probe_output.txt"
+            probe.write_text("granted=5 mismatches=0\n", encoding="utf-8")
+            digest = hashlib.sha256(src.read_bytes()).hexdigest()
+            probe_digest = hashlib.sha256(probe.read_bytes()).hexdigest()
+            good = {
+                "sources": [
+                    {
+                        "source_id": "s1",
+                        "canonical_url": "https://example.org/rate.go",
+                        "local_copy": "sources/rate.go",
+                        "sha256": digest,
+                        # spans a comment line break: must match with comment markers stripped
+                        "verbatim_excerpts": [
+                            'It implements a "token bucket" of size b, initially full and refilled at rate r tokens per second.',
+                            "tokens: float64(b),",
+                        ],
+                    },
+                    {
+                        "source_id": "s2",
+                        "source_type": "local_probe",
+                        "local_path": "probe_output.txt",
+                        "sha256": probe_digest,
+                        "verbatim_excerpt": "granted=5",
+                    },
+                ]
+            }
+            lp = d / "evidence_ledger.json"
+            lp.write_text(json.dumps(good), encoding="utf-8")
+            rep = d / "brief.md"
+            rep.write_text("See https://example.org/rate.go and the local probe.\n", encoding="utf-8")
+            r = _py(str(LEDGER_GATES), "--ledger", str(lp), "--check-excerpts", "--json", str(rep))
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            data = json.loads(r.stdout)
+            self.assertEqual(data["excerpt_check"]["excerpts_checked"], 3)
+            self.assertEqual(data["excerpt_check"]["records_checked"], 2)
+
+            bad = json.loads(json.dumps(good))
+            bad["sources"][0]["verbatim_excerpts"][1] = "tokens: float64(b) * 2,"
+            bad["sources"][1]["sha256"] = "0" * 64
+            lp.write_text(json.dumps(bad), encoding="utf-8")
+            r2 = _py(str(LEDGER_GATES), "--ledger", str(lp), "--check-excerpts", "--json", str(rep))
+            self.assertEqual(r2.returncode, 1, r2.stdout)
+            gates = sorted(e["gate"] for e in json.loads(r2.stdout)["errors"])
+            self.assertEqual(gates, ["excerpt_not_in_source", "snapshot_hash_mismatch"])
+
+            missing = {"sources": [{"source_id": "p", "source_type": "local_probe", "local_path": "nope.txt"}]}
+            lp.write_text(json.dumps(missing), encoding="utf-8")
+            r3 = _py(str(LEDGER_GATES), "--ledger", str(lp), "--json", str(rep))
+            self.assertEqual(r3.returncode, 1)
+            self.assertIn("local_probe_missing_file", [e["gate"] for e in json.loads(r3.stdout)["errors"]])
+
+            no_copy = {"sources": [{"source_id": "s1", "canonical_url": "https://example.org/rate.go", "verbatim_excerpts": ["x"]}]}
+            lp.write_text(json.dumps(no_copy), encoding="utf-8")
+            r4 = _py(str(LEDGER_GATES), "--ledger", str(lp), "--check-excerpts", "--json", str(rep))
+            self.assertEqual(r4.returncode, 0)
+            self.assertEqual(json.loads(r4.stdout)["warnings"][0]["gate"], "excerpt_unverifiable")
+
     def test_dark_mode_media_separation_and_apca_policy(self) -> None:
         doc = """<!doctype html><html><head><style>
           :root { --paper: #FFFFFF; --ink: #0F172A; }

@@ -22,6 +22,8 @@ Build `evidence_ledger.json` (or `.jsonl`) strictly from retrieved tool outputs 
       "retrieved_utc": "2026-12-07T00:00:00Z",
       "conflict_group": null,
       "historical_baseline": false,
+      "local_copy": "sources/WCAG22.html",
+      "sha256": "<sha256 of the saved snapshot>",
       "verbatim_excerpts": [
         "Contrast Ratio: (L1 + 0.05) / (L2 + 0.05)"
       ]

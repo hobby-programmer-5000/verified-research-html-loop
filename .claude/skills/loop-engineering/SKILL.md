@@ -45,8 +45,9 @@ python -X utf8 -B "${CLAUDE_SKILL_DIR}/scripts/loop_state.py" status --markdown
 | `21` | `MISSING_EVIDENCE`: a cited artifact is not on disk, or perf lacks `--regression-evidence` | Produce the evidence; never cite files that do not exist |
 | `22` | `BACKEDGE_BUDGET`: back-edge budget exhausted; pipeline halted | Stop and report with the failing evidence |
 | `23` | `INVALID_TRANSITION`: e.g. `finish` without `start`, or skipping `build` | Follow the stage order |
+| `24` | `STALE_EVIDENCE`: an artifact was last modified before the stage's `start`, i.e. the work ran outside the ledger | Run `start` before doing the stage's work and re-produce the artifact; pass `--allow-preexisting "<reason>"` only for evidence you deliberately reuse (the reason is recorded and shown in `status`) |
 
-Terminal statuses reuse the stage skills' contract: `VERIFIED_PASS`, `PARTIAL_VERIFIED` (needs `--note` naming what is unverified), `BLOCKED_SPEC_CONFLICT`, `HALTED_LOOP_BUDGET`. `status` exits `0` complete, `1` incomplete, `2` halted.
+Terminal statuses reuse the stage skills' contract: `VERIFIED_PASS`, `PARTIAL_VERIFIED` (needs `--note` naming what is unverified), `BLOCKED_SPEC_CONFLICT`, `HALTED_LOOP_BUDGET`. `status` exits `0` complete (every stage `VERIFIED_PASS` or `SKIPPED`), `3` complete with at least one `PARTIAL_VERIFIED` stage (shown as `COMPLETE_WITH_PARTIAL`), `1` incomplete, `2` halted.
 
 ---
 
