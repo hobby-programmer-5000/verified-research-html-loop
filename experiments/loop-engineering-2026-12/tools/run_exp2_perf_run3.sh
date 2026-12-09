@@ -14,6 +14,6 @@ python3 -B ../tools/regress.py --root . --source src/p2.py --edge-probe loop/03-
 echo "regress_exit=$?" >> loop/03-perf/regression.log
 while pgrep -f "tools/regress.py|tools/ab_interleaved.py" >/dev/null; do sleep 15; done
 python3 -B ../tools/ab_interleaved.py --a "python3 -B bench/bench.py --impl bench/baseline_p2.py --repeats 3 --timings-out {out}" \
- --b "python3 -B bench/bench.py --impl src/p2.py --repeats 3 --timings-out {out}" --metric ingest_s_median --runs 7 --cpu 3 --target 1.0 \
+ --b "python3 -B bench/bench.py --impl src/p2.py --repeats 3 --timings-out {out}" --metric ingest_s_median --runs 7 --cpu 3 --min-speedup 2.0 \
  --out loop/03-perf/ab_ingest_run3.json > loop/03-perf/ab_ingest_run3.stderr.log 2>&1
 echo "ab_exit=$?" >> loop/03-perf/regression.log

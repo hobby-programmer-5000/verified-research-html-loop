@@ -7,6 +7,6 @@ python3 -B ../tools/regress.py --root . --source src/chosung.py --edge-probe loo
 echo "regress_exit=$?" >> loop/03-perf/regression.log
 while pgrep -f "tools/regress.py" | grep -v $$ >/dev/null; do sleep 15; done
 python3 -B ../tools/ab_interleaved.py --a "python3 -B bench/bench.py --impl bench/baseline_chosung.py --warmup-ms 500 --timings-out {out}" \
- --b "python3 -B bench/bench.py --impl src/chosung.py --warmup-ms 500 --timings-out {out}" --metric p95_ms --runs 7 --cpu 3 --target 20 \
+ --b "python3 -B bench/bench.py --impl src/chosung.py --warmup-ms 500 --timings-out {out}" --metric p95_ms --runs 7 --cpu 3 --min-speedup 2.0 \
  --out loop/03-perf/ab_p95_run3.json > loop/03-perf/ab_p95_run3.stderr.log 2>&1
 echo "ab_exit=$?" >> loop/03-perf/regression.log

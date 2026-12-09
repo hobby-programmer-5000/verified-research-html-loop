@@ -7,6 +7,6 @@ taskset -c 0-2 python3 -B ../tools/regress.py --root . --source src/token_bucket
 echo "regress_exit=$?" >> loop/03-perf/regression_iter1.log
 until grep -q "ab_exit=" ../02-p2-quantile/loop/03-perf/regression.log 2>/dev/null; do sleep 15; done
 python3 -B ../tools/ab_interleaved.py --a "python3 -B bench/bench.py --impl bench/baseline_run2_token_bucket.py --repeats 3 --timings-out {out}" \
- --b "python3 -B bench/bench.py --impl src/token_bucket.py --repeats 3 --timings-out {out}" --metric s_median --runs 7 --cpu 3 --target 1.0 \
+ --b "python3 -B bench/bench.py --impl src/token_bucket.py --repeats 3 --timings-out {out}" --metric s_median --runs 7 --cpu 3 --min-speedup 2.0 \
  --out loop/03-perf/ab_acquire.json > loop/03-perf/ab_acquire.stderr.log 2>&1
 echo "ab_exit=$?" >> loop/03-perf/regression_iter1.log

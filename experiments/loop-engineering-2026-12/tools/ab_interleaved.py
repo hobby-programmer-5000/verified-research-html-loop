@@ -52,6 +52,8 @@ def main():
     ap.add_argument("--runs", type=int, default=9)
     ap.add_argument("--cpu", type=int, default=None, help="pin every run to this CPU (taskset)")
     ap.add_argument("--target", type=float, help="B's metric must be <= target (upper 95%% CI bound)")
+    ap.add_argument("--min-speedup", type=float,
+                    help="median(A)/median(B) must be >= this (lower 95%% CI bound), e.g. 2.0 for P-1 'at least 2x'")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     if a.cpu is not None and shutil.which("taskset") is None:
@@ -81,11 +83,14 @@ def main():
     if a.target is not None:
         res["target"] = a.target
         res["target_met"] = res["B_median_ci95"][1] <= a.target
+    if a.min_speedup is not None:
+        res["min_speedup"] = a.min_speedup
+        res["min_speedup_met"] = res["speedup_ci95"][0] >= a.min_speedup
     with open(a.out, "w", encoding="utf-8") as fh:
         json.dump(res, fh, indent=2)
     print(json.dumps({k: res[k] for k in ("checksum_parity", "speedup_median", "speedup_ci95", "B_median_ci95") if k in res}
-                     | ({"target_met": res["target_met"]} if "target_met" in res else {})))
-    ok = res["checksum_parity"] and res.get("target_met", True)
+                     | {k: res[k] for k in ("target_met", "min_speedup_met") if k in res}))
+    ok = res["checksum_parity"] and res.get("target_met", True) and res.get("min_speedup_met", True)
     sys.exit(0 if ok else 1)
 
 
