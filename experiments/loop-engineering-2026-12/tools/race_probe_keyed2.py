@@ -1,7 +1,8 @@
 """Denser KeyedLimiter acquire/evict race probe: frozen clock, burst 1, many fresh keys per round."""
 import sys, threading, importlib.util, random, time
 spec = importlib.util.spec_from_file_location("tb", sys.argv[1]); tb = importlib.util.module_from_spec(spec); spec.loader.exec_module(tb)
-rounds, K, T = int(sys.argv[2]), 200, 4
+# usage: race_probe_keyed2.py <module.py> <rounds> [threads=4] [keys_per_round=200]  (B-5 added the optional two)
+rounds = int(sys.argv[2]); T = int(sys.argv[3]) if len(sys.argv) > 3 else 4; K = int(sys.argv[4]) if len(sys.argv) > 4 else 200
 sys.setswitchinterval(1e-6)
 bad_keys = 0; t0 = time.perf_counter()
 for r in range(rounds):
@@ -22,4 +23,4 @@ for r in range(rounds):
     for t in ws: t.join()
     done.set(); ev.join()
     bad_keys += sum(1 for v in got.values() if v > 1)
-print(f"{sys.version.split()[0]} GIL={getattr(sys,'_is_gil_enabled',lambda:True)()} rounds={rounds} keys={rounds*K} keys_over_burst={bad_keys} seconds={time.perf_counter()-t0:.1f}")
+print(f"{sys.version.split()[0]} GIL={getattr(sys,'_is_gil_enabled',lambda:True)()} threads={T}+1 rounds={rounds} keys={rounds*K} keys_over_burst={bad_keys} seconds={time.perf_counter()-t0:.1f}")

@@ -1,0 +1,33 @@
+{
+  "url:https://github.com/python/cpython/blob/990bcd9abdd1063dc90d8f182b6f85b1d8149bb8/Modules/unicodedata.c": {
+    "url": "https://github.com/python/cpython/blob/990bcd9abdd1063dc90d8f182b6f85b1d8149bb8/Modules/unicodedata.c",
+    "http_status": 200,
+    "final_url": "https://github.com/python/cpython/blob/990bcd9abdd1063dc90d8f182b6f85b1d8149bb8/Modules/unicodedata.c",
+    "classification": "ok"
+  },
+  "url:https://github.com/unicode-org/unicodetools/blob/79657e0d76783f7d903e6d7be64e5fd9275fb376/unicodetools/data/ucd/dev/UnicodeData.txt": {
+    "url": "https://github.com/unicode-org/unicodetools/blob/79657e0d76783f7d903e6d7be64e5fd9275fb376/unicodetools/data/ucd/dev/UnicodeData.txt",
+    "http_status": 200,
+    "final_url": "https://github.com/unicode-org/unicodetools/blob/79657e0d76783f7d903e6d7be64e5fd9275fb376/unicodetools/data/ucd/dev/UnicodeData.txt",
+    "classification": "ok"
+  },
+  "url:https://github.com/unicode-org/unicodetools/blob/d5f87fd3b7424b1afbc45bb11df5c115490c83c1/unicodetools/data/ucd/dev/NormalizationTest.txt": {
+    "url": "https://github.com/unicode-org/unicodetools/blob/d5f87fd3b7424b1afbc45bb11df5c115490c83c1/unicodetools/data/ucd/dev/NormalizationTest.txt",
+    "http_status": 200,
+    "final_url": "https://github.com/unicode-org/unicodetools/blob/d5f87fd3b7424b1afbc45bb11df5c115490c83c1/unicodetools/data/ucd/dev/NormalizationTest.txt",
+    "classification": "ok"
+  },
+  "url:https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3": {
+    "url": "https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3",
+    "http_status": 200,
+    "final_url": "http://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/",
+    "classification": "ok",
+    "downgraded_to_http": true
+  },
+  "url:https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/": {
+    "url": "https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/",
+    "http_status": 200,
+    "final_url": "https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/",
+    "classification": "ok"
+  }
+}

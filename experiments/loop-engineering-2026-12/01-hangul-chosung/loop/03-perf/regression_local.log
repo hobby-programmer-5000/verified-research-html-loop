@@ -1,0 +1,120 @@
+## static gates
+[PASS] Checked 2 file(s) across 2 target(s) with 0 errors.
+static_gates_exit=0
+
+## unittest
+test_ac1_choseong_all_11172_syllables (test_chosung.TestSpec.test_ac1_choseong_all_11172_syllables) ... ok
+test_ac1_non_syllables_have_no_choseong (test_chosung.TestSpec.test_ac1_non_syllables_have_no_choseong) ... ok
+test_ac2_exactly_19_compat_letters_in_order (test_chosung.TestSpec.test_ac2_exactly_19_compat_letters_in_order) ... ok
+test_ac3_non_choseong_compat_letters_are_literal (test_chosung.TestSpec.test_ac3_non_choseong_compat_letters_are_literal) ... ok
+test_ac4_conjoining_choseong_in_query (test_chosung.TestSpec.test_ac4_conjoining_choseong_in_query) ... ok
+test_ac5_nfd_haystack_is_normalized (test_chosung.TestSpec.test_ac5_nfd_haystack_is_normalized) ... ok
+test_d1_mixed_query_syllable_and_choseong (test_chosung.TestSpec.test_d1_mixed_query_syllable_and_choseong) ... ok
+test_d2_contiguous_substring_any_position (test_chosung.TestSpec.test_d2_contiguous_substring_any_position) ... ok
+test_d2_multi_hit_search_advances_past_each_hit (test_chosung.TestSpec.test_d2_multi_hit_search_advances_past_each_hit) ... ok
+test_d3_empty_query_matches_all_in_order (test_chosung.TestSpec.test_d3_empty_query_matches_all_in_order) ... ok
+test_d4_newline_in_items_and_query_differential (test_chosung.TestSpec.test_d4_newline_in_items_and_query_differential) ... ok
+test_d4_non_hangul_literal_case_sensitive (test_chosung.TestSpec.test_d4_non_hangul_literal_case_sensitive) ... ok
+test_differential_random_vs_oracle (test_chosung.TestSpec.test_differential_random_vs_oracle) ... ok
+test_invalid_inputs_raise_type_error (test_chosung.TestSpec.test_invalid_inputs_raise_type_error) ... ok
+test_query_longer_than_item_and_no_match (test_chosung.TestSpec.test_query_longer_than_item_and_no_match) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.310s
+
+OK
+unittest_exit=0
+
+## edge probe
+trials=3000 mismatches=0
+edge_probe_exit=0
+
+## loop_guard record
+{
+  "iteration": 7,
+  "passed": [
+    "test_ac1_choseong_all_11172_syllables",
+    "test_ac1_non_syllables_have_no_choseong",
+    "test_ac2_exactly_19_compat_letters_in_order",
+    "test_ac3_non_choseong_compat_letters_are_literal",
+    "test_ac4_conjoining_choseong_in_query",
+    "test_ac5_nfd_haystack_is_normalized",
+    "test_d1_mixed_query_syllable_and_choseong",
+    "test_d2_contiguous_substring_any_position",
+    "test_d2_multi_hit_search_advances_past_each_hit",
+    "test_d3_empty_query_matches_all_in_order",
+    "test_d4_newline_in_items_and_query_differential",
+    "test_d4_non_hangul_literal_case_sensitive",
+    "test_differential_random_vs_oracle",
+    "test_invalid_inputs_raise_type_error",
+    "test_query_longer_than_item_and_no_match"
+  ],
+  "failed": [],
+  "holdout_passed": [],
+  "holdout_failed": [],
+  "visible_pass_rate": 1.0,
+  "holdout_pass_rate": null,
+  "behavioral_signature": "b13820a27600",
+  "error_signature": "4c9db6ee293aa9d8",
+  "diff_fingerprint": "d72b55849b4d959d",
+  "diff_files": null,
+  "diff_loc": null,
+  "regressions": [],
+  "tampered_tests": [],
+  "warnings": [],
+  "decision": "VERIFIED_PASS",
+  "exit_code": 0,
+  "max_iterations": 5,
+  "next_action": "All recorded checks passed with zero regressions. Ready for clean-room audit & handoff."
+}
+loop_guard_record_exit=0
+
+## mutant smoke
+{"status": "PASS", "mutants_tested": 18, "mutants_killed": 17, "mutants_timed_out": 1, "mutants_declared_equivalent": 0, "kill_rate_pct": 94.4, "warnings": ["1 mutant(s) timed out and were NOT counted as killed; a slow failure report and a hang look the same. Re-run with a larger --timeout or make failures fast."]}
+  #0 line 27 cmp NotEq->Eq: KILLED
+  #1 line 29 binop Sub->Add: KILLED
+  #2 line 37 binop Sub->Add: KILLED
+  #3 line 51 binop Add->Sub: KILLED
+  #4 line 52 binop Sub->Add: KILLED
+  #5 line 52 binop Add->Sub: KILLED
+  #6 line 62 cmp Eq->NotEq: KILLED
+  #7 line 63 bool True->False: KILLED
+  #8 line 64 cmp Eq->NotEq: KILLED
+  #9 line 81 binop Add->Sub: KILLED
+  #10 line 102 bool True->False: KILLED
+  #11 line 106 binop Sub->Add: KILLED
+  #12 line 108 cmp GtE->Gt: KILLED
+  #13 line 108 binop Add->Sub: KILLED
+  #14 line 110 binop Add->Sub: TIMEOUT  [pos = starts[i + 1]]
+  #15 line 115 binop Add->Sub: KILLED
+  #16 line 115 binop Sub->Add: KILLED
+  #17 line 116 binop Add->Sub: KILLED
+mutant_smoke_exit=0
+
+## leak scan
+[SCAN] files=1 | findings=0 (HIGH=0, MEDIUM=0)
+leak_scan_exit=0
+
+## python 3.10
+3.10.21 UCD 13.0.0 GIL True
+OK  (Ran 15 tests in 1.499s)
+python_3.10_exit=0
+
+## python 3.12
+3.12.14 UCD 15.0.0 GIL True
+OK  (Ran 15 tests in 1.757s)
+python_3.12_exit=0
+
+## python 3.14
+3.14.7 UCD 16.0.0 GIL True
+OK  (Ran 15 tests in 1.338s)
+python_3.14_exit=0
+
+## python 3.13t
+3.13.15 UCD 15.1.0 GIL False
+OK  (Ran 15 tests in 1.883s)
+python_3.13t_exit=0
+
+OVERALL PASS
+regress_exit=0
+ab_exit=0

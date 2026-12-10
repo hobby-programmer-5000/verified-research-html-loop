@@ -5,8 +5,8 @@
   {
    "source_id": "src-1",
    "title": "golang.org/x/time/rate rate.go (Go project)",
-   "canonical_url": "https://github.com/golang/time/blob/master/rate/rate.go",
-   "final_resolved_url": "https://raw.githubusercontent.com/golang/time/master/rate/rate.go",
+   "canonical_url": "https://github.com/golang/time/blob/2b4e43900c03fd6b77109b7b2b6d77583f48bc1c/rate/rate.go",
+   "final_resolved_url": "https://raw.githubusercontent.com/golang/time/2b4e43900c03fd6b77109b7b2b6d77583f48bc1c/rate/rate.go",
    "doi": null,
    "authority_tier": 2,
    "data_period": "2026",
@@ -14,7 +14,7 @@
    "retrieved_utc": "2026-12-09T20:40:00Z",
    "trace_completeness": "full",
    "sha256": "91e9f16a4b3b71c524d64b6125f1a8059f2fd1f1f0b7046c0708df0322d29330",
-   "note": "Widely used Go-team implementation; RFC 2697/2698 were unreachable (network policy), so implementations are the best available sources. The snapshot is byte-identical to module golang.org/x/time v0.16.0 (same SHA-256), which src-5 runs.",
+   "note": "Widely used Go-team implementation; RFC 2697/2698 were unreachable (network policy), so implementations are the best available sources. The snapshot is byte-identical to module golang.org/x/time v0.16.0 (same SHA-256), which src-5 runs. C-3 (2026-12-10): URLs pinned to commit 2b4e43900c03fd6b77109b7b2b6d77583f48bc1c; the pinned file's SHA-256 equals this record's sha256 (tools/c3_pinned_urls.json).",
    "verbatim_excerpts": [
     "It implements a \"token bucket\" of size b, initially full and refilled at rate r tokens per second.",
     "Informally, in any large enough time interval, the Limiter limits the rate to r tokens per second, with a maximum burst size of b events.",
@@ -34,8 +34,8 @@
   {
    "source_id": "src-2",
    "title": "Linux net/sched/sch_tbf.c (Token Bucket Filter qdisc)",
-   "canonical_url": "https://github.com/torvalds/linux/blob/master/net/sched/sch_tbf.c",
-   "final_resolved_url": "https://raw.githubusercontent.com/torvalds/linux/master/net/sched/sch_tbf.c",
+   "canonical_url": "https://github.com/torvalds/linux/blob/b7b1b8464b4712da8cce2015709ead71050c5a8b/net/sched/sch_tbf.c",
+   "final_resolved_url": "https://raw.githubusercontent.com/torvalds/linux/b7b1b8464b4712da8cce2015709ead71050c5a8b/net/sched/sch_tbf.c",
    "doi": null,
    "authority_tier": 2,
    "data_period": "2026",
@@ -50,13 +50,14 @@
     "N(t+delta) = min{B/R, N(t) + delta}",
     "it may be transmitted only at the time t_* when S/R <= N(t_*),"
    ],
-   "local_copy": "sources/sch_tbf.c"
+   "local_copy": "sources/sch_tbf.c",
+   "note": "C-3 (2026-12-10): URLs pinned to commit b7b1b8464b4712da8cce2015709ead71050c5a8b; the pinned file's SHA-256 equals this record's sha256 (tools/c3_pinned_urls.json)."
   },
   {
    "source_id": "src-3",
    "title": "Guava SmoothRateLimiter.java",
-   "canonical_url": "https://github.com/google/guava/blob/master/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java",
-   "final_resolved_url": "https://raw.githubusercontent.com/google/guava/master/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java",
+   "canonical_url": "https://github.com/google/guava/blob/bc982e8596e29814c2390a88f8e0faa9930a4fca/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java",
+   "final_resolved_url": "https://raw.githubusercontent.com/google/guava/bc982e8596e29814c2390a88f8e0faa9930a4fca/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java",
    "doi": null,
    "authority_tier": 2,
    "data_period": "2026",
@@ -69,7 +70,8 @@
     "? 0.0 // initial state",
     "storedPermits = min(maxPermits, storedPermits + newPermits);"
    ],
-   "local_copy": "sources/SmoothRateLimiter.java"
+   "local_copy": "sources/SmoothRateLimiter.java",
+   "note": "C-3 (2026-12-10): URLs pinned to commit bc982e8596e29814c2390a88f8e0faa9930a4fca; the pinned file's SHA-256 equals this record's sha256 (tools/c3_pinned_urls.json)."
   },
   {
    "source_id": "src-4",

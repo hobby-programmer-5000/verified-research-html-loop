@@ -3,7 +3,8 @@
 Spec: loop/01-research/spec.md. A bucket starts full (AC-1), refills linearly up
 to `burst` (AC-2), and grants a request only when enough tokens are present
 (AC-3); refusals change no state, as in golang.org/x/time/rate (ledger src-1).
-Unlike src-1, the last-update time never moves backwards (D-3).
+Unlike src-1, the last-update time never moves backwards (D-3); a KeyedLimiter's
+time never moves backwards for any key (D-3, run 4).
 """
 from __future__ import annotations
 
@@ -14,15 +15,26 @@ from numbers import Real
 from typing import Callable, Hashable
 
 
+def _too_large(what: str, value: object) -> ValueError:
+    """A real number beyond float range is not finite for the spec (D-2): ValueError, never OverflowError."""
+    return ValueError(f"{what} must be finite, got a {type(value).__name__} too large for a float")
+
+
 def _positive(name: str, value: object) -> float:
     if type(value) is float or type(value) is int:  # fast path: skips the ABC isinstance machinery
-        value = float(value)
+        try:
+            value = float(value)
+        except OverflowError:  # int beyond float range (D-2)
+            raise _too_large(name, value) from None
         if value > 0 and value != math.inf:  # false for nan, 0, negatives and +inf
             return value
         raise ValueError(f"{name} must be finite and > 0, got {value!r}")
     if isinstance(value, bool) or not isinstance(value, Real):
         raise TypeError(f"{name} must be a real number, got {type(value).__name__}")
-    value = float(value)
+    try:
+        value = float(value)
+    except OverflowError:  # e.g. Fraction(10**400)
+        raise _too_large(name, value) from None
     if not (math.isfinite(value) and value > 0):
         raise ValueError(f"{name} must be finite and > 0, got {value!r}")
     return value
@@ -31,13 +43,19 @@ def _positive(name: str, value: object) -> float:
 def _time(value: object) -> float:
     """A time value (D-2): a finite real number of seconds."""
     if type(value) is float or type(value) is int:  # fast path, same checks as below
-        value = float(value)
+        try:
+            value = float(value)
+        except OverflowError:  # int beyond float range (D-2)
+            raise _too_large("time", value) from None
         if value - value == 0.0:  # false only for nan and +-inf
             return value
         raise ValueError(f"time must be finite, got {value!r}")
     if isinstance(value, bool) or not isinstance(value, Real):
         raise TypeError(f"time must be a real number, got {type(value).__name__}")
-    value = float(value)
+    try:
+        value = float(value)
+    except OverflowError:  # e.g. Fraction(10**400)
+        raise _too_large("time", value) from None
     if not math.isfinite(value):
         raise ValueError(f"time must be finite, got {value!r}")
     return value
@@ -87,9 +105,16 @@ class TokenBucket:
 
 
 class KeyedLimiter:
-    """One token bucket per key (e.g. per client), created on first use."""
+    """One token bucket per key (e.g. per client), created on first use.
 
-    __slots__ = ("rate", "burst", "_clock", "_buckets", "_lock")
+    D-3 (run 4): the limiter keeps one monotonic time F, the effective time of the latest
+    granted request, and decides every request at max(now, F). Refused requests and calls that
+    raise change nothing, neither F nor any bucket, and store no bucket (AC-3). Every bucket's last
+    update is a grant time <= F, so a bucket that is full at some time <= F stays full at every
+    later decision; this is what lets evict_idle drop it without changing any later decision (D-5).
+    """
+
+    __slots__ = ("rate", "burst", "_clock", "_buckets", "_lock", "_time")
 
     def __init__(self, rate: float, burst: float, *, clock: Callable[[], float] = time.monotonic):
         self.rate = _positive("rate", rate)
@@ -97,6 +122,7 @@ class KeyedLimiter:
         self._clock = clock
         self._buckets: dict[Hashable, TokenBucket] = {}
         self._lock = threading.Lock()
+        self._time = -math.inf  # F: no request yet
 
     def __len__(self) -> int:
         return len(self._buckets)
@@ -110,27 +136,38 @@ class KeyedLimiter:
         # These buckets are private to the limiter and only touched under self._lock, so the
         # decision is inlined here (TokenBucket's arithmetic: AC-2, AC-3, D-3) without the bucket lock.
         with self._lock:
-            bucket = self._buckets.get(key)
+            if now < self._time:  # D-3: decided at the limiter's time F, which never moves back
+                now = self._time
+            bucket = self._buckets.get(key)  # an unhashable key raises here, before any change (AC-3)
             if bucket is None:
-                bucket = TokenBucket._trusted(self.rate, burst, now, self._clock)
-                self._buckets[key] = bucket
-            last = bucket._last
-            if now <= last:
-                tokens = bucket._tokens
+                tokens = burst  # a new key's bucket is full (AC-1); it is stored only on a grant
             else:
-                tokens = min(burst, bucket._tokens + (now - last) * self.rate)
+                # now >= F >= bucket._last, so the elapsed time is never negative. At now == last this adds
+                # 0.0, which leaves tokens unchanged because 0 <= tokens <= burst and tokens is never -0.0.
+                tokens = min(burst, bucket._tokens + (now - bucket._last) * self.rate)
             if n <= burst and tokens >= n:
+                if bucket is None:
+                    bucket = TokenBucket._trusted(self.rate, burst, now, self._clock)
+                    self._buckets[key] = bucket
                 bucket._tokens = tokens - n
-                if now > last:
-                    bucket._last = now
+                bucket._last = now
+                self._time = now  # F moves only on a grant (D-3, AC-3)
                 return True
             return False
 
     def evict_idle(self, now: float | None = None) -> int:
-        """Drop buckets that are full at `now`; such a bucket is identical to a fresh one (D-5)."""
+        """Drop the buckets that are full at min(now, F) (D-5).
+
+        F never decreases and every later decision is made at a time >= F, so such a bucket is
+        full at every later decision, exactly like the fresh bucket a later request would create.
+        `now` beyond F is not used: a time no request has reached yet could still be undercut by
+        a later request with a smaller `now`. evict_idle never moves F.
+        """
         now = _time(self._clock() if now is None else now)
         with self._lock:
-            idle = [k for k, b in self._buckets.items() if b.available(now) >= self.burst]
+            at = min(now, self._time)
+            burst = self.burst
+            idle = [k for k, b in self._buckets.items() if b._tokens_at(at) >= burst]
             for k in idle:
                 del self._buckets[k]
         return len(idle)

@@ -33,7 +33,7 @@ def choseong(ch: str) -> str | None:
 
 
 def _normalize_query_char(q: str) -> str:
-    """Map conjoining choseong U+1100..U+1112 to its compatibility letter (AC-4)."""
+    """Map conjoining choseong U+1100..U+1112 to its compatibility letter (AC-4); other chars unchanged."""
     offset = ord(q) - L_BASE
     if 0 <= offset < L_COUNT:
         return CHOSEONG_COMPAT[offset]
@@ -41,15 +41,19 @@ def _normalize_query_char(q: str) -> str:
 
 
 def _char_pattern(q: str) -> str:
-    """Regex fragment for one query char (D-1, D-4).
+    """Regex fragment for one query char q, as written in the query (D-1, D-4).
 
     The syllables sharing choseong index L form one contiguous block
     U+AC00 + L*588 .. U+AC00 + L*588 + 587, so a choseong letter becomes
-    one character class: the letter itself plus that block.
+    one character class: the letter itself plus that block. A conjoining
+    choseong U+1100..U+1112 also matches itself (D-1(a)) besides its
+    compatibility letter (AC-4).
     """
-    if q in _COMPAT_SET:
-        lo = S_BASE + CHOSEONG_COMPAT.index(q) * N_COUNT
-        return f"[{re.escape(q)}{chr(lo)}-{chr(lo + N_COUNT - 1)}]"
+    letter = _normalize_query_char(q)
+    if letter in _COMPAT_SET:
+        lo = S_BASE + CHOSEONG_COMPAT.index(letter) * N_COUNT
+        own = re.escape(q) if letter != q else ""
+        return f"[{own}{re.escape(letter)}{chr(lo)}-{chr(lo + N_COUNT - 1)}]"
     return re.escape(q)
 
 
@@ -59,9 +63,10 @@ _SEP = "\n"
 
 
 def _char_matches(q: str, t: str) -> bool:
-    if q == t:
+    if q == t:  # D-1(a): the query char as written
         return True
-    return q in _COMPAT_SET and choseong(t) == q
+    letter = _normalize_query_char(q)  # AC-4
+    return letter in _COMPAT_SET and (letter == t or choseong(t) == letter)
 
 
 class ChosungIndex:
@@ -87,7 +92,7 @@ class ChosungIndex:
     def search(self, query: str) -> list[int]:
         if not isinstance(query, str):
             raise TypeError(f"query must be str, got {type(query).__name__}")
-        q = [_normalize_query_char(c) for c in unicodedata.normalize("NFC", query)]
+        q = list(unicodedata.normalize("NFC", query))  # D-5; AC-4 mapping happens per char in the matchers
         if not q:
             return list(range(len(self._texts)))
         if _SEP not in q:

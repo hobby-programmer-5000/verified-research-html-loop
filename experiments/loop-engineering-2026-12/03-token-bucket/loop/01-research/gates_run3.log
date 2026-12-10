@@ -1,0 +1,16 @@
+# research gates 2026-12-10T21:14:48+09:00 (03-token-bucket, 3.13.15)
+### Gate A (with --check-live)
+[PASS] Grounded 6 URL(s) and 2 DOI(s) against 10 ledger record(s), live=6 URLs/2 DOIs, excerpts=48 verified in 10 local cop(ies) (0 warning(s)).
+gateA_exit=0
+gateA_json_exit=0 (gates_run3_gateA.json)
+### Gate B
+[PASS] brief.html (html): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit[brief.html]=0
+[PASS] spec.md (md): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit[spec.md]=0
+[PASS] evidence_ledger.json (json): 0 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit[evidence_ledger.json]=0
+### Gate C
+[PASS] brief.html: Static security, 0 SVG(s), WCAG AAA, min WCAG ratio 11.28:1, links & hygiene verified (0 warning(s)).
+gateC_exit=0
+### Gate D (run 3): 0 defects. Changes: spec P-1 replaced by the D-1 sentence (user decision 2026-12-09, labelled, no external source); C-3: src-1..src-3 URLs pinned to commits whose file SHA-256 equals the ledger sha256 (tools/c3_pinned_urls.json), brief links updated. No brief claim changed; excerpts 48/48 re-verified.

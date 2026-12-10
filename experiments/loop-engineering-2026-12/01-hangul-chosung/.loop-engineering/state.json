@@ -1,123 +1,176 @@
 {
   "schema": "loop-engineering/state@1",
-  "created_utc": "2026-12-09T20:06:53Z",
-  "goal": "한글 초성 검색 모듈 (재실행 run2): 유니코드 근거 → 구현·테스트 → 10만 건 검색 성능",
+  "created_utc": "2026-12-10T18:33:26Z",
+  "goal": "한글 초성 검색 run4: B-6 결함 D-1(a) 단독 U+1100 항목 수정과 테스트 빈틈 3개(re.escape, U+1113, query NFC) → 재게이트 → A/B",
   "max_backedges": 2,
-  "backedges": 1,
+  "backedges": 2,
   "stages": {
     "research": {
       "skill": "verified-research-html-loop",
       "status": "VERIFIED_PASS",
       "artifacts": [
         "loop/01-research/spec.md",
+        "loop/01-research/gates_run4_iter3_local.log",
+        "loop/01-research/gates_run4_iter3_local_gateA.json",
         "loop/01-research/brief.html",
-        "loop/01-research/evidence_ledger.json",
-        "loop/01-research/gates.log"
+        "loop/01-research/evidence_ledger.json"
       ],
-      "note": "run2 after back-edge: Unicode 18.0.0 core spec 3.12 read (src-5, Tier 1); --check-live done (github.com blob 403 site-side)",
-      "runs": 2,
-      "started_epoch": 1796857270.191793
+      "note": "run4 iter3: spec clarification after clean-room run4 iter2; Gate A live 0 warnings",
+      "runs": 3,
+      "started_epoch": 1796932520.8843496,
+      "preexisting_evidence": {
+        "paths": [
+          "loop/01-research/brief.html",
+          "loop/01-research/evidence_ledger.json"
+        ],
+        "reason": "brief.html and evidence_ledger.json reused unchanged (only spec.md design decisions changed); re-verified by gates_run4_iter3_local.log"
+      }
     },
     "build": {
       "skill": "sandbox-build-verify-loop",
       "status": "VERIFIED_PASS",
       "artifacts": [
         "loop/02-build/verification.md",
-        "loop/02-build/gates_run2_iter2.log"
+        "loop/02-build/gates_run4_iter3_local.log"
       ],
-      "note": "",
-      "runs": 2,
-      "started_epoch": 1796857354.28575
+      "note": "build run4 iteration 3: tests only, regress OVERALL PASS",
+      "runs": 3,
+      "started_epoch": 1796932549.6902194
     },
     "perf": {
       "skill": "perf-debug-engineering",
       "status": "VERIFIED_PASS",
       "artifacts": [
-        "loop/03-perf/bench.json",
-        "loop/03-perf/ab_p95_run3.json",
-        "loop/03-perf/regression.log"
+        "loop/03-perf/ab_p95_local_run4_iter3.json",
+        "loop/03-perf/regression_local_run4_iter3.log"
       ],
-      "note": "run3 re-verify: p95 4.647 ms (CI 4.441-4.898) vs 132.8 ms, 28.6x (CI 27.1-30.1), checksum 7470b80b parity; mutants 18/18",
-      "runs": 2,
-      "started_epoch": 1796857915.9664848
+      "note": "run4 iter3 local (OpenCode running): p95 speedup 39.31x, CI95 [37.01, 40.22] >= 2.0, checksum 7470b80b parity; regress OVERALL PASS, mutants 20/20",
+      "runs": 3,
+      "started_epoch": 1796932850.799529
     }
   },
   "history": [
     {
-      "utc": "2026-12-09T20:06:53Z",
+      "utc": "2026-12-10T18:33:26Z",
       "event": "start",
       "stage": "research",
       "run": 1
     },
     {
-      "utc": "2026-12-09T20:08:15Z",
+      "utc": "2026-12-10T18:35:09Z",
       "event": "finish",
       "stage": "research",
-      "status": "VERIFIED_PASS"
+      "status": "VERIFIED_PASS",
+      "preexisting": "brief.html and evidence_ledger.json reused unchanged from research run 3 (only spec.md design decisions changed in run 4); re-verified by gates_run4_local.log"
     },
     {
-      "utc": "2026-12-09T20:08:25Z",
+      "utc": "2026-12-10T18:35:10Z",
       "event": "start",
       "stage": "build",
       "run": 1
     },
     {
-      "utc": "2026-12-09T20:09:02Z",
+      "utc": "2026-12-10T18:48:06Z",
       "event": "finish",
       "stage": "build",
       "status": "VERIFIED_PASS"
     },
     {
-      "utc": "2026-12-09T20:09:29Z",
+      "utc": "2026-12-10T18:48:57Z",
       "event": "start",
       "stage": "perf",
       "run": 1
     },
     {
-      "utc": "2026-12-09T20:16:04Z",
+      "utc": "2026-12-10T18:59:16Z",
       "event": "finish",
       "stage": "perf",
       "status": "VERIFIED_PASS"
     },
     {
-      "utc": "2026-12-09T23:01:10Z",
+      "utc": "2026-12-10T19:13:29Z",
       "event": "backedge",
       "stage": "perf",
       "to": "research",
-      "reason": "network now open: read Unicode core spec section 3.12 (H-1) to ground the decomposition formula in the standard's prose, and run --check-live"
+      "reason": "clean-room run4 (B6_CLEANROOM_REVIEW_RUN4.md): spec D-4 metacharacter list omits '-'; test gap: empty index + empty query shortcut unpinned (surviving mutant); user decision 2026-12-11: fix in run 4"
     },
     {
-      "utc": "2026-12-09T23:01:10Z",
+      "utc": "2026-12-10T19:13:29Z",
       "event": "start",
       "stage": "research",
       "run": 2
     },
     {
-      "utc": "2026-12-09T23:02:20Z",
+      "utc": "2026-12-10T19:14:02Z",
       "event": "finish",
       "stage": "research",
-      "status": "VERIFIED_PASS"
+      "status": "VERIFIED_PASS",
+      "preexisting": "brief.html and evidence_ledger.json reused unchanged (only spec.md design decisions changed); re-verified by gates_run4_iter2_local.log"
     },
     {
-      "utc": "2026-12-09T23:02:34Z",
+      "utc": "2026-12-10T19:14:02Z",
       "event": "start",
       "stage": "build",
       "run": 2
     },
     {
-      "utc": "2026-12-09T23:11:43Z",
+      "utc": "2026-12-10T19:21:40Z",
       "event": "finish",
       "stage": "build",
       "status": "VERIFIED_PASS"
     },
     {
-      "utc": "2026-12-09T23:11:55Z",
+      "utc": "2026-12-10T19:25:39Z",
       "event": "start",
       "stage": "perf",
       "run": 2
     },
     {
-      "utc": "2026-12-09T23:15:16Z",
+      "utc": "2026-12-10T19:35:41Z",
+      "event": "finish",
+      "stage": "perf",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-10T19:55:20Z",
+      "event": "backedge",
+      "stage": "perf",
+      "to": "research",
+      "reason": "clean-room run4 iter2 (reproduced): regex block-bound mutants M1-M3 survive the suite (AC-1/D-1(b) search bounds unpinned); user decision 2026-12-11: fix with the last back-edge"
+    },
+    {
+      "utc": "2026-12-10T19:55:20Z",
+      "event": "start",
+      "stage": "research",
+      "run": 3
+    },
+    {
+      "utc": "2026-12-10T19:55:49Z",
+      "event": "finish",
+      "stage": "research",
+      "status": "VERIFIED_PASS",
+      "preexisting": "brief.html and evidence_ledger.json reused unchanged (only spec.md design decisions changed); re-verified by gates_run4_iter3_local.log"
+    },
+    {
+      "utc": "2026-12-10T19:55:49Z",
+      "event": "start",
+      "stage": "build",
+      "run": 3
+    },
+    {
+      "utc": "2026-12-10T20:00:11Z",
+      "event": "finish",
+      "stage": "build",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-10T20:00:50Z",
+      "event": "start",
+      "stage": "perf",
+      "run": 3
+    },
+    {
+      "utc": "2026-12-10T20:11:24Z",
       "event": "finish",
       "stage": "perf",
       "status": "VERIFIED_PASS"

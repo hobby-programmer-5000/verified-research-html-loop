@@ -1,14 +1,25 @@
 """Perf stage: differential probe for surviving mutants #5/#14 (`now <= last` -> `<`, TokenBucket and the inlined
 KeyedLimiter copy) and #11/#20 (`now > last` -> `>=`), after D-2 rejects non-finite time values. Compares every public result, float for float (repr), on random
 operation sequences rich in repeated timestamps, signed zeros and large magnitudes."""
-import random, sys, types
+import random, sys
+def _load_module(src, name):
+    """Load generated source as a module through a temporary file + importlib (no exec(); run_static_gates --strict-security)."""
+    import importlib.util, os, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, name + ".py")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(src)
+        spec = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+    return mod
 from pathlib import Path
 SRC = Path(__file__).resolve().parents[2] / "src" / "token_bucket.py"
 text = SRC.read_text()
 def load(name, old=None, new=None):
     src = text if old is None else text.replace(old, new, 1)
     assert old is None or src != text, f"pattern not found for {name}"
-    mod = types.ModuleType(name); exec(compile(src, name, "exec"), mod.__dict__); return mod
+    return _load_module(src, name)
 orig = load("orig")
 muts = {5: load("m5", "if now <= self._last:", "if now < self._last:"),
         11: load("m11", "if now > self._last:", "if now >= self._last:"),

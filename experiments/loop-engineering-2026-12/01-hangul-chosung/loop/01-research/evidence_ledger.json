@@ -5,8 +5,8 @@
   {
    "source_id": "src-1",
    "title": "UnicodeData.txt (Unicode Character Database, unicode-org/unicodetools, dev snapshot)",
-   "canonical_url": "https://github.com/unicode-org/unicodetools/blob/main/unicodetools/data/ucd/dev/UnicodeData.txt",
-   "final_resolved_url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/dev/UnicodeData.txt",
+   "canonical_url": "https://github.com/unicode-org/unicodetools/blob/79657e0d76783f7d903e6d7be64e5fd9275fb376/unicodetools/data/ucd/dev/UnicodeData.txt",
+   "final_resolved_url": "https://raw.githubusercontent.com/unicode-org/unicodetools/79657e0d76783f7d903e6d7be64e5fd9275fb376/unicodetools/data/ucd/dev/UnicodeData.txt",
    "doi": null,
    "authority_tier": 1,
    "data_period": "2026",
@@ -14,7 +14,7 @@
    "retrieved_utc": "2026-12-09T21:10:00Z",
    "trace_completeness": "full",
    "sha256": "43ec1b5ada9adcf304f330dbfa2d42d458ab60e1db70c14d7d70942a8077ac54",
-   "note": "Development snapshot of the UCD maintained by the Unicode Consortium; the released file on www.unicode.org was unreachable from this environment (network policy).",
+   "note": "Development snapshot of the UCD maintained by the Unicode Consortium; the released file on www.unicode.org was unreachable from this environment (network policy). C-3 (2026-12-10): URLs pinned to commit 79657e0d76783f7d903e6d7be64e5fd9275fb376; the pinned file's SHA-256 equals this record's sha256 (tools/c3_pinned_urls.json).",
    "verbatim_excerpts": [
     "1100;HANGUL CHOSEONG KIYEOK;Lo;0;L;;;;;N;;;;;",
     "1112;HANGUL CHOSEONG HIEUH;Lo;0;L;;;;;N;;;;;",
@@ -32,8 +32,8 @@
   {
    "source_id": "src-2",
    "title": "CPython Modules/unicodedata.c (Hangul decomposition constants)",
-   "canonical_url": "https://github.com/python/cpython/blob/main/Modules/unicodedata.c",
-   "final_resolved_url": "https://raw.githubusercontent.com/python/cpython/main/Modules/unicodedata.c",
+   "canonical_url": "https://github.com/python/cpython/blob/990bcd9abdd1063dc90d8f182b6f85b1d8149bb8/Modules/unicodedata.c",
+   "final_resolved_url": "https://raw.githubusercontent.com/python/cpython/990bcd9abdd1063dc90d8f182b6f85b1d8149bb8/Modules/unicodedata.c",
    "doi": null,
    "authority_tier": 1,
    "data_period": "2026",
@@ -52,7 +52,8 @@
     "// See section 3.12.2, \"Hangul Syllable Decomposition\"",
     "int L = LBase + SIndex / NCount;"
    ],
-   "local_copy": "sources/unicodedata.c"
+   "local_copy": "sources/unicodedata.c",
+   "note": "C-3 (2026-12-10): URLs pinned to commit 990bcd9abdd1063dc90d8f182b6f85b1d8149bb8; the pinned file's SHA-256 equals this record's sha256 (tools/c3_pinned_urls.json)."
   },
   {
    "source_id": "src-3",
@@ -81,8 +82,8 @@
   {
    "source_id": "src-4",
    "title": "NormalizationTest.txt (Unicode Character Database test data, unicode-org/unicodetools, dev 19.0.0)",
-   "canonical_url": "https://github.com/unicode-org/unicodetools/blob/main/unicodetools/data/ucd/dev/NormalizationTest.txt",
-   "final_resolved_url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/dev/NormalizationTest.txt",
+   "canonical_url": "https://github.com/unicode-org/unicodetools/blob/d5f87fd3b7424b1afbc45bb11df5c115490c83c1/unicodetools/data/ucd/dev/NormalizationTest.txt",
+   "final_resolved_url": "https://raw.githubusercontent.com/unicode-org/unicodetools/d5f87fd3b7424b1afbc45bb11df5c115490c83c1/unicodetools/data/ucd/dev/NormalizationTest.txt",
    "doi": null,
    "authority_tier": 1,
    "data_period": "2026",
@@ -96,7 +97,8 @@
     "#      c2 ==  toNFC(c1) ==  toNFC(c2) ==  toNFC(c3)",
     "AC00;AC00;1100 1161;AC00;1100 1161;",
     "D7A3;D7A3;1112 1175 11C2;D7A3;1112 1175 11C2;"
-   ]
+   ],
+   "note": "C-3 (2026-12-10): URLs pinned to commit d5f87fd3b7424b1afbc45bb11df5c115490c83c1; the pinned file's SHA-256 equals this record's sha256 (tools/c3_pinned_urls.json)."
   },
   {
    "source_id": "src-5",

@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "ledger_entries": 10,
+  "cited_urls_checked": 6,
+  "cited_dois_checked": 2,
+  "live_check": {
+    "enabled": true,
+    "urls_checked": 6,
+    "dois_checked": 2
+  },
+  "excerpt_check": {
+    "enabled": true,
+    "records_checked": 10,
+    "excerpts_checked": 48,
+    "excerpts_not_found": 0
+  },
+  "skipped_tools": [],
+  "error_count": 0,
+  "warning_count": 0,
+  "errors": [],
+  "warnings": []
+}

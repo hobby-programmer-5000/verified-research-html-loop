@@ -21,7 +21,9 @@ def run_once(cmd, cpu, metric):
     with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as tf:
         out = tf.name
     try:
-        argv = shlex.split(cmd.replace("{out}", out))
+        # Forward slashes: shlex.split (POSIX rules) drops the backslashes of a Windows temp path, so the
+        # benchmark wrote to "C:Users...tmp.json" in the working folder and the real file stayed empty.
+        argv = shlex.split(cmd.replace("{out}", out.replace(os.sep, "/")))
         if cpu is not None:
             argv = ["taskset", "-c", str(cpu)] + argv
         proc = subprocess.run(argv, capture_output=True, text=True, check=True)

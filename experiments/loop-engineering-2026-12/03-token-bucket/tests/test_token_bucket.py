@@ -1,4 +1,5 @@
 """Tests for src/token_bucket.py against loop/01-research/spec.md (AC-n / D-n tags in names)."""
+import math
 import random
 import sys
 from fractions import Fraction
@@ -292,11 +293,246 @@ class TestTokenBucket(unittest.TestCase):
     def test_d5_recent_bucket_not_evicted(self):
         k = KeyedLimiter(1.0, 10, clock=FakeClock())
         self.assertTrue(k.try_acquire("hot", 10, now=0.0))
-        k.evict_idle(now=9.9)                     # still refilling: 9.9 < 10 tokens
+        k.evict_idle(now=9.9)                     # still refilling: at min(9.9, F=0) it holds 0 tokens
         self.assertEqual(len(k), 1)
-        self.assertFalse(k.try_acquire("hot", 10, now=9.9))
-        k.evict_idle(now=10.0)                    # full again: equivalent to a fresh bucket
+        self.assertFalse(k.try_acquire("hot", 10, now=9.9))   # 9.9 < 10 tokens; refused, so F stays 0 (AC-3)
+        k.evict_idle(now=10.0)                    # D-5 (run 4): judged at min(10, F=0), not yet full
+        self.assertEqual(len(k), 1)
+        self.assertTrue(k.try_acquire("other", 1, now=10.0))  # F = 10
+        k.evict_idle(now=10.0)                    # "hot" full at 10: equivalent to a fresh bucket; "other" is not
+        self.assertEqual(len(k), 1)
+        self.assertTrue(k.try_acquire("hot", 10, now=10.0))
+
+    # ---- run 4: B-6 clean-room findings (D-2 overflow, D-3 on the keyed path, D-5 with backward times) ----
+
+    def test_d2_numbers_too_large_for_float_raise_value_error(self):
+        huge = (10**400, -10**400, Fraction(10**400), Fraction(-10**400, 3))
+        b = TokenBucket(1, 1, clock=FakeClock())
+        k = KeyedLimiter(1, 1, clock=FakeClock())
+        for bad in huge:
+            calls = {
+                "TokenBucket(rate)": lambda: TokenBucket(bad, 1),
+                "TokenBucket(burst)": lambda: TokenBucket(1, bad),
+                "KeyedLimiter(rate)": lambda: KeyedLimiter(bad, 1),
+                "KeyedLimiter(burst)": lambda: KeyedLimiter(1, bad),
+                "TokenBucket.try_acquire(n)": lambda: b.try_acquire(bad),
+                "KeyedLimiter.try_acquire(n)": lambda: k.try_acquire("a", bad),
+                "TokenBucket.try_acquire(now)": lambda: b.try_acquire(1, now=bad),
+                "TokenBucket.available(now)": lambda: b.available(now=bad),
+                "KeyedLimiter.try_acquire(now)": lambda: k.try_acquire("a", 1, now=bad),
+                "KeyedLimiter.evict_idle(now)": lambda: k.evict_idle(now=bad),
+                "TokenBucket(clock)": lambda: TokenBucket(1, 1, clock=lambda: bad),
+                "KeyedLimiter(clock).try_acquire": lambda: KeyedLimiter(1, 1, clock=lambda: bad).try_acquire("x"),
+            }
+            for where, call in calls.items():
+                with self.assertRaises(ValueError, msg=f"{where} {bad!r}"):
+                    call()
+        self.assertEqual(b.available(now=0.0), 1.0)   # rejected calls changed nothing
         self.assertEqual(len(k), 0)
+        self.assertTrue(k.try_acquire("a", 1, now=0.0))  # the limiter's time F did not move to 10**400
+        self.assertFalse(k.try_acquire("a", 1, now=0.5))
+        self.assertTrue(TokenBucket(1, 2**1000, clock=FakeClock()).try_acquire(2**999, now=2**1000))  # large but finite
+
+    def test_d3_keyed_limiter_time_is_limiter_wide_and_monotonic(self):
+        # Probe src-4 scenario on the keyed (inlined) path: no double credit when now steps back.
+        k = KeyedLimiter(1.0, 10, clock=FakeClock())
+        self.assertTrue(k.try_acquire("c", 10, now=0.0))
+        self.assertTrue(k.try_acquire("c", 9, now=10.0))      # 1 token left at t=10
+        self.assertTrue(k.try_acquire("c", 1, now=5.0))       # decided at F = 10
+        self.assertFalse(k.try_acquire("c", 1, now=10.0))     # no time passed since t=10
+        # F is limiter-wide: a request of another key at t=20 moves every key's decisions to >= 20.
+        self.assertTrue(k.try_acquire("a", 10, now=0.0))      # new key: full, decided at F = 10
+        self.assertTrue(k.try_acquire("b", 1, now=20.0))      # F = 20
+        self.assertTrue(k.try_acquire("a", 10, now=15.0))     # decided at 20: "a" refilled 10 s since t=10
+        self.assertFalse(k.try_acquire("a", 1, now=17.0))     # decided at 20: 0 tokens left
+        self.assertTrue(k.try_acquire("a", 1, now=21.0))
+
+    def test_d3_keyed_matches_oracle_on_effective_time(self):
+        rng = random.Random(1211)
+        k = KeyedLimiter(2.0, 3, clock=FakeClock())
+        oracles, t, floor = {}, 0.0, -math.inf
+        for step in range(5000):
+            r = rng.random()
+            t = t - rng.random() * 2 if r < 0.2 else (t if r < 0.3 else t + rng.expovariate(4.0))
+            key, n = rng.randrange(20), rng.choice((1, 2, 0.5, 3, 4))
+            eff = max(t, floor)
+            o = oracles.get(key) or OracleBucket(2.0, 3, eff)  # a new key's bucket is stored only on a grant
+            granted = o.try_acquire(n, eff)
+            if granted:                                          # D-3 (run 4 iteration 2): F moves only on grants
+                floor = eff
+                oracles[key] = o
+            self.assertEqual(k.try_acquire(key, n, now=t), granted, (step, key, t, eff))
+
+    def test_d5_eviction_is_unobservable_with_backward_times(self):
+        # B-6 reproduction: rate 1, burst 10, evict_idle at a time no request has reached yet.
+        a, b = KeyedLimiter(1.0, 10, clock=FakeClock()), KeyedLimiter(1.0, 10, clock=FakeClock())
+        for lim in (a, b):
+            self.assertTrue(lim.try_acquire("k", 10, now=0.0))
+        a.evict_idle(now=10.0)
+        self.assertEqual(a.try_acquire("k", 10, now=5.0), b.try_acquire("k", 10, now=5.0))
+        self.assertFalse(b.try_acquire("k", 10, now=5.0))
+        # Random traces with backward steps; a evicts at random times (ahead of, equal to or behind requests).
+        rng = random.Random(20261211)
+        evicted_any = False
+        for case in range(30):
+            rate, burst = rng.choice((0.5, 1.0, 5.0)), rng.choice((1, 3, 10))
+            a, b = KeyedLimiter(rate, burst, clock=FakeClock()), KeyedLimiter(rate, burst, clock=FakeClock())
+            t = 0.0
+            for step in range(2000):
+                r = rng.random()
+                t = t - rng.random() * 5 * burst / rate if r < 0.1 else t + rng.expovariate(rate * 2)
+                key, n = rng.randrange(15), rng.choice((1, 1, 2, burst))
+                self.assertEqual(a.try_acquire(key, n, now=t), b.try_acquire(key, n, now=t), (case, step, key, t))
+                if rng.random() < 0.05:
+                    before = len(a)
+                    a.evict_idle(now=t + rng.uniform(-2, 2) * burst / rate)
+                    evicted_any |= len(a) < before
+        self.assertTrue(evicted_any)
+
+    # ---- run 4 iteration 2: clean-room run 4 findings (AC-3 vs D-3, V1, eviction and F test gaps, D-2 underflow) ----
+
+    def test_ac3_keyed_refused_or_raising_call_changes_no_state(self):
+        def pair():
+            a, c = KeyedLimiter(1.0, 10, clock=FakeClock()), KeyedLimiter(1.0, 10, clock=FakeClock())
+            for lim in (a, c):
+                self.assertTrue(lim.try_acquire("a", 10, now=0.0))
+            return a, c
+        # V1: an unhashable key raises TypeError and must not move F.
+        a, c = pair()
+        with self.assertRaises(TypeError):
+            a.try_acquire([], 1, now=100.0)
+        self.assertEqual(a.try_acquire("a", 10, now=5.0), c.try_acquire("a", 10, now=5.0))
+        self.assertFalse(c.try_acquire("a", 10, now=5.0))
+        # A refused request (n > burst) for a new key stores no bucket and does not move F.
+        a, c = pair()
+        self.assertFalse(a.try_acquire("b", 11, now=1000.0))
+        self.assertEqual(len(a), 1)
+        self.assertFalse(a.try_acquire("a", 10, now=1.0))   # decided at t=1: 1 token, as in the control
+        self.assertFalse(c.try_acquire("a", 10, now=1.0))
+        # A refused request for an existing key at a late time does not move F either.
+        a, c = pair()
+        self.assertFalse(a.try_acquire("a", 20, now=1000.0))
+        self.assertTrue(a.try_acquire("a", 3, now=3.0))     # 3 tokens at t=3
+        self.assertFalse(a.try_acquire("a", 1, now=3.0))
+        # Invalid arguments change nothing.
+        a, c = pair()
+        for bad in (0, -1, float("nan"), 10**400):
+            with self.assertRaises(ValueError):
+                a.try_acquire("z", bad, now=500.0)
+        self.assertEqual(len(a), 1)
+        self.assertTrue(a.try_acquire("a", 2, now=2.0))
+        self.assertFalse(a.try_acquire("a", 1, now=2.0))
+
+    def test_d5_eviction_judged_at_min_of_now_and_f(self):
+        k = KeyedLimiter(1.0, 10, clock=FakeClock())
+        self.assertTrue(k.try_acquire("a", 10, now=0.0))
+        self.assertTrue(k.try_acquire("b", 1, now=10.0))    # F = 10; "a" is full at 10 but holds 5 at t=5
+        self.assertEqual(k.evict_idle(now=5.0), 0)          # judged at min(5, 10) = 5
+        self.assertEqual(len(k), 2)
+        self.assertEqual(k.evict_idle(now=10.0), 1)         # judged at 10: "a" full, "b" holds 9
+        self.assertEqual(len(k), 1)
+
+    def test_d5_eviction_threshold_is_exact(self):
+        k = KeyedLimiter(1.0, 10, clock=FakeClock())
+        self.assertTrue(k.try_acquire("a", 10, now=0.0))
+        self.assertTrue(k.try_acquire("b", 1, now=9.9999999999))
+        self.assertEqual(k.evict_idle(now=9.9999999999), 0)  # "a" holds 9.9999999999 < 10
+        self.assertFalse(k.try_acquire("a", 10, now=9.9999999999))
+
+    def test_d3_keyed_negative_times_before_first_grant(self):
+        # F starts at -inf: the first grants use their own (negative) times.
+        k = KeyedLimiter(1.0, 10, clock=FakeClock(-100.0))
+        self.assertTrue(k.try_acquire("a", 10, now=-100.0))
+        self.assertTrue(k.try_acquire("a", 5, now=-95.0))    # 5 tokens refilled since t=-100
+        self.assertFalse(k.try_acquire("a", 1, now=-95.0))
+        self.assertTrue(k.try_acquire("b", 1))               # clock path at t=-100, decided at F=-95
+        self.assertFalse(k.try_acquire("a", 1, now=-96.0))   # decided at F=-95: no time passed
+
+    def test_d2_positive_value_that_rounds_to_zero_is_rejected(self):
+        tiny = Fraction(1, 10**400)
+        with self.assertRaises(ValueError):
+            TokenBucket(tiny, 1)
+        with self.assertRaises(ValueError):
+            TokenBucket(1, 1, clock=FakeClock()).try_acquire(tiny)
+        with self.assertRaises(ValueError):
+            KeyedLimiter(1, 1, clock=FakeClock()).try_acquire("a", tiny)
+
+    # ---- run 4 iteration 3: clean-room run 4 iteration 2 (default n, non-float reals, binary64 comparisons) ----
+
+    def test_d1_keyed_default_n_is_one(self):
+        k = KeyedLimiter(1.0, 2, clock=FakeClock())
+        self.assertTrue(k.try_acquire("a", now=0.0))
+        self.assertTrue(k.try_acquire("a", now=0.0))
+        self.assertFalse(k.try_acquire("a", now=0.0))
+        self.assertTrue(k.try_acquire("a", now=1.0))
+
+    def test_d2_non_float_reals_accepted_as_times(self):
+        b = TokenBucket(1, 3, clock=FakeClock())
+        self.assertTrue(b.try_acquire(3, now=Fraction(1, 2)))
+        self.assertEqual(b.available(now=Fraction(5, 2)), 2.0)
+        k = KeyedLimiter(1, 3, clock=lambda: Fraction(1, 2))
+        self.assertTrue(k.try_acquire("a", 3))
+        self.assertFalse(k.try_acquire("a", 1, now=Fraction(5, 4)))
+        self.assertTrue(k.try_acquire("a", 1, now=Fraction(3, 2)))
+        self.assertEqual(k.evict_idle(now=Fraction(7, 2)), 0)
+
+    def test_d2_float_subclass_values_take_the_checked_path(self):
+        class F(float):
+            pass
+        for bad in (F("inf"), F("-inf"), F("nan")):
+            for call in (lambda: TokenBucket(bad, 1), lambda: TokenBucket(1, bad), lambda: KeyedLimiter(bad, 1),
+                         lambda: TokenBucket(1, 1, clock=FakeClock()).try_acquire(bad),
+                         lambda: TokenBucket(1, 1, clock=FakeClock()).try_acquire(1, now=bad),
+                         lambda: KeyedLimiter(1, 1, clock=FakeClock()).try_acquire("a", 1, now=bad),
+                         lambda: KeyedLimiter(1, 1, clock=FakeClock()).evict_idle(now=bad)):
+                with self.assertRaises(ValueError, msg=repr(bad)):
+                    call()
+        self.assertTrue(TokenBucket(F(2.0), F(2.0), clock=FakeClock()).try_acquire(F(2.0), now=F(0.5)))
+
+    def test_ac5_comparisons_use_binary64_values(self):
+        # D-2 (run 4 iteration 3): numbers are converted to binary64 first; 2**53 + 1 converts to 2**53.
+        self.assertTrue(TokenBucket(1, 2**53, clock=FakeClock()).try_acquire(2**53 + 1, now=0.0))
+        self.assertFalse(TokenBucket(1, 2**53, clock=FakeClock()).try_acquire(2**53 + 2, now=0.0))
+        self.assertTrue(KeyedLimiter(1, 2**53, clock=FakeClock()).try_acquire("a", 2**53 + 1, now=0.0))
+
+    def assertTokensInvariant(self, tokens, burst, where):
+        """0 <= tokens <= burst and tokens is never -0.0 (the premise of the 4 equivalent-mutant declarations)."""
+        self.assertTrue(0.0 <= tokens <= burst, f"{where}: tokens={tokens!r} burst={burst!r}")
+        self.assertFalse(tokens == 0.0 and math.copysign(1.0, tokens) < 0, f"{where}: tokens is -0.0")
+
+    def test_ac2_ac3_invariant_tokens_in_range_and_never_negative_zero(self):
+        # B-4: after every operation, on random sequences rich in repeated timestamps, signed zeros, backward
+        # jumps and magnitudes up to 1e15, for TokenBucket and the inlined KeyedLimiter path.
+        rng = random.Random(20261210)
+        for case in range(300):
+            rate = rng.choice((1e-3, 0.1, 1.0, 3.0, 1e3, 1e6)) * rng.uniform(0.5, 2.0)
+            burst = rng.choice((1e-3, 0.5, 1.0, 4.0, 1e3)) * rng.uniform(0.5, 2.0)
+            scale = rng.choice((1.0, 1e3, 1e9, 1e15))
+            start = rng.choice((0.0, -0.0, scale))
+            b = TokenBucket(rate, burst, clock=FakeClock(start))
+            k = KeyedLimiter(rate, burst, clock=FakeClock(start))
+            t = start
+            for step in range(200):
+                r = rng.random()
+                if r < 0.25:
+                    pass                                   # same timestamp again
+                elif r < 0.35:
+                    t = rng.choice((0.0, -0.0))            # signed zeros
+                elif r < 0.45:
+                    t -= rng.random() * scale              # clock step backwards (D-3)
+                else:
+                    t += rng.expovariate(1.0) * rng.choice((1e-9, 1e-3, 1.0)) * scale / max(rate, 1e-300)
+                n = rng.choice((burst, burst / 2, burst * 1.5, 1e-12, 1.0)) or 1.0
+                where = f"case {case} step {step} rate={rate!r} burst={burst!r} t={t!r} n={n!r}"
+                b.try_acquire(n, now=t)
+                self.assertTokensInvariant(b._tokens, b.burst, "TokenBucket " + where)
+                self.assertTokensInvariant(b.available(now=t), b.burst, "TokenBucket.available " + where)
+                key = rng.randrange(3)
+                k.try_acquire(key, n, now=t)
+                if rng.random() < 0.05:
+                    k.evict_idle(now=t)
+                for kk, bucket in k._buckets.items():
+                    self.assertTokensInvariant(bucket._tokens, k.burst, f"KeyedLimiter[{kk}] " + where)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,57 @@
+{
+  "metric": "s_median",
+  "runs_per_side": 7,
+  "cpu_pinned": null,
+  "order": "ABBAABBAABBAAB",
+  "checksum_parity": true,
+  "checksum": "998d40c00700f6b396848700c066d8d11be535620cfc89713f5a0836a412e338",
+  "A": {
+    "cmd": "C:/Users/ckstn/AppData/Roaming/uv/python/cpython-3.13-windows-x86_64-none/python.exe -B bench/bench.py --impl bench/baseline_run2_token_bucket.py --repeats 3 --timings-out {out}",
+    "n": 7,
+    "median": 3.9748,
+    "p25": 3.8782,
+    "p75": 4.242,
+    "min": 3.842,
+    "max": 4.3263,
+    "rel_iqr_pct": 9.15,
+    "values": [
+      4.0003,
+      3.916,
+      3.8782,
+      3.842,
+      3.9748,
+      4.242,
+      4.3263
+    ]
+  },
+  "B": {
+    "cmd": "C:/Users/ckstn/AppData/Roaming/uv/python/cpython-3.13-windows-x86_64-none/python.exe -B bench/bench.py --impl src/token_bucket.py --repeats 3 --timings-out {out}",
+    "n": 7,
+    "median": 1.059,
+    "p25": 1.0452,
+    "p75": 1.1544,
+    "min": 1.0314,
+    "max": 1.2313,
+    "rel_iqr_pct": 10.31,
+    "values": [
+      1.059,
+      1.0546,
+      1.0314,
+      1.0452,
+      1.2313,
+      1.1544,
+      1.1312
+    ]
+  },
+  "B_median_ci95": [
+    1.0452,
+    1.1544
+  ],
+  "speedup_median": 3.753,
+  "speedup_ci95": [
+    3.443,
+    3.777
+  ],
+  "min_speedup": 2.0,
+  "min_speedup_met": true
+}

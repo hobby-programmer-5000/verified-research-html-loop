@@ -1,0 +1,50 @@
+{
+  "url:https://github.com/golang/time/blob/2b4e43900c03fd6b77109b7b2b6d77583f48bc1c/rate/rate.go": {
+    "url": "https://github.com/golang/time/blob/2b4e43900c03fd6b77109b7b2b6d77583f48bc1c/rate/rate.go",
+    "http_status": 200,
+    "final_url": "https://github.com/golang/time/blob/2b4e43900c03fd6b77109b7b2b6d77583f48bc1c/rate/rate.go",
+    "classification": "ok"
+  },
+  "url:https://github.com/google/guava/blob/bc982e8596e29814c2390a88f8e0faa9930a4fca/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java": {
+    "url": "https://github.com/google/guava/blob/bc982e8596e29814c2390a88f8e0faa9930a4fca/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java",
+    "http_status": 200,
+    "final_url": "https://github.com/google/guava/blob/bc982e8596e29814c2390a88f8e0faa9930a4fca/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java",
+    "classification": "ok"
+  },
+  "url:https://github.com/torvalds/linux/blob/b7b1b8464b4712da8cce2015709ead71050c5a8b/net/sched/sch_tbf.c": {
+    "url": "https://github.com/torvalds/linux/blob/b7b1b8464b4712da8cce2015709ead71050c5a8b/net/sched/sch_tbf.c",
+    "http_status": 200,
+    "final_url": "https://github.com/torvalds/linux/blob/b7b1b8464b4712da8cce2015709ead71050c5a8b/net/sched/sch_tbf.c",
+    "classification": "ok"
+  },
+  "url:https://repo1.maven.org/maven2/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre-sources.jar": {
+    "url": "https://repo1.maven.org/maven2/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre-sources.jar",
+    "http_status": 200,
+    "final_url": "https://repo1.maven.org/maven2/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre-sources.jar",
+    "classification": "ok"
+  },
+  "url:https://www.rfc-editor.org/rfc/rfc2697.txt": {
+    "url": "https://www.rfc-editor.org/rfc/rfc2697.txt",
+    "http_status": 200,
+    "final_url": "https://www.rfc-editor.org/rfc/rfc2697.txt",
+    "classification": "ok"
+  },
+  "url:https://www.rfc-editor.org/rfc/rfc2698.txt": {
+    "url": "https://www.rfc-editor.org/rfc/rfc2698.txt",
+    "http_status": 200,
+    "final_url": "https://www.rfc-editor.org/rfc/rfc2698.txt",
+    "classification": "ok"
+  },
+  "doi:10.17487/rfc2697": {
+    "doi": "10.17487/rfc2697",
+    "http_status": 200,
+    "classification": "ok",
+    "title": "A Single Rate Three Color Marker"
+  },
+  "doi:10.17487/rfc2698": {
+    "doi": "10.17487/rfc2698",
+    "http_status": 200,
+    "classification": "ok",
+    "title": "A Two Rate Three Color Marker"
+  }
+}

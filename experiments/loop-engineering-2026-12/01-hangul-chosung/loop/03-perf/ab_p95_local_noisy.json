@@ -1,0 +1,57 @@
+{
+  "metric": "p95_ms",
+  "runs_per_side": 7,
+  "cpu_pinned": null,
+  "order": "ABBAABBAABBAAB",
+  "checksum_parity": true,
+  "checksum": "7470b80b69d816cb16a2412307ca5cb30e91706839b51b68aa4f18cd88532458",
+  "A": {
+    "cmd": "C:/Users/ckstn/AppData/Roaming/uv/python/cpython-3.13-windows-x86_64-none/python.exe -B bench/bench.py --impl bench/baseline_chosung.py --warmup-ms 500 --timings-out {out}",
+    "n": 7,
+    "median": 278.77,
+    "p25": 265.818,
+    "p75": 305.493,
+    "min": 263.815,
+    "max": 333.59,
+    "rel_iqr_pct": 14.23,
+    "values": [
+      305.493,
+      263.815,
+      278.77,
+      265.818,
+      292.287,
+      333.59,
+      266.009
+    ]
+  },
+  "B": {
+    "cmd": "C:/Users/ckstn/AppData/Roaming/uv/python/cpython-3.13-windows-x86_64-none/python.exe -B bench/bench.py --impl src/chosung.py --warmup-ms 500 --timings-out {out}",
+    "n": 7,
+    "median": 7.365,
+    "p25": 7.196,
+    "p75": 8.414,
+    "min": 7.05,
+    "max": 13.438,
+    "rel_iqr_pct": 16.54,
+    "values": [
+      7.196,
+      7.05,
+      8.414,
+      7.365,
+      13.438,
+      8.165,
+      7.279
+    ]
+  },
+  "B_median_ci95": [
+    7.196,
+    8.414
+  ],
+  "speedup_median": 37.851,
+  "speedup_ci95": [
+    33.132,
+    42.453
+  ],
+  "min_speedup": 2.0,
+  "min_speedup_met": true
+}
