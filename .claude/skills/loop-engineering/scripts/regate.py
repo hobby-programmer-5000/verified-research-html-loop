@@ -138,7 +138,9 @@ def main(argv: list[str] | None = None) -> int:
         gcmd.append("--allow-test-update")
     step("loop_guard record", *_run(gcmd))
     mcmd = [py, "-X", "utf8", "-B", str(mut), "--root", ".", "--source", a.source,
-            "--test-cmd", f"{py} -X utf8 -B -m unittest discover -s {a.tests}",
+            # -f: stop at the first failure, so a mutant that hangs every test (caught by a per-test watchdog)
+            # fails within one watchdog period instead of running into the per-mutant timeout.
+            "--test-cmd", f"{py} -X utf8 -B -m unittest discover -s {a.tests} -f",
             "--max-mutants", str(a.max_mutants), "--min-killed", str(a.min_killed),
             "--timeout", str(a.mutant_timeout), "--json"]
     if not a.basic_operators:

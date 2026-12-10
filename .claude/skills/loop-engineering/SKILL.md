@@ -90,7 +90,7 @@ Invoke the stage skill. Its Stage 1 "Lock Correctness Oracle" **reuses** the sta
   python -X utf8 -B "${CLAUDE_SKILL_DIR}/scripts/regate.py" --root . --source src/<module>.py \
     --edge-probe loop/03-perf/<probe>.py > loop/03-perf/regression.log 2>&1
   ```
-  It mutates every site, including integer constants ±1 and dropped `not`, and fails on any surviving mutant that is not declared with `--equivalent ID=REASON`. Write the equivalence proof in `loop/02-build/verification.md`.
+  It mutates every site, including integer constants ±1 and dropped `not`, and fails on any surviving mutant that is not declared with `--equivalent ID=REASON`. Mutant runs stop at the first failing test, so a mutant that makes searches hang is killed as soon as one test's watchdog fires; give long-running tests a watchdog shorter than `--mutant-timeout`. Write the equivalence proof in `loop/02-build/verification.md`.
 - Benchmarks and re-gates that take longer than ~10 minutes run under `run_detached.py` (`start`, then `wait` until it exits `0`). Before an A/B run, ask the user to close heavy apps, or to accept the noise; record which were open.
 - Finishing `perf` with a pass requires the regression log:
   ```bash
