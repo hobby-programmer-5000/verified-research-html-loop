@@ -1,0 +1,21 @@
+{
+  "pid": 22936,
+  "started": "2026-12-11T06:13:43+09:00",
+  "command": [
+    "C:\\Users\\ckstn\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "C:/Users/ckstn/.claude/skills/loop-engineering/scripts/regate.py",
+    "--root",
+    ".",
+    "--source",
+    "src/chosung.py",
+    "--edge-probe",
+    "loop/03-perf/edge_probe_run4.py",
+    "--equivalent",
+    "31=E-31 in loop/02-build/verification.md (build run 5): offset -1 shifts every start by -1; a match never starts at a separator, so bisect finds the same item and the next search finds the same match",
+    "--equivalent",
+    "38=E-38 in loop/02-build/verification.md (build run 5): re search treats a negative pos as 0"
+  ]
+}

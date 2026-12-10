@@ -260,3 +260,15 @@ Done = 세 실험 `loop_state.py status`가 COMPLETE(research·build·perf 모�
   - 3회차 이전 테스트에서 확장 변이가 clean-room이 찾은 빈틈 7개 중 4개(M1·M2·K1·T3)를 자동으로 잡았다.
   - 최종 상태 regate: 실험 3은 PASS(35/35, 등가 3개). 실험 1은 FAIL이다. #31 `offset=0→-1`(L83)과 #38 `pos=0→-1`(L106)이 살아남았고, #41·#49는 시간 초과다. 등가인지 테스트 빈틈인지는 아직 판정하지 않았다. 원장 back-edge를 다 써서, 고치려면 새 run이 필요하다.
 - **사본과 설치본**: 리포 사본(.claude/skills/...)과 `~/.claude/skills`를 같은 내용으로 맞췄다. 설치본 백업은 스크래치의 `installed_backup_2026-12-11/`에 있다. 세 리포 모두 커밋하지 않았다.
+
+### 실험 1 run 5 (2026-12-11 06:30 KST, 사용자 지시 "run 5 진행해", 미커밋)
+- 원장: run 4는 `.loop-engineering.run4/`에 보존하고, 새 원장을 열었다. 지금 COMPLETE이며 back-edge 0/2를 썼다. loop_guard에는 처음으로 `new-run`을 썼다.
+- spec·src·테스트는 바꾸지 않았다.
+  - 생존 변이 #31(`offset=0→-1`)과 #38(`pos=0→-1`)은 등가로 판정했다. 증명은 E-31·E-38이고, 2만 개 차분 비교에서 불일치가 0이었다.
+  - 시간 초과 #41·#49는 감시 타이머가 잡는 변이다. 테스트마다 20초씩 걸리는 탓에 제한 시간을 넘었던 것이다.
+  - 그래서 스킬의 `regate.py` 변이 실행에 `-f`를 넣었다(미커밋, 설치본에는 반영함).
+- 게이트:
+  - research(`gates_run5_local.log`): PASS
+  - build·perf regate(`gates_run5_local.log`, `regression_local_run5.log`): OVERALL PASS. 확장 변이 45/45 중 43개를 잡았고 2개는 등가, 시간 초과는 0이다.
+  - A/B: 41.54배, CI [37.44, 43.08]. 체크섬 7470b80b로 같다.
+- A/B 첫 시도(`ab_p95_local_run5.log`)는 측정 전에 실패했다. 인터프리터 경로를 백슬래시 형태로 준 탓이다. 로그는 증거로 남겼다.

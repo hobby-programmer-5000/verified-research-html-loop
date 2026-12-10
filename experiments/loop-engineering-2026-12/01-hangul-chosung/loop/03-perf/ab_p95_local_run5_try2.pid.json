@@ -1,0 +1,21 @@
+{
+  "pid": 15456,
+  "started": "2026-12-11T06:16:31+09:00",
+  "command": [
+    "C:/Users/ckstn/AppData/Roaming/uv/python/cpython-3.13-windows-x86_64-none/python.exe",
+    "-B",
+    "../tools/ab_interleaved.py",
+    "--a",
+    "C:/Users/ckstn/AppData/Roaming/uv/python/cpython-3.13-windows-x86_64-none/python.exe -B bench/bench.py --impl bench/baseline_chosung.py --warmup-ms 500 --timings-out {out}",
+    "--b",
+    "C:/Users/ckstn/AppData/Roaming/uv/python/cpython-3.13-windows-x86_64-none/python.exe -B bench/bench.py --impl src/chosung.py --warmup-ms 500 --timings-out {out}",
+    "--metric",
+    "p95_ms",
+    "--runs",
+    "7",
+    "--min-speedup",
+    "2.0",
+    "--out",
+    "loop/03-perf/ab_p95_local_run5.json"
+  ]
+}

@@ -101,3 +101,30 @@ The second run-4 review (`../B6_CLEANROOM_REVIEW_RUN4_ITER2.md`) found that the 
 | 3 | `PY=<CPython 3.13> bash tools/run_exp1_build_run4_iter3_local.sh` | OVERALL PASS; 23/23 tests on 3.13, 3.10, 3.12, 3.14, 3.13t; mutants 20/20 (`gates_run4_iter3_local.log`) |
 
 Terminal status: **VERIFIED_PASS**, iteration 3 of max 5.
+
+## Build run 5 (2026-12-11): extended-operator mutants after run 4
+
+Run 5 changes no spec, src or test. It re-gates run 4's final code with the new loop-engineering `scripts/regate.py`, which mutates every site with the extended operators (integer constants ±1, dropped `not`) and fails on undeclared survivors. On run 4's final state, four mutants did not die (`LOCAL_RESUME.md`, skill change notes). The ids below are mutant_smoke's ids under `--extended-operators` for this `src/chosung.py`.
+
+| Id | Mutant | Verdict |
+| :-- | :-- | :-- |
+| #31 | line 83 `starts, offset = [], 0` → `offset = -1` | **Equivalent** (proof E-31) |
+| #38 | line 106 `pos = 0` → `pos = -1` | **Equivalent** (proof E-38) |
+| #41 | line 111 `bisect_right(...) - 1` → `- 2` | Killed. The loop finds the same match forever, and the test watchdog fails the test after 20 s. Run 4 hit the per-mutant timeout only because all 22 tests each waited 20 s. `regate.py` now stops at the first failing test (`-f`) |
+| #49 | line 115 `starts[i + 1]` → `starts[i + 0]` | Killed, same as #41 |
+
+**E-31.** `_search_blob` is used only when the query has no `_SEP` (`"\n"`). Every element of the pattern matches exactly one character, and no element can match `"\n"`:
+- a plain character is `re.escape`d and is not `"\n"`;
+- a choseong class holds the query character, the compatibility letter and one syllable range, and none of these is `"\n"`.
+
+So a match starts at a character of some text `k`, at a position `p` with `start_k ≤ p ≤ start_{k+1} − 2`; the position `start_{k+1} − 1` holds the separator. The mutant stores `start_j − 1` for every `j`. Then `start_k − 1 ≤ p < start_{k+1} − 1`, so `bisect_right(starts, p) − 1` is still `k`. The next search starts at `start_{k+1} − 1`, the separator, where no match can start, so it finds the same next match as a search from `start_{k+1}`. Empty texts do not change the argument.
+
+**E-38.** `Pattern.search(string, pos)` treats a negative `pos` as 0 (CPython `_sre`; checked: `re.compile('b').search('ab', -5).start() == 1`). The first search is therefore the same.
+
+**Checks.** A differential run of 20,000 random item lists and queries compared the original and each mutant; the alphabet held syllables, conjoining and compatibility letters, regex metacharacters and empty strings. Mismatches: #31 0, #38 0. With `-f`, #41 and #49 fail the suite in 20.7 s each (`TimeoutError` from the watchdog).
+
+| Iteration | Command | Result |
+| :-- | :-- | :-- |
+| 1 | `python run_detached.py start --dir loop/02-build --name gates_run5_local -- python regate.py --root . --source src/chosung.py --edge-probe loop/03-perf/edge_probe_run4.py --equivalent 31=E-31 --equivalent 38=E-38` | OVERALL PASS; 23/23 tests on 3.13, 3.10, 3.12, 3.14, 3.13t; edge probe 0 mismatches; mutants (extended) 45 of 45 pool sites tested, 43 killed, 2 declared equivalent, 0 timeouts (`gates_run5_local.log`) |
+
+Terminal status: **VERIFIED_PASS**, iteration 1 of max 5 (loop_guard run 2 of this ledger; `new-run` was first used here, so earlier pipeline runs count as its run 1).
