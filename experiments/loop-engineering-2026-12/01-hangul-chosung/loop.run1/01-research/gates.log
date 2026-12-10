@@ -1,0 +1,9 @@
+# Stage 1 gate log (iteration 3 of max 5)
+## iter1: 2 defects (Gate A ledger_missing_locator src-3; Gate C dark --accent APCA Lc 71.3<75)
+## iter2: Gates A-C pass; Gate D found 3 defects (src-3 excerpt 'NFD len 7' contradicted by probe output 8; 19-count claim cited [1] only; 3133/3140 claims lacked excerpts)
+## iter3:
+[PASS] Grounded 2 URL(s) and 0 DOI(s) against 3 ledger record(s) (0 warning(s)).
+[PASS] brief.html (html): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] spec.md (md): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] evidence_ledger.json (json): 0 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] brief.html: Static security, 0 SVG(s), WCAG AAA, min WCAG ratio 11.28:1, links & hygiene verified (0 warning(s)).

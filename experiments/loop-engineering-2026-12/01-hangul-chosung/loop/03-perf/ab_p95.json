@@ -1,0 +1,57 @@
+{
+  "metric": "p95_ms",
+  "runs_per_side": 7,
+  "cpu_pinned": 3,
+  "order": "ABBAABBAABBAAB",
+  "checksum_parity": true,
+  "checksum": "7470b80b69d816cb16a2412307ca5cb30e91706839b51b68aa4f18cd88532458",
+  "A": {
+    "cmd": "python3 -B bench/bench.py --impl bench/baseline_chosung.py --warmup-ms 500 --timings-out {out}",
+    "n": 7,
+    "median": 135.411,
+    "p25": 131.571,
+    "p75": 141.21,
+    "min": 128.034,
+    "max": 153.319,
+    "rel_iqr_pct": 7.12,
+    "values": [
+      135.411,
+      131.922,
+      141.21,
+      153.319,
+      128.034,
+      131.571,
+      136.362
+    ]
+  },
+  "B": {
+    "cmd": "python3 -B bench/bench.py --impl src/chosung.py --warmup-ms 500 --timings-out {out}",
+    "n": 7,
+    "median": 4.519,
+    "p25": 4.43,
+    "p75": 5.665,
+    "min": 4.255,
+    "max": 5.713,
+    "rel_iqr_pct": 27.33,
+    "values": [
+      4.519,
+      4.472,
+      4.842,
+      5.713,
+      4.255,
+      4.43,
+      5.665
+    ]
+  },
+  "B_median_ci95": [
+    4.43,
+    5.665
+  ],
+  "speedup_median": 29.965,
+  "speedup_ci95": [
+    24.071,
+    29.965
+  ],
+  "target": 20.0,
+  "target_met": true
+}

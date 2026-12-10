@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>토큰 버킷 레이트 리미터: 근거 브리프</title>
+<style>
+:root { --bg: #ffffff; --fg: #111111; --muted: #333333; --rule: #595959; --accent: #003a75; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111111; --fg: #f2f2f2; --muted: #d6d6d6; --rule: #a6a6a6; --accent: #c2ddff; }
+}
+body { background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.6; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+h1, h2 { line-height: 1.3; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.5rem; text-align: left; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<h1>토큰 버킷 레이트 리미터: 근거 브리프</h1>
+<p class="muted">Loop Engineering 실험 3 · 1단계 리서치 · 2026-12-09</p>
+
+<h2 id="summary">요약</h2>
+<p>토큰 버킷은 크기 b의 버킷에 초당 r개씩 토큰을 채우고, 요청 하나가 토큰을 소비하는 방식입니다 <a href="#src-1">[1]</a>. Linux TBF는 이를 검사 가능한 조건으로 정의합니다. 허용된 요청 i부터 k까지의 크기 합은 B + R·(t_k − t_i)를 넘지 않아야 합니다 <a href="#src-2">[2]</a>. Go 구현을 옮긴 로컬 대조에서 허용된 2,505건 전부가 이 조건을 지켰습니다 <a href="#src-4">[4]</a>. 실제 Go 라이브러리 v0.16.0도 4개 트레이스에서 허용한 요청 전부가 이 조건을 지켰습니다 <a href="#src-5">[5]</a>.</p>
+<p>IETF RFC 2697과 2698도 버킷이 처음에 가득 차 있다고 정합니다 <a href="#src-8">[8]</a> <a href="#src-9">[9]</a>. RFC 2697에서는 토큰이 부족한 패킷은 빨간색이 되고 어느 버킷의 토큰도 줄지 않습니다 <a href="#src-8">[8]</a>. 두 RFC는 표준 트랙이 아닌 Informational 문서입니다. 여기에 널리 쓰이는 구현 세 개를 함께 대조했습니다.</p>
+
+<h2 id="conflicts">구현 간 차이</h2>
+<table>
+<thead><tr><th>항목</th><th>Go x/time/rate <a href="#src-1">[1]</a></th><th>Linux TBF <a href="#src-2">[2]</a></th><th>Guava <a href="#src-3">[3]</a></th></tr></thead>
+<tbody>
+<tr><td>처음 상태</td><td>가득 참</td><td>가득 참</td><td>비어 있음 (SmoothBursty). 실제 33.3.1에서 새 리미터(초당 5)는 즉시 요청 10건 중 1건만 허용 <a href="#src-6">[6]</a></td></tr>
+<tr><td>토큰이 모자란 요청</td><td>Allow는 거절하고 소비하지 않음</td><td>토큰이 찰 때까지 대기</td><td>바로 허용하고 다음 요청을 늦춤. 실제 33.3.1에서 새 리미터의 tryAcquire(10)은 성공하고, 다음 1건은 t=2.0초에야 허용 <a href="#src-6">[6]</a></td></tr>
+</tbody>
+</table>
+<p>Go 구현은 시계가 뒤로 가면 경과 시간을 0으로 보지만, 허용에 성공하면 마지막 갱신 시각을 그 과거 시각으로 되돌립니다 <a href="#src-1">[1]</a>. 로컬 대조에서 t=10에서 t=5로 갔다가 다시 t=10이 되자, 실제로는 시간이 흐르지 않았는데도 5건이 추가로 허용됐습니다 <a href="#src-4">[4]</a>. 실제 라이브러리 v0.16.0에서도 같은 시나리오에서 10건 중 5건이 허용됐습니다 <a href="#src-5">[5]</a>. 빌드 단계는 마지막 갱신 시각을 되돌리지 않는 쪽을 택합니다.</p>
+
+<h2 id="real">실제 라이브러리와의 대조</h2>
+<p>내려받은 rate.go는 모듈 golang.org/x/time v0.16.0의 파일과 SHA-256이 같습니다. 이 모듈을 실제로 돌려, 나노초 정수 시각을 쓰는 트레이스 4개(요청 20,000건씩)에서 부동소수 초 모델과 결정을 비교했습니다. 80,000건 중 다른 결정은 0건이었습니다 <a href="#src-5">[5]</a>.</p>
+<p>Guava는 Maven Central의 33.3.1 jar를 썼습니다. 소스 jar의 SmoothRateLimiter.java <a href="#src-7">[7]</a>와 [3]의 차이는 애너테이션 하나, final 수식어 두 개, 빈 줄 하나입니다. 10초 동안 쉬게 한 뒤에는 즉시 요청 20건 중 6건이 허용됐습니다 <a href="#src-6">[6]</a>. 저장된 5개에 더해, 다음 요청을 늦추는 방식으로 1건이 더 나간 것입니다.</p>
+
+<h2 id="limits">한계와 미확인 사항</h2>
+<ul>
+<li>RFC 2697은 토큰을 초당 CIR번, 한 번에 하나씩 채웁니다 <a href="#src-8">[8]</a>. 이 실험은 경과 시간에 비례해 연속으로 채웁니다. 세 가지 색 표시(srTCM, trTCM)는 범위 밖입니다.</li>
+<li>시각 값 <code>now</code>의 유효성 규칙(유한한 실수만 허용)은 출처가 아니라 설계 결정입니다. <code>now</code>가 무한대일 때 inf − inf가 NaN이 되고, min(3, NaN)이 3을 돌려줘 버킷이 다시 찰 수 있습니다 <a href="#src-10">[10]</a>.</li>
+<li>세 출처 모두 구현 코드와 주석입니다. 동작 근거는 코드와 로컬 대조로 확인했고, 설계 의도는 주석에 적힌 만큼만 인용했습니다.</li>
+<li>Go 구현은 경과 시간을 나노초 정수(<code>time.Duration</code>)로 계산합니다 <a href="#src-1">[1]</a>. 무작위 트레이스 80,000건에서는 부동소수 초 모델과 결정이 같았지만 <a href="#src-5">[5]</a>, 토큰이 정확히 경계에 걸리도록 고른 입력은 시험하지 않았습니다.</li>
+</ul>
+
+<h2 id="sources">출처</h2>
+<ol>
+<li id="src-1"><a href="https://github.com/golang/time/blob/2b4e43900c03fd6b77109b7b2b6d77583f48bc1c/rate/rate.go">golang.org/x/time/rate, rate.go</a>, 2026-12-09 조회.</li>
+<li id="src-2"><a href="https://github.com/torvalds/linux/blob/b7b1b8464b4712da8cce2015709ead71050c5a8b/net/sched/sch_tbf.c">Linux net/sched/sch_tbf.c</a>, 2026-12-09 조회.</li>
+<li id="src-3"><a href="https://github.com/google/guava/blob/bc982e8596e29814c2390a88f8e0faa9930a4fca/guava/src/com/google/common/util/concurrent/SmoothRateLimiter.java">Guava SmoothRateLimiter.java</a>, 2026-12-09 조회.</li>
+<li id="src-4">로컬 검증: Python 3.13.18, Go 구현의 advance/AllowN을 옮긴 스크립트 <code>probe_tb.py</code>, 출력 <code>probe_output.txt</code>.</li>
+<li id="src-5">로컬 검증: 실제 golang.org/x/time/rate v0.16.0(go1.26). 스크립트 <code>go_probe/main.go</code>, <code>probe_go_crosscheck.py</code>, 출력 <code>probe_go_output.txt</code>.</li>
+<li id="src-6">로컬 검증: 실제 Guava 33.3.1 jar, 가짜 시계. 스크립트 <code>guava_probe/com/google/common/util/concurrent/GuavaProbe.java</code>, 출력 <code>probe_guava_output.txt</code>.</li>
+<li id="src-7"><a href="https://repo1.maven.org/maven2/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre-sources.jar">Guava 33.3.1-jre 소스 jar</a>(Maven Central, 2024-09-23 게시), SmoothRateLimiter.java, 2026-12-10 조회.</li>
+<li id="src-8">Heinanen, J., Guerin, R. (1999). <a href="https://www.rfc-editor.org/rfc/rfc2697.txt">RFC 2697: A Single Rate Three Color Marker</a>. Informational. DOI 10.17487/RFC2697, 2026-12-10 조회.</li>
+<li id="src-9">Heinanen, J., Guerin, R. (1999). <a href="https://www.rfc-editor.org/rfc/rfc2698.txt">RFC 2698: A Two Rate Three Color Marker</a>. Informational. DOI 10.17487/RFC2698, 2026-12-10 조회.</li>
+<li id="src-10">로컬 검증: 빌드 버전 TokenBucket에 now=inf. 스크립트 <code>probe_inf_now.py</code>, 출력 <code>probe_inf_output.txt</code>.</li>
+</ol>
+</body>
+</html>

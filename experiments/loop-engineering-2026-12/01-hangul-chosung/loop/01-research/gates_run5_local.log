@@ -1,0 +1,15 @@
+# research gates 2026-12-11T06:13:19+09:00 (01-hangul-chosung, 3.13.15)
+### Gate A (with --check-live)
+[PASS] Grounded 4 URL(s) and 0 DOI(s) against 5 ledger record(s), live=4 URLs/0 DOIs, excerpts=38 verified in 5 local cop(ies) (0 warning(s)).
+gateA_exit=0
+gateA_json_exit=0 (gates_run5_local_gateA.json)
+### Gate B
+[PASS] brief.html (html): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit[brief.html]=0
+[PASS] spec.md (md): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit[spec.md]=0
+[PASS] evidence_ledger.json (json): 0 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit[evidence_ledger.json]=0
+### Gate C
+[PASS] brief.html: Static security, 0 SVG(s), WCAG AAA, min WCAG ratio 11.28:1, links & hygiene verified (0 warning(s)).
+gateC_exit=0

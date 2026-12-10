@@ -1,0 +1,15 @@
+run 0 A ingest_s_median=2.2483
+run 0 B ingest_s_median=0.9338
+run 1 B ingest_s_median=0.9246
+run 1 A ingest_s_median=2.1008
+run 2 A ingest_s_median=2.157
+run 2 B ingest_s_median=0.9977
+run 3 B ingest_s_median=0.8964
+run 3 A ingest_s_median=2.2731
+run 4 A ingest_s_median=2.2984
+run 4 B ingest_s_median=0.885
+run 5 B ingest_s_median=0.8826
+run 5 A ingest_s_median=2.1545
+run 6 A ingest_s_median=2.1874
+run 6 B ingest_s_median=0.9096
+{"checksum_parity": true, "speedup_median": 2.405, "speedup_ci95": [2.31, 2.54], "B_median_ci95": [0.885, 0.9338], "target_met": true}

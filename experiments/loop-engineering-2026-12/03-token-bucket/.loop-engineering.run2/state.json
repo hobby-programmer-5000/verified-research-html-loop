@@ -1,0 +1,150 @@
+{
+  "schema": "loop-engineering/state@1",
+  "created_utc": "2026-12-09T20:31:38Z",
+  "goal": "토큰 버킷 레이트 리미터 (재실행 run2): 실제 Go/Guava 대조 → 구현·동시성 테스트 → 100만 호출 성능",
+  "max_backedges": 2,
+  "backedges": 2,
+  "stages": {
+    "research": {
+      "skill": "verified-research-html-loop",
+      "status": "VERIFIED_PASS",
+      "artifacts": [
+        "loop/01-research/spec.md",
+        "loop/01-research/brief.html",
+        "loop/01-research/evidence_ledger.json",
+        "loop/01-research/gates_run3.log"
+      ],
+      "note": "run3 after back-edge: P-1 = D-1 (speedup CI low >= 2.0, user decision); C-3 URLs pinned; Gate A live 0 warnings, excerpts 48/48",
+      "runs": 3,
+      "started_epoch": 1796904881.3530147
+    },
+    "build": {
+      "skill": "sandbox-build-verify-loop",
+      "status": "VERIFIED_PASS",
+      "artifacts": [
+        "loop/02-build/verification.md",
+        "loop/02-build/gates_run3_local.log"
+      ],
+      "note": "run3 (B-4): invariant 0<=tokens<=burst, never -0.0 proved (verification.md) and locked as property test; mutants 24/20 killed/4 equivalent; 3.10/3.12/3.14/3.13t pass",
+      "runs": 3,
+      "started_epoch": 1796904903.5007782
+    },
+    "perf": {
+      "skill": "perf-debug-engineering",
+      "status": "VERIFIED_PASS",
+      "artifacts": [
+        "loop/03-perf/ab_acquire_local_run3.json",
+        "loop/03-perf/regression_local_run3.log"
+      ],
+      "note": "run3 local (same machine): 0.993 s vs 3.708 s, 3.73x (CI 3.63-4.08) >= 2.0 (D-1); checksum 998d40c0 parity; mutants 24/20/4 equivalent",
+      "runs": 2,
+      "started_epoch": 1796905576.873848
+    }
+  },
+  "history": [
+    {
+      "utc": "2026-12-09T20:31:39Z",
+      "event": "start",
+      "stage": "research",
+      "run": 1
+    },
+    {
+      "utc": "2026-12-09T20:34:30Z",
+      "event": "finish",
+      "stage": "research",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-09T20:34:35Z",
+      "event": "start",
+      "stage": "build",
+      "run": 1
+    },
+    {
+      "utc": "2026-12-09T22:59:14Z",
+      "event": "backedge",
+      "stage": "build",
+      "to": "research",
+      "reason": "spec gap: D-2 does not cover non-finite 'now'; mutant #1 (now<=last -> now<last) is distinguishable only with now=inf (inf-inf=nan refills the bucket). Network now open: add RFC 2697/2698 (H-4) and --check-live."
+    },
+    {
+      "utc": "2026-12-09T22:59:14Z",
+      "event": "start",
+      "stage": "research",
+      "run": 2
+    },
+    {
+      "utc": "2026-12-09T23:00:26Z",
+      "event": "finish",
+      "stage": "research",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-09T23:00:47Z",
+      "event": "start",
+      "stage": "build",
+      "run": 2
+    },
+    {
+      "utc": "2026-12-09T23:13:02Z",
+      "event": "finish",
+      "stage": "build",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-09T23:13:41Z",
+      "event": "start",
+      "stage": "perf",
+      "run": 1
+    },
+    {
+      "utc": "2026-12-09T23:21:08Z",
+      "event": "finish",
+      "stage": "perf",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-10T12:14:40Z",
+      "event": "backedge",
+      "stage": "perf",
+      "to": "research",
+      "reason": "D-1: P-1 had no source; user decision 2026-12-09 + C-3 pinning"
+    },
+    {
+      "utc": "2026-12-10T12:14:41Z",
+      "event": "start",
+      "stage": "research",
+      "run": 3
+    },
+    {
+      "utc": "2026-12-10T12:15:02Z",
+      "event": "finish",
+      "stage": "research",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-10T12:15:03Z",
+      "event": "start",
+      "stage": "build",
+      "run": 3
+    },
+    {
+      "utc": "2026-12-10T12:26:16Z",
+      "event": "finish",
+      "stage": "build",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-10T12:26:16Z",
+      "event": "start",
+      "stage": "perf",
+      "run": 2
+    },
+    {
+      "utc": "2026-12-10T17:54:58Z",
+      "event": "finish",
+      "stage": "perf",
+      "status": "VERIFIED_PASS"
+    }
+  ]
+}

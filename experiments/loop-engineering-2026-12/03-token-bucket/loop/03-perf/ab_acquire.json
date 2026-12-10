@@ -1,0 +1,57 @@
+{
+  "metric": "s_median",
+  "runs_per_side": 7,
+  "cpu_pinned": 3,
+  "order": "ABBAABBAABBAAB",
+  "checksum_parity": true,
+  "checksum": "998d40c00700f6b396848700c066d8d11be535620cfc89713f5a0836a412e338",
+  "A": {
+    "cmd": "python3 -B bench/bench.py --impl bench/baseline_run2_token_bucket.py --repeats 3 --timings-out {out}",
+    "n": 7,
+    "median": 2.2601,
+    "p25": 2.2022,
+    "p75": 2.2738,
+    "min": 2.1591,
+    "max": 2.3325,
+    "rel_iqr_pct": 3.17,
+    "values": [
+      2.2738,
+      2.1591,
+      2.206,
+      2.2022,
+      2.2601,
+      2.2634,
+      2.3325
+    ]
+  },
+  "B": {
+    "cmd": "python3 -B bench/bench.py --impl src/token_bucket.py --repeats 3 --timings-out {out}",
+    "n": 7,
+    "median": 0.709,
+    "p25": 0.6943,
+    "p75": 0.7877,
+    "min": 0.6671,
+    "max": 0.9281,
+    "rel_iqr_pct": 13.17,
+    "values": [
+      0.6943,
+      0.7047,
+      0.6671,
+      0.709,
+      0.9281,
+      0.758,
+      0.7877
+    ]
+  },
+  "B_median_ci95": [
+    0.6943,
+    0.7877
+  ],
+  "speedup_median": 3.188,
+  "speedup_ci95": [
+    2.869,
+    3.275
+  ],
+  "target": 1.0,
+  "target_met": true
+}

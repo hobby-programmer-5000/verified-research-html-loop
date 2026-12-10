@@ -1,0 +1,243 @@
+## note: test_d2 extended with Fraction inputs after regression mutant smoke found a coverage gap (line 26 survivor)
+## static gates
+[PASS] Checked 5 file(s) across 4 target(s) with 0 errors.
+static_exit=0
+## unittest
+test_ac1_new_bucket_is_full (test_token_bucket.TestTokenBucket.test_ac1_new_bucket_is_full) ... ok
+test_ac2_refill_is_capped_linear (test_token_bucket.TestTokenBucket.test_ac2_refill_is_capped_linear) ... ok
+test_ac3_differential_vs_oracle (test_token_bucket.TestTokenBucket.test_ac3_differential_vs_oracle) ... ok
+test_ac3_refusal_changes_no_state (test_token_bucket.TestTokenBucket.test_ac3_refusal_changes_no_state) ... ok
+test_ac4_conformance_property (test_token_bucket.TestTokenBucket.test_ac4_conformance_property) ... ok
+test_ac5_request_above_burst_always_refused (test_token_bucket.TestTokenBucket.test_ac5_request_above_burst_always_refused) ... ok
+test_d1_clock_used_when_now_omitted (test_token_bucket.TestTokenBucket.test_d1_clock_used_when_now_omitted) ... ok
+test_d2_invalid_arguments (test_token_bucket.TestTokenBucket.test_d2_invalid_arguments) ... ok
+test_d3_clock_backwards_no_double_credit (test_token_bucket.TestTokenBucket.test_d3_clock_backwards_no_double_credit) ... ok
+test_d4_thread_safety_conformance (test_token_bucket.TestTokenBucket.test_d4_thread_safety_conformance) ... ok
+test_d5_eviction_is_unobservable (test_token_bucket.TestTokenBucket.test_d5_eviction_is_unobservable) ... ok
+test_d5_keyed_matches_per_key_buckets (test_token_bucket.TestTokenBucket.test_d5_keyed_matches_per_key_buckets) ... ok
+test_d5_recent_bucket_not_evicted (test_token_bucket.TestTokenBucket.test_d5_recent_bucket_not_evicted) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.590s
+
+OK
+unittest_exit=0
+## parity probe
+decisions checked=300000 mismatches=0
+probe_exit=0
+## loop_guard record without --allow-test-update (expect 13)
+{
+  "iteration": 5,
+  "passed": [
+    "test_ac1_new_bucket_is_full",
+    "test_ac2_refill_is_capped_linear",
+    "test_ac3_differential_vs_oracle",
+    "test_ac3_refusal_changes_no_state",
+    "test_ac4_conformance_property",
+    "test_ac5_request_above_burst_always_refused",
+    "test_d1_clock_used_when_now_omitted",
+    "test_d2_invalid_arguments",
+    "test_d3_clock_backwards_no_double_credit",
+    "test_d4_thread_safety_conformance",
+    "test_d5_eviction_is_unobservable",
+    "test_d5_keyed_matches_per_key_buckets",
+    "test_d5_recent_bucket_not_evicted"
+  ],
+  "failed": [],
+  "holdout_passed": [],
+  "holdout_failed": [],
+  "visible_pass_rate": 1.0,
+  "holdout_pass_rate": null,
+  "behavioral_signature": "83405ca89621",
+  "error_signature": "none",
+  "diff_fingerprint": "a5336412ca8a0db4",
+  "diff_files": null,
+  "diff_loc": null,
+  "regressions": [],
+  "tampered_tests": [
+    {
+      "file": "tests/test_token_bucket.py",
+      "reason": "modified (assertions 45 -> 48, weak_patterns 0 -> 0)"
+    }
+  ],
+  "warnings": [],
+  "decision": "TEST_TAMPERING_DETECTED",
+  "exit_code": 13,
+  "max_iterations": 5,
+  "next_action": "Restore locked test files or justify spec change explicitly with --allow-test-update."
+}
+loop_guard_noallow_exit=13
+## loop_guard record with --allow-test-update
+{
+  "iteration": 6,
+  "passed": [
+    "test_ac1_new_bucket_is_full",
+    "test_ac2_refill_is_capped_linear",
+    "test_ac3_differential_vs_oracle",
+    "test_ac3_refusal_changes_no_state",
+    "test_ac4_conformance_property",
+    "test_ac5_request_above_burst_always_refused",
+    "test_d1_clock_used_when_now_omitted",
+    "test_d2_invalid_arguments",
+    "test_d3_clock_backwards_no_double_credit",
+    "test_d4_thread_safety_conformance",
+    "test_d5_eviction_is_unobservable",
+    "test_d5_keyed_matches_per_key_buckets",
+    "test_d5_recent_bucket_not_evicted"
+  ],
+  "failed": [],
+  "holdout_passed": [],
+  "holdout_failed": [],
+  "visible_pass_rate": 1.0,
+  "holdout_pass_rate": null,
+  "behavioral_signature": "83405ca89621",
+  "error_signature": "4c9db6ee293aa9d8",
+  "diff_fingerprint": "0c9fba22acb20dde",
+  "diff_files": null,
+  "diff_loc": null,
+  "regressions": [],
+  "tampered_tests": [],
+  "warnings": [],
+  "decision": "VERIFIED_PASS",
+  "exit_code": 0,
+  "max_iterations": 5,
+  "next_action": "All recorded checks passed with zero regressions. Ready for clean-room audit & handoff."
+}
+loop_guard_exit=0
+## mutant smoke on optimized code
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "source": "src/token_bucket.py",
+  "mutants_tested": 12,
+  "mutants_killed": 12,
+  "filtered_dead_or_equiv": 0,
+  "kill_rate_pct": 100.0,
+  "min_killed_required": 8,
+  "results": [
+    {
+      "id": 0,
+      "kind": "cmp",
+      "line": 20,
+      "in_func": true,
+      "from": "Gt",
+      "to": "GtE",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 2,
+      "kind": "cmp",
+      "line": 26,
+      "in_func": true,
+      "from": "Gt",
+      "to": "GtE",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 4,
+      "kind": "binop",
+      "line": 47,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 6,
+      "kind": "cmp",
+      "line": 69,
+      "in_func": true,
+      "from": "LtE",
+      "to": "Lt",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 8,
+      "kind": "binop",
+      "line": 70,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 10,
+      "kind": "bool",
+      "line": 73,
+      "in_func": true,
+      "from": "True",
+      "to": "False",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 11,
+      "kind": "bool",
+      "line": 74,
+      "in_func": true,
+      "from": "False",
+      "to": "True",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 13,
+      "kind": "binop",
+      "line": 108,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 15,
+      "kind": "cmp",
+      "line": 109,
+      "in_func": true,
+      "from": "LtE",
+      "to": "Lt",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 17,
+      "kind": "binop",
+      "line": 110,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 19,
+      "kind": "bool",
+      "line": 113,
+      "in_func": true,
+      "from": "True",
+      "to": "False",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 21,
+      "kind": "cmp",
+      "line": 121,
+      "in_func": true,
+      "from": "GtE",
+      "to": "Gt",
+      "result": "KILLED",
+      "test_rc": 1
+    }
+  ]
+}
+mutant_exit=0
+## leak scan
+[SCAN] files=1 | findings=0 (HIGH=0, MEDIUM=0)
+leak_exit=0

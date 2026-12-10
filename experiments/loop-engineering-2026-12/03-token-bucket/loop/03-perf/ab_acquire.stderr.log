@@ -1,0 +1,15 @@
+run 0 A s_median=2.2738
+run 0 B s_median=0.6943
+run 1 B s_median=0.7047
+run 1 A s_median=2.1591
+run 2 A s_median=2.206
+run 2 B s_median=0.6671
+run 3 B s_median=0.709
+run 3 A s_median=2.2022
+run 4 A s_median=2.2601
+run 4 B s_median=0.9281
+run 5 B s_median=0.758
+run 5 A s_median=2.2634
+run 6 A s_median=2.3325
+run 6 B s_median=0.7877
+{"checksum_parity": true, "speedup_median": 3.188, "speedup_ci95": [2.869, 3.275], "B_median_ci95": [0.6943, 0.7877], "target_met": true}

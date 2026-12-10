@@ -1,0 +1,100 @@
+## static gates
+[PASS] Checked 3 file(s) across 2 target(s) with 0 errors.
+static_gates_exit=0
+
+## unittest
+test_ac1_initialization_after_five (test_p2.TestP2.test_ac1_initialization_after_five) ... ok
+test_ac2_extremes_are_min_and_max (test_p2.TestP2.test_ac2_extremes_are_min_and_max) ... ok
+test_ac3_ac4_ac7_differential_vs_src2_reference (test_p2.TestP2.test_ac3_ac4_ac7_differential_vs_src2_reference) ... ok
+test_ac4_desired_positions_not_accumulated (test_p2.TestP2.test_ac4_desired_positions_not_accumulated) ... ok
+test_ac5_small_n_exact_with_half_even_rounding (test_p2.TestP2.test_ac5_small_n_exact_with_half_even_rounding) ... ok
+test_ac6_marker_invariants (test_p2.TestP2.test_ac6_marker_invariants) ... ok
+test_ac8_accuracy_on_boost_test_stream (test_p2.TestP2.test_ac8_accuracy_on_boost_test_stream) ... ok
+test_d1_extend_equals_repeated_add (test_p2.TestP2.test_d1_extend_equals_repeated_add) ... ok
+test_d1_int_observations_accepted (test_p2.TestP2.test_d1_int_observations_accepted) ... ok
+test_d1_multiquantile_equals_independent_estimators (test_p2.TestP2.test_d1_multiquantile_equals_independent_estimators) ... ok
+test_d2_invalid_inputs (test_p2.TestP2.test_d2_invalid_inputs) ... ok
+test_d4_constant_size_state (test_p2.TestP2.test_d4_constant_size_state) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.659s
+
+OK
+unittest_exit=0
+
+## loop_guard record
+{
+  "iteration": 1,
+  "passed": [
+    "test_ac1_initialization_after_five",
+    "test_ac2_extremes_are_min_and_max",
+    "test_ac3_ac4_ac7_differential_vs_src2_reference",
+    "test_ac4_desired_positions_not_accumulated",
+    "test_ac5_small_n_exact_with_half_even_rounding",
+    "test_ac6_marker_invariants",
+    "test_ac8_accuracy_on_boost_test_stream",
+    "test_d1_extend_equals_repeated_add",
+    "test_d1_int_observations_accepted",
+    "test_d1_multiquantile_equals_independent_estimators",
+    "test_d2_invalid_inputs",
+    "test_d4_constant_size_state"
+  ],
+  "failed": [],
+  "holdout_passed": [],
+  "holdout_failed": [],
+  "visible_pass_rate": 1.0,
+  "holdout_pass_rate": null,
+  "behavioral_signature": "12fe6b4feb1c",
+  "error_signature": "4c9db6ee293aa9d8",
+  "diff_fingerprint": "603259a876062676",
+  "diff_files": null,
+  "diff_loc": null,
+  "regressions": [],
+  "tampered_tests": [],
+  "warnings": [],
+  "decision": "VERIFIED_PASS",
+  "exit_code": 0,
+  "max_iterations": 5,
+  "next_action": "All recorded checks passed with zero regressions. Ready for clean-room audit & handoff."
+}
+loop_guard_record_exit=0
+
+## mutant smoke
+{"status": "PASS", "mutants_tested": 10, "mutants_killed": 10, "mutants_timed_out": 0, "mutants_declared_equivalent": 0, "kill_rate_pct": 100.0, "warnings": []}
+  #0 line 46 cmp GtE->Gt: KILLED
+  #6 line 71 cmp Lt->LtE: KILLED
+  #12 line 90 binop Add->Sub: KILLED
+  #17 line 95 binop Add->Sub: KILLED
+  #23 line 97 binop Add->Sub: KILLED
+  #29 line 98 binop Sub->Add: KILLED
+  #35 line 99 binop Sub->Add: KILLED
+  #40 line 99 binop Sub->Add: KILLED
+  #46 line 103 binop Add->Sub: KILLED
+  #52 line 134 cmp NotEq->Eq: KILLED
+mutant_smoke_exit=0
+
+## leak scan
+[SCAN] files=1 | findings=0 (HIGH=0, MEDIUM=0)
+leak_scan_exit=0
+
+## python 3.10
+3.10.20 UCD 13.0.0 GIL True
+OK  (Ran 12 tests in 4.256s)
+python_3.10_exit=0
+
+## python 3.12
+3.12.13 UCD 15.0.0 GIL True
+OK  (Ran 12 tests in 3.239s)
+python_3.12_exit=0
+
+## python 3.14
+3.14.6 UCD 16.0.0 GIL True
+OK  (Ran 12 tests in 3.371s)
+python_3.14_exit=0
+
+## python 3.13t
+3.13.14 UCD 15.1.0 GIL False
+OK  (Ran 12 tests in 5.122s)
+python_3.13t_exit=0
+
+OVERALL PASS

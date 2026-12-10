@@ -1,0 +1,1 @@
+sequences=60000 mutant5_differing=0 mutant11_differing=0 mutant14_differing=0 mutant20_differing=0 control_tokens_gt_n_differing=37398 control_inlined_keyed_differing=50430

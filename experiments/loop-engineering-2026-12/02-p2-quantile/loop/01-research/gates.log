@@ -1,0 +1,29 @@
+## iteration 1
+### Gate A
+[WARN][excerpt_unverifiable] Ledger src-4: 1 excerpt(s) but no local_copy/local_path to check them against
+[PASS] Grounded 4 URL(s) and 1 DOI(s) against 7 ledger record(s), excerpts=36 verified in 6 local cop(ies) (1 warning(s)).
+gateA_exit=0
+### Gate B
+[PASS] brief.html (html): 2 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] spec.md (md): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit=0
+### Gate C
+[PASS] brief.html: Static security, 0 SVG(s), WCAG AAA, min WCAG ratio 11.28:1, links & hygiene verified (0 warning(s)).
+gateC_exit=0
+### Gate D (manual entailment review, iteration 1)
+1 defect: brief claims '6 streams x 6 p values' for src-6 but the ledger excerpts held only the TOTAL line. Fix: per-stream lines added to src-6 excerpts.
+All other new claims checked against excerpts: header sha identity (src-6), 95,856 bit-identical values (src-6), 1,000,000 RNG samples bit-identical (src-7), AC-8 table 9 values (src-6), src-3 stream = lagged_fibonacci607 x 100000 (src-3). No CONTRADICTED/UNSUPPORTED claim.
+
+## iteration 2
+### Gate A
+[WARN][excerpt_unverifiable] Ledger src-4: 1 excerpt(s) but no local_copy/local_path to check them against
+[PASS] Grounded 4 URL(s) and 1 DOI(s) against 7 ledger record(s), excerpts=42 verified in 6 local cop(ies) (1 warning(s)).
+gateA_exit=0
+### Gate B
+[PASS] brief.html (html): 2 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] spec.md (md): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit=0
+### Gate C
+[PASS] brief.html: Static security, 0 SVG(s), WCAG AAA, min WCAG ratio 11.28:1, links & hygiene verified (0 warning(s)).
+gateC_exit=0
+### Gate D: 0 defects

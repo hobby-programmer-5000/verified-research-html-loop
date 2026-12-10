@@ -1,0 +1,73 @@
+{
+  "run": "run2",
+  "target": {
+    "P-1": "p95 <= 20 ms/query over 100k names after index build (user assumption, unsourced; see spec.md)",
+    "P-2": "SHA-256 parity of all results"
+  },
+  "profile": "loop/03-perf/profile_baseline.txt (55,761,126 calls, 15.75 s; search/genexpr/_char_matches/choseong dominate)",
+  "change": "one axis, algorithmic: query -> regex of character classes, single scan over the newline-joined NFC blob, bisect to item index; naive scan kept for queries that contain the separator",
+  "in_process_interleaved": {
+    "tool": "tools/ab_interleaved.py",
+    "cpu_pinned": 3,
+    "runs_per_side": 7,
+    "order": "ABBAABBAABBAAB",
+    "baseline_p95_ms_median": 135.411,
+    "after_p95_ms_median": 4.519,
+    "after_p95_ms_median_ci95": [
+      4.43,
+      5.665
+    ],
+    "after_rel_iqr_pct": 27.33,
+    "speedup_median": 29.965,
+    "speedup_ci95": [
+      24.071,
+      29.965
+    ],
+    "target_met_by_ci_upper": true,
+    "checksum": "7470b80b69d816cb16a2412307ca5cb30e91706839b51b68aa4f18cd88532458",
+    "checksum_parity": true
+  },
+  "subprocess_bench_guard": {
+    "status": "PASS",
+    "runs": 3,
+    "before_median_ms": 18214.6832,
+    "after_median_ms": 977.5715,
+    "speedup_x": 18.6326,
+    "parity": "exact_sha256_match",
+    "note": "whole-process time incl. 100k-name generation and index build"
+  },
+  "edge_probe": "loop/03-perf/edge_probe.py: 3000 random trials vs naive baseline, 0 mismatches",
+  "defect_found_in_regression": "mutant_smoke (fixed tool) left 4 survivors in the separator fallback path (_search_naive, _char_matches): no test sent a query containing the item separator. Added locked test test_d4_newline_in_items_and_query_differential (fails on a fallback mutant, passes on the build); recorded with loop_guard --allow-test-update. Re-run: 10/10 killed.",
+  "regression": "loop/03-perf/regression.log: static 0, 14/14 tests, edge probe 0 mismatches, loop_guard 0, mutants 10/10, leak scan 0, 14/14 on 3.10/UCD13, 3.12/UCD15.0, 3.14/UCD16.0, 3.13t free-threaded",
+  "limits": [
+    "P-1 threshold is a user assumption, not a sourced figure",
+    "n=7 per side: bootstrap CI is coarse",
+    "single 4-CPU container; no other hardware measured"
+  ],
+  "reverify_run3": {
+    "why": "back-edge perf->research (Unicode 18.0 ch.3 §3.12 read, src-5); build run 2 added a per-test watchdog and a D-2 multi-hit test after mutant #14 hung the suite",
+    "code_changed": false,
+    "in_process_interleaved": {
+      "tool": "tools/ab_interleaved.py",
+      "cpu_pinned": 3,
+      "runs_per_side": 7,
+      "baseline_p95_ms_median": 132.846,
+      "after_p95_ms_median": 4.647,
+      "after_p95_ms_median_ci95": [
+        4.441,
+        4.898
+      ],
+      "after_rel_iqr_pct": 9.83,
+      "speedup_median": 28.587,
+      "speedup_ci95": [
+        27.122,
+        30.054
+      ],
+      "target_met_by_ci_upper": true,
+      "checksum": "7470b80b69d816cb16a2412307ca5cb30e91706839b51b68aa4f18cd88532458",
+      "checksum_parity": true,
+      "raw": "loop/03-perf/ab_p95_run3.json"
+    },
+    "regression": "loop/03-perf/regression.log: static 0, 15/15 tests, edge probe 0, loop_guard VERIFIED_PASS (iteration 6), mutants 18/18 killed (0 timeouts), leak scan 0, 3.10/3.12/3.14/3.13t OK, OVERALL PASS"
+  }
+}

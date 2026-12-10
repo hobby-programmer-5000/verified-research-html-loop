@@ -1,0 +1,16 @@
+warning: taskset not found; runs are NOT pinned (cpu_pinned recorded as null)
+run 0 A s_median=3.9065
+run 0 B s_median=1.0048
+run 1 B s_median=1.1213
+run 1 A s_median=3.7262
+run 2 A s_median=4.5403
+run 2 B s_median=1.2656
+run 3 B s_median=1.2021
+run 3 A s_median=4.4423
+run 4 A s_median=4.3241
+run 4 B s_median=1.2453
+run 5 B s_median=1.1662
+run 5 A s_median=4.2826
+run 6 A s_median=4.3702
+run 6 B s_median=1.1744
+{"checksum_parity": true, "speedup_median": 3.682, "speedup_ci95": [3.472, 3.721], "B_median_ci95": [1.1213, 1.2453], "min_speedup_met": true}

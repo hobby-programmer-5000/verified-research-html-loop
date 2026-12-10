@@ -20,7 +20,7 @@ Grounded synthesis of 60 `cs.CL` / `cs.AI` arXiv papers (`verified-research-pape
 
 - **Gate A (`A1–A5`, Provenance & Trace Completeness):**
   - Record `trace_completeness: full | vendor_filtered | unknown` ([arXiv:2508.00838](https://arxiv.org/abs/2508.00838)).
-  - Require body-text `verbatim_excerpt` (downgrade metadata-only citations to `PARTIALLY_SUPPORTED`, [arXiv:2405.02228](https://arxiv.org/abs/2405.02228)).
+  - Require body-text `verbatim_excerpts` (downgrade metadata-only citations to `PARTIALLY_SUPPORTED`, [arXiv:2405.02228](https://arxiv.org/abs/2405.02228)).
   - Flag `evidence_postdates_claim` / `stale_evidence` against `claim_date` ([arXiv:2602.18693](https://arxiv.org/abs/2602.18693)) and record source-level dispersion across conflicting Tier-1/multilingual sources.
 - **Gate B (`B1–B5`, Math, Units, Multilingual & Calibration):**
   - Always state numerator, denominator, and exclusion rules ([arXiv:2510.01932](https://arxiv.org/abs/2510.01932)).

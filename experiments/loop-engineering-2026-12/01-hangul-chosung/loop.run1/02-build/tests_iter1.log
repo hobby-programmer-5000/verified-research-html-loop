@@ -1,0 +1,38 @@
+test_ac1_choseong_all_11172_syllables (test_chosung.TestSpec.test_ac1_choseong_all_11172_syllables) ... ok
+test_ac1_non_syllables_have_no_choseong (test_chosung.TestSpec.test_ac1_non_syllables_have_no_choseong) ... ok
+test_ac2_exactly_19_compat_letters_in_order (test_chosung.TestSpec.test_ac2_exactly_19_compat_letters_in_order) ... ok
+test_ac3_non_choseong_compat_letters_are_literal (test_chosung.TestSpec.test_ac3_non_choseong_compat_letters_are_literal) ... ok
+test_ac4_conjoining_choseong_in_query (test_chosung.TestSpec.test_ac4_conjoining_choseong_in_query) ... FAIL
+test_ac5_nfd_haystack_is_normalized (test_chosung.TestSpec.test_ac5_nfd_haystack_is_normalized) ... ok
+test_d1_mixed_query_syllable_and_choseong (test_chosung.TestSpec.test_d1_mixed_query_syllable_and_choseong) ... ok
+test_d2_contiguous_substring_any_position (test_chosung.TestSpec.test_d2_contiguous_substring_any_position) ... ok
+test_d3_empty_query_matches_all_in_order (test_chosung.TestSpec.test_d3_empty_query_matches_all_in_order) ... ok
+test_d4_non_hangul_literal_case_sensitive (test_chosung.TestSpec.test_d4_non_hangul_literal_case_sensitive) ... ok
+test_differential_random_vs_oracle (test_chosung.TestSpec.test_differential_random_vs_oracle) ... ok
+test_invalid_inputs_raise_type_error (test_chosung.TestSpec.test_invalid_inputs_raise_type_error) ... ok
+test_query_longer_than_item_and_no_match (test_chosung.TestSpec.test_query_longer_than_item_and_no_match) ... ok
+
+======================================================================
+FAIL: test_ac4_conjoining_choseong_in_query (test_chosung.TestSpec.test_ac4_conjoining_choseong_in_query)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/loop-experiment/01-hangul-chosung/tests/test_chosung.py", line 70, in test_ac4_conjoining_choseong_in_query
+    self.assertEqual(idx.search("ᄂ"), [1])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [0, 1] != [1]
+
+First differing element 0:
+0
+1
+
+First list contains 1 additional elements.
+First extra element 1:
+1
+
+- [0, 1]
++ [1]
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.288s
+
+FAILED (failures=1)

@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "source": "src/chosung.py",
+  "mutants_tested": 8,
+  "mutants_killed": 8,
+  "filtered_dead_or_equiv": 0,
+  "kill_rate_pct": 100.0,
+  "min_killed_required": 1,
+  "results": [
+    {
+      "id": 0,
+      "kind": "cmp",
+      "line": 25,
+      "in_func": true,
+      "from": "NotEq",
+      "to": "Eq",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 1,
+      "kind": "binop",
+      "line": 27,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 2,
+      "kind": "binop",
+      "line": 35,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 3,
+      "kind": "cmp",
+      "line": 42,
+      "in_func": true,
+      "from": "Eq",
+      "to": "NotEq",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 5,
+      "kind": "cmp",
+      "line": 44,
+      "in_func": true,
+      "from": "Eq",
+      "to": "NotEq",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 6,
+      "kind": "binop",
+      "line": 69,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 7,
+      "kind": "binop",
+      "line": 69,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "result": "KILLED",
+      "test_rc": 1
+    },
+    {
+      "id": 8,
+      "kind": "binop",
+      "line": 70,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "result": "KILLED",
+      "test_rc": 1
+    }
+  ]
+}

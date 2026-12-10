@@ -1,0 +1,17 @@
+# research gates 2026-12-10T21:09:17+09:00 (01-hangul-chosung, 3.13.15)
+### Gate A (with --check-live)
+[PASS] Grounded 4 URL(s) and 0 DOI(s) against 5 ledger record(s), live=4 URLs/0 DOIs, excerpts=38 verified in 5 local cop(ies) (0 warning(s)).
+gateA_exit=0
+gateA_json_exit=0 (gates_run3_iter2_gateA.json)
+### Gate B
+[PASS] brief.html (html): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit[brief.html]=0
+[PASS] spec.md (md): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit[spec.md]=0
+[PASS] evidence_ledger.json (json): 0 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit[evidence_ledger.json]=0
+### Gate C
+[PASS] brief.html: Static security, 0 SVG(s), WCAG AAA, min WCAG ratio 11.28:1, links & hygiene verified (0 warning(s)).
+gateC_exit=0
+### Gate D (run 3): 0 defects. Changes in this run: (1) spec P-1 replaced by the D-1 sentence (user decision 2026-12-09, labelled as such, no external source; not an ENTAILED claim and not cited as one); (2) C-3: src-1, src-2, src-4 canonical/final URLs pinned to commits whose file SHA-256 equals the ledger sha256 (tools/c3_pinned_urls.json), brief links updated to the same URLs. No brief claim changed; excerpts 38/38 re-verified against the unchanged local copies.
+iter1 (gates_run3.log) had 1 warning, live_url_https_downgrade on the unicode.org URL: the verifier requested the slash-less normalized URL. Fixed in verify_evidence_ledger.py (live check requests the URL as written in the ledger; test test_live_check_requests_the_url_as_written_with_its_trailing_slash), then re-run here: 0 warnings.

@@ -1,0 +1,204 @@
+=== research run 2 gates 2026-12-09T23:07:10Z
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "ledger_entries": 11,
+  "cited_urls_checked": 8,
+  "cited_dois_checked": 1,
+  "live_check": {
+    "enabled": true,
+    "urls_checked": 7,
+    "dois_checked": 1
+  },
+  "excerpt_check": {
+    "enabled": true,
+    "records_checked": 11,
+    "excerpts_checked": 60,
+    "excerpts_not_found": 0
+  },
+  "skipped_tools": [],
+  "error_count": 0,
+  "warning_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "category": "grounding",
+      "gate": "live_url_http_error",
+      "message": "Live URL check returned status=403: https://github.com/AndreyAkinshin/perfolizer/blob/master/src/Perfolizer/Perfolizer/Mathematics/Quant"
+    },
+    {
+      "category": "grounding",
+      "gate": "live_url_http_error",
+      "message": "Live URL check returned status=403: https://github.com/boostorg/accumulators/blob/develop/include/boost/accumulators/statistics/p_square"
+    },
+    {
+      "category": "grounding",
+      "gate": "live_url_http_error",
+      "message": "Live URL check returned status=403: https://github.com/boostorg/accumulators/blob/develop/test/p_square_quantile.cpp"
+    }
+  ]
+}
+gateA_exit=0
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "reports": [
+    {
+      "file": "brief.html",
+      "format": "html",
+      "status": "PASS",
+      "exit_code": 0,
+      "tables_checked": 2,
+      "skipped_tools": [],
+      "slop_metrics": {
+        "en_words": 88,
+        "cjk_chars": 1344,
+        "en_slop_per_1k_words": 0.0,
+        "cjk_slop_per_1k_chars": 0.0,
+        "em_dash_per_1k_en_words": 0.0,
+        "unanchored_weasel_sentences": 0,
+        "pattern_hits": {}
+      },
+      "error_count": 0,
+      "warning_count": 0,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}
+gateB_exit=0
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "reports": [
+    {
+      "file": "brief.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "wcag_level": "AAA",
+      "contrast_policy": "wcag22+apca",
+      "themes_checked": [
+        "light",
+        "dark"
+      ],
+      "svg_count": 0,
+      "browser_bbox": "disabled",
+      "checked_contrast_pairs": 7,
+      "min_contrast_ratio": 11.28,
+      "skipped_tools": [],
+      "error_count": 0,
+      "warning_count": 0,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}
+gateC_exit=0
+
+=== research run 2, iteration 2 (after Gate D fixes) 2026-12-09T23:07:51Z
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "ledger_entries": 11,
+  "cited_urls_checked": 8,
+  "cited_dois_checked": 1,
+  "live_check": {
+    "enabled": true,
+    "urls_checked": 7,
+    "dois_checked": 1
+  },
+  "excerpt_check": {
+    "enabled": true,
+    "records_checked": 11,
+    "excerpts_checked": 67,
+    "excerpts_not_found": 0
+  },
+  "skipped_tools": [],
+  "error_count": 0,
+  "warning_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "category": "grounding",
+      "gate": "live_url_http_error",
+      "message": "Live URL check returned status=403: https://github.com/AndreyAkinshin/perfolizer/blob/master/src/Perfolizer/Perfolizer/Mathematics/Quant"
+    },
+    {
+      "category": "grounding",
+      "gate": "live_url_http_error",
+      "message": "Live URL check returned status=403: https://github.com/boostorg/accumulators/blob/develop/include/boost/accumulators/statistics/p_square"
+    },
+    {
+      "category": "grounding",
+      "gate": "live_url_http_error",
+      "message": "Live URL check returned status=403: https://github.com/boostorg/accumulators/blob/develop/test/p_square_quantile.cpp"
+    }
+  ]
+}
+gateA_exit=0
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "reports": [
+    {
+      "file": "brief.html",
+      "format": "html",
+      "status": "PASS",
+      "exit_code": 0,
+      "tables_checked": 2,
+      "skipped_tools": [],
+      "slop_metrics": {
+        "en_words": 89,
+        "cjk_chars": 1358,
+        "en_slop_per_1k_words": 0.0,
+        "cjk_slop_per_1k_chars": 0.0,
+        "em_dash_per_1k_en_words": 0.0,
+        "unanchored_weasel_sentences": 0,
+        "pattern_hits": {}
+      },
+      "error_count": 0,
+      "warning_count": 0,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}
+gateB_exit=0
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "reports": [
+    {
+      "file": "brief.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "wcag_level": "AAA",
+      "contrast_policy": "wcag22+apca",
+      "themes_checked": [
+        "light",
+        "dark"
+      ],
+      "svg_count": 0,
+      "browser_bbox": "disabled",
+      "checked_contrast_pairs": 7,
+      "min_contrast_ratio": 11.28,
+      "skipped_tools": [],
+      "error_count": 0,
+      "warning_count": 0,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}
+gateC_exit=0
+Gate D (manual, two-pass entailment), research run 2:
+ iteration 1: 4 defects
+  - Box 1 move condition, j >= 6 start and paper initial desired positions were asserted without an excerpt
+    (OCR garbled) -> OCR-verbatim excerpts added to src-4; page image read; note records the image reading
+  - "Box 1 does not handle n <= 5" overclaimed as "the paper does not handle it" -> "Box 1에 없음"
+  - "author switched to recomputation" not entailed by src-8 -> "compared a patched version without increments"
+  - src-10 scope: "only covers adaptive" -> "covers the adaptive case"
+ iteration 2: 0 defects. CONTRADICTED: 0. UNSUPPORTED: 0.
+ judge_family_overlap: true (same model drafted and reviewed)
+ AC relabel: AC-7 PARTIALLY_SUPPORTED -> ENTAILED as src-2 behaviour (src-2 code, src-10 rationale, src-11 probe);
+ AC-4 sources + src-8, conflict now also with src-4; AC-1, AC-3 sources + src-4.

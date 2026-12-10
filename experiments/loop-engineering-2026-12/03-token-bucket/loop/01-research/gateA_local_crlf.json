@@ -1,0 +1,44 @@
+{
+  "status": "FAIL",
+  "exit_code": 1,
+  "ledger_entries": 10,
+  "cited_urls_checked": 6,
+  "cited_dois_checked": 2,
+  "live_check": {
+    "enabled": true,
+    "urls_checked": 6,
+    "dois_checked": 2
+  },
+  "excerpt_check": {
+    "enabled": true,
+    "records_checked": 10,
+    "excerpts_checked": 48,
+    "excerpts_not_found": 0
+  },
+  "skipped_tools": [],
+  "error_count": 4,
+  "warning_count": 0,
+  "errors": [
+    {
+      "category": "grounding",
+      "gate": "snapshot_hash_mismatch",
+      "message": "Ledger src-4: sha256 of probe_output.txt is b73501fef466b5d4..., ledger says 10a3c84535021fa7..."
+    },
+    {
+      "category": "grounding",
+      "gate": "snapshot_hash_mismatch",
+      "message": "Ledger src-5: sha256 of probe_go_output.txt is 0810911288dbc93b..., ledger says c8d74f2b7776311c..."
+    },
+    {
+      "category": "grounding",
+      "gate": "snapshot_hash_mismatch",
+      "message": "Ledger src-6: sha256 of probe_guava_output.txt is 52941c9ad22a268d..., ledger says 2e33634a9ef03010..."
+    },
+    {
+      "category": "grounding",
+      "gate": "snapshot_hash_mismatch",
+      "message": "Ledger src-10: sha256 of probe_inf_output.txt is f6a97459f602ca1f..., ledger says 2fa14e96c5fecb1b..."
+    }
+  ],
+  "warnings": []
+}

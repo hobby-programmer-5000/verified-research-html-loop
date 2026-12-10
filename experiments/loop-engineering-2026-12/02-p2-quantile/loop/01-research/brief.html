@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P² 스트리밍 분위수 추정기: 근거 브리프</title>
+<style>
+:root { --bg: #ffffff; --fg: #111111; --muted: #333333; --rule: #595959; --accent: #003a75; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111111; --fg: #f2f2f2; --muted: #d6d6d6; --rule: #a6a6a6; --accent: #c2ddff; }
+}
+body { background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.6; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+h1, h2 { line-height: 1.3; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.5rem; text-align: left; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<h1>P² 스트리밍 분위수 추정기: 근거 브리프</h1>
+<p class="muted">Loop Engineering 실험 2 · 1단계 리서치 · 2026-12-09</p>
+
+<h2 id="summary">요약</h2>
+<p>P²는 관측값을 저장하지 않고 마커 다섯 개(최소, p/2, p, (1+p)/2 분위, 최대)의 높이와 위치만 갱신해 분위수를 추정합니다 <a href="#src-1">[1]</a>. 원 논문 <a href="#src-4">[4]</a>의 Box 1과, 논문을 인용하는 독립 구현 두 개 <a href="#src-1">[1]</a> <a href="#src-2">[2]</a>를 대조했습니다. 마커 이동 조건, 한 칸씩만 움직이는 규칙, 포물선 값이 이웃 마커 사이를 벗어나면 직선 보정으로 바꾸는 규칙은 셋 다 같습니다. 목표 위치 계산, 보정 순서, 초기화는 다릅니다.</p>
+<p>로컬 대조 <a href="#src-5">[5]</a>에서 10만 개 스트림의 상대오차는 균등분포 p99에서 0.001%, 로그정규분포 p99에서 0.221–0.261%였습니다. Boost 테스트가 p ≥ 0.5에 쓰는 허용오차 1% <a href="#src-3">[3]</a> 안입니다. Boost 테스트와 같은 난수열에서도 p95, p99의 상대오차는 0.05% 이하였습니다 <a href="#src-6">[6]</a>.</p>
+
+<h2 id="conflicts">논문과 두 구현의 차이</h2>
+<table>
+<thead><tr><th>항목</th><th>논문 Box 1 <a href="#src-4">[4]</a></th><th>Boost <a href="#src-1">[1]</a></th><th>Perfolizer <a href="#src-2">[2]</a></th></tr></thead>
+<tbody>
+<tr><td>목표 위치</td><td>증분을 더함(“CPU 부담을 줄이려고”)</td><td>매 관측마다 증분을 더함</td><td>관측 개수로 매번 다시 계산</td></tr>
+<tr><td>보정 순서</td><td>항상 2→4(1부터 센 번호)</td><td>항상 1→3</td><td>p &lt; 0.5이면 3→1</td></tr>
+<tr><td>관측 5개 이하일 때 결과</td><td>Box 1에 없음(6번째 관측부터 q3 반환)</td><td>마커 2의 높이</td><td>정렬 후 round((n−1)p)번째 값</td></tr>
+<tr><td>초기화</td><td>고전 방식</td><td>고전 방식만</td><td>기본값이 Adaptive</td></tr>
+</tbody>
+</table>
+<p>첫 번째 차이만으로도 추정값이 달라집니다. 같은 로그정규 스트림에서 두 구현의 p99 추정값 차이는 4.151e-03이었고, 증분 방식의 목표 위치는 100만 단계 뒤 7.777e-06만큼 어긋났습니다 <a href="#src-5">[5]</a>. 논문의 초기 목표 위치(1, 1+2p, 1+4p, 3+2p, 5)는 재계산 공식에 n = 5를 넣은 값과 같으므로, 논문과 [2]는 누적 여부만 다릅니다. [2]의 저자는 증분 누적에 반올림 문제가 있다는 보고를 소개하고, 증분 없이 매번 계산하는 수정판과 원래 방식을 비교했습니다 <a href="#src-8">[8]</a>. 빌드 단계는 재계산 방식 <a href="#src-2">[2]</a>을 따릅니다.</p>
+<p>보정 순서를 p에 따라 바꾸는 규칙은 [2]의 저자가 따로 설명했습니다 <a href="#src-10">[10]</a>. 적응형 초기화로 짧은 스트림(n = 6, 7, 8)을 돌리면 마커 위치가 겹칠 수 있고, 그때 고정 순서는 P5/P10/P20과 P80/P90/P95의 결과를 비대칭으로 만든다는 내용입니다. 이 글은 적응형 초기화의 경우를 다루지만, 고전 초기화에서도 p &lt; 0.5이면 순서에 따라 최종 추정값이 달라졌습니다. 18,000개 조합 중 12,050개에서 달랐고, n = 2000 스트림은 모두 달랐습니다 <a href="#src-11">[11]</a>. 어느 순서가 더 정확한지는 확인하지 않았습니다. p ≥ 0.5에서는 세 출처 모두 오름차순이라 p95, p99 결과에는 영향이 없습니다.</p>
+<p>[2]가 기본값으로 쓰는 적응형 초기화의 근거는, 고전 초기화의 첫 추정값이 처음 다섯 개의 중앙값이라 짧은 스트림의 극단 분위수에서 부정확하다는 것입니다. 저자는 n &gt; 100 정도면 차이가 드러나지 않는다고 적었습니다 <a href="#src-9">[9]</a>. 빌드는 논문과 같은 고전 초기화를 씁니다.</p>
+
+<h2 id="compiled">컴파일한 Boost와의 대조</h2>
+<p>설치된 Boost 1.83 헤더는 내려받은 [1]의 사본과 SHA-256이 같습니다. 이 헤더를 g++ 13.3으로 컴파일해(-O0, FMA 축약 끔) Python으로 옮긴 [1]과 관측마다 비교했습니다. 6종의 스트림과 p 6개에서 95,856개 값이 모두 비트 단위로 같았습니다 <a href="#src-6">[6]</a>. 따라서 표의 첫 번째 차이는 옮기는 과정의 실수가 아니라 두 알고리즘 자체의 차이입니다.</p>
+<p>Boost 테스트 [3]가 쓰는 난수 생성기 lagged_fibonacci607을 기본 시드로 Python에 옮겼고, 100만 개가 컴파일한 Boost와 비트 단위로 같았습니다 <a href="#src-7">[7]</a>. 이 스트림의 첫 100,000개, 곧 [3]이 쓰는 입력에 [2]의 재계산 방식을 돌린 결과는 다음과 같습니다 <a href="#src-6">[6]</a>.</p>
+<table>
+<thead><tr><th>p</th><th>표본 분위수 대비 상대오차</th><th>참값 p 대비 상대오차</th><th>Boost의 참값 대비 상대오차</th></tr></thead>
+<tbody>
+<tr><td>0.5</td><td>0.0408%</td><td>0.4556%</td><td>0.4556%</td></tr>
+<tr><td>0.95</td><td>0.0025%</td><td>0.0477%</td><td>0.0473%</td></tr>
+<tr><td>0.99</td><td>0.0103%</td><td>0.0478%</td><td>0.0484%</td></tr>
+</tbody>
+</table>
+<p>세 값 모두 [3]의 허용오차 1% 안입니다.</p>
+
+<h2 id="limits">한계와 미확인 사항</h2>
+<ul>
+<li>논문 <a href="#src-4">[4]</a>은 저자 사이트의 스캔 PDF에서 읽었습니다(dl.acm.org는 이 클라이언트에 403을 돌려줍니다). 텍스트는 OCR이라 잡음이 있어, 인용한 Box 1은 페이지 이미지로 다시 확인했습니다.</li>
+<li>[8]–[10]은 [2]의 저자가 쓴 블로그 글(3등급 출처)입니다. 반올림 문제의 크기와 순서 규칙의 효과는 그 글의 실험으로만 뒷받침되고, 고전 초기화에서 어느 보정 순서가 더 정확한지는 이 브리프에서 판단하지 않습니다.</li>
+<li>정확도 수치는 특정 스트림 세 개(Boost 테스트의 스트림 <a href="#src-6">[6]</a>, 균등·로그정규 스트림 <a href="#src-5">[5]</a>)에서 잰 값이며, 일반적인 오차 상한은 아닙니다.</li>
+</ul>
+
+<h2 id="sources">출처</h2>
+<ol>
+<li id="src-1"><a href="https://github.com/boostorg/accumulators/blob/develop/include/boost/accumulators/statistics/p_square_quantile.hpp">Boost.Accumulators p_square_quantile.hpp</a>, 2026-12-09 조회.</li>
+<li id="src-2"><a href="https://github.com/AndreyAkinshin/perfolizer/blob/master/src/Perfolizer/Perfolizer/Mathematics/QuantileEstimators/P2QuantileEstimator.cs">Perfolizer P2QuantileEstimator.cs</a>, 2026-12-09 조회.</li>
+<li id="src-3"><a href="https://github.com/boostorg/accumulators/blob/develop/test/p_square_quantile.cpp">Boost.Accumulators test/p_square_quantile.cpp</a>, 2026-12-09 조회.</li>
+<li id="src-4">Jain, R., Chlamtac, I. (1985). The P² algorithm for dynamic calculation of quantiles and histograms without storing observations. Communications of the ACM 28(10), 1076–1085. <a href="https://doi.org/10.1145/4372.4378">doi:10.1145/4372.4378</a>. 본문: <a href="https://www.cse.wustl.edu/~jain/papers/ftp/psqr.pdf">저자 사이트 PDF</a>, 2026-12-09 조회.</li>
+<li id="src-5">로컬 검증: Python 3.13.18, 시드 1985, 스트림당 100,000개. 스크립트 <code>probe_p2.py</code>, 출력 <code>probe_output.txt</code>.</li>
+<li id="src-6">로컬 검증: Boost 1.83(libboost1.83-dev)을 g++ 13.3으로 컴파일해 Python 이식과 대조. 스크립트 <code>boost_probe/boost_probe.cpp</code>, <code>probe_boost_crosscheck.py</code>, 출력 <code>probe_boost_output.txt</code>.</li>
+<li id="src-7">로컬 검증: lagged_fibonacci607 Python 이식과 컴파일한 Boost의 100만 개 비교. 스크립트 <code>lfib607.py</code>, 출력 <code>probe_lfib_output.txt</code>.</li>
+<li id="src-8">Akinshin, A. (2021-10-26). <a href="https://aakinshin.net/posts/p2-quantile-estimator-rounding-issue/">P² quantile estimator rounding issue</a>, 2026-12-09 조회.</li>
+<li id="src-9">Akinshin, A. (2022-01-04). <a href="https://aakinshin.net/posts/p2-quantile-estimator-initialization/">P² quantile estimator initialization strategy</a>, 2026-12-09 조회.</li>
+<li id="src-10">Akinshin, A. (2022-01-11). <a href="https://aakinshin.net/posts/p2-quantile-estimator-adjusting-order/">P² quantile estimator marker adjusting order</a>, 2026-12-09 조회.</li>
+<li id="src-11">로컬 검증: 고전 초기화, p &lt; 0.5에서 보정 순서 3→1과 1→3 비교. 시드 4372, 스트림 3,000개 × p 6개. 스크립트 <code>probe_adjust_order.py</code>, 출력 <code>probe_order_output.txt</code>.</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,67 @@
+## static gates
+[PASS] Checked 5 file(s) across 4 target(s) with 0 errors.
+static_exit=0
+## unittest
+test_ac1_initialization_after_five (test_p2.TestP2.test_ac1_initialization_after_five) ... ok
+test_ac2_extremes_are_min_and_max (test_p2.TestP2.test_ac2_extremes_are_min_and_max) ... ok
+test_ac3_ac4_ac7_differential_vs_src2_reference (test_p2.TestP2.test_ac3_ac4_ac7_differential_vs_src2_reference) ... ok
+test_ac4_desired_positions_not_accumulated (test_p2.TestP2.test_ac4_desired_positions_not_accumulated) ... ok
+test_ac5_small_n_exact_with_half_even_rounding (test_p2.TestP2.test_ac5_small_n_exact_with_half_even_rounding) ... ok
+test_ac6_marker_invariants (test_p2.TestP2.test_ac6_marker_invariants) ... ok
+test_ac8_accuracy_uniform_100k (test_p2.TestP2.test_ac8_accuracy_uniform_100k) ... ok
+test_d1_extend_equals_repeated_add (test_p2.TestP2.test_d1_extend_equals_repeated_add) ... ok
+test_d1_int_observations_accepted (test_p2.TestP2.test_d1_int_observations_accepted) ... ok
+test_d1_multiquantile_equals_independent_estimators (test_p2.TestP2.test_d1_multiquantile_equals_independent_estimators) ... ok
+test_d2_invalid_inputs (test_p2.TestP2.test_d2_invalid_inputs) ... ok
+test_d4_constant_size_state (test_p2.TestP2.test_d4_constant_size_state) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.773s
+
+OK
+unittest_exit=0
+## parity probe
+single-estimator steps checked=431590 multi configs=80 mismatches=0
+probe_exit=0
+## loop_guard record (no --allow-test-update)
+{
+  "iteration": 4,
+  "passed": [
+    "test_ac1_initialization_after_five",
+    "test_ac2_extremes_are_min_and_max",
+    "test_ac3_ac4_ac7_differential_vs_src2_reference",
+    "test_ac4_desired_positions_not_accumulated",
+    "test_ac5_small_n_exact_with_half_even_rounding",
+    "test_ac6_marker_invariants",
+    "test_ac8_accuracy_uniform_100k",
+    "test_d1_extend_equals_repeated_add",
+    "test_d1_int_observations_accepted",
+    "test_d1_multiquantile_equals_independent_estimators",
+    "test_d2_invalid_inputs",
+    "test_d4_constant_size_state"
+  ],
+  "failed": [],
+  "holdout_passed": [],
+  "holdout_failed": [],
+  "visible_pass_rate": 1.0,
+  "holdout_pass_rate": null,
+  "behavioral_signature": "60d023689474",
+  "error_signature": "ae7f23c7088a261d",
+  "diff_fingerprint": "cbe385927bcfebe2",
+  "diff_files": null,
+  "diff_loc": null,
+  "regressions": [],
+  "tampered_tests": [],
+  "warnings": [],
+  "decision": "VERIFIED_PASS",
+  "exit_code": 0,
+  "max_iterations": 5,
+  "next_action": "All recorded checks passed with zero regressions. Ready for clean-room audit & handoff."
+}
+loop_guard_exit=0
+## mutant smoke on optimized code
+[PASS] Mutant smoke (src/p2.py): killed 9/10 (90.0%) mutants.
+mutant_exit=0
+## leak scan
+[SCAN] files=1 | findings=0 (HIGH=0, MEDIUM=0)
+leak_exit=0

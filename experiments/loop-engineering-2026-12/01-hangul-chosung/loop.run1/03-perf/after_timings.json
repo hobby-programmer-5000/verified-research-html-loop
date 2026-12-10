@@ -1,0 +1,12 @@
+{
+  "impl": "src/chosung.py",
+  "n_items": 100000,
+  "n_queries": 200,
+  "warmup_queries": 281,
+  "build_ms": 12.38,
+  "p50_ms": 0.78,
+  "p95_ms": 4.603,
+  "max_ms": 14.503,
+  "sha256": "7470b80b69d816cb16a2412307ca5cb30e91706839b51b68aa4f18cd88532458",
+  "python": "3.13.18"
+}

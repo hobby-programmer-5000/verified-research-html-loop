@@ -1,0 +1,10 @@
+# Third-party files the ledgers quote: not redistributed, rebuilt by tools/fetch_sources.py
+**/01-research/sources/
+tools/toolchains/
+# Build outputs
+02-p2-quantile/loop/01-research/boost_probe/boost_probe
+02-p2-quantile/loop/01-research/boost_probe/boost_probe.exe
+**/guava_probe/out/
+__pycache__/
+# The repository root ignores *.log; the gate logs here are evidence
+!*.log

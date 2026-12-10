@@ -1,0 +1,29 @@
+{
+  "status": "FAIL",
+  "exit_code": 1,
+  "ledger_entries": 5,
+  "cited_urls_checked": 4,
+  "cited_dois_checked": 0,
+  "live_check": {
+    "enabled": true,
+    "urls_checked": 4,
+    "dois_checked": 0
+  },
+  "excerpt_check": {
+    "enabled": true,
+    "records_checked": 5,
+    "excerpts_checked": 38,
+    "excerpts_not_found": 0
+  },
+  "skipped_tools": [],
+  "error_count": 1,
+  "warning_count": 0,
+  "errors": [
+    {
+      "category": "grounding",
+      "gate": "snapshot_hash_mismatch",
+      "message": "Ledger src-3: sha256 of probe_output.txt is 3a7fc97cc491ca61..., ledger says 7ce623fa5e7e7e07..."
+    }
+  ],
+  "warnings": []
+}

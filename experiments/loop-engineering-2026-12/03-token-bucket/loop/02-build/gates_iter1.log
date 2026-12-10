@@ -1,0 +1,109 @@
+## static gates
+[PASS] Checked 2 file(s) across 2 target(s) with 0 errors.
+static_gates_exit=0
+
+## unittest
+test_ac1_new_bucket_is_full (test_token_bucket.TestTokenBucket.test_ac1_new_bucket_is_full) ... ok
+test_ac2_refill_is_capped_linear (test_token_bucket.TestTokenBucket.test_ac2_refill_is_capped_linear) ... ok
+test_ac3_differential_vs_oracle (test_token_bucket.TestTokenBucket.test_ac3_differential_vs_oracle) ... ok
+test_ac3_refusal_changes_no_state (test_token_bucket.TestTokenBucket.test_ac3_refusal_changes_no_state) ... ok
+test_ac4_conformance_property (test_token_bucket.TestTokenBucket.test_ac4_conformance_property) ... ok
+test_ac5_request_above_burst_always_refused (test_token_bucket.TestTokenBucket.test_ac5_request_above_burst_always_refused) ... ok
+test_d1_clock_used_when_now_omitted (test_token_bucket.TestTokenBucket.test_d1_clock_used_when_now_omitted) ... ok
+test_d2_invalid_arguments (test_token_bucket.TestTokenBucket.test_d2_invalid_arguments) ... ok
+test_d3_clock_backwards_no_double_credit (test_token_bucket.TestTokenBucket.test_d3_clock_backwards_no_double_credit) ... ok
+test_d4_keyed_concurrent_acquire_and_evict_never_exceed_burst (test_token_bucket.TestTokenBucket.test_d4_keyed_concurrent_acquire_and_evict_never_exceed_burst) ... FAIL
+test_d4_thread_safety_conformance (test_token_bucket.TestTokenBucket.test_d4_thread_safety_conformance) ... ok
+test_d5_eviction_is_unobservable (test_token_bucket.TestTokenBucket.test_d5_eviction_is_unobservable) ... ok
+test_d5_keyed_matches_per_key_buckets (test_token_bucket.TestTokenBucket.test_d5_keyed_matches_per_key_buckets) ... ok
+test_d5_recent_bucket_not_evicted (test_token_bucket.TestTokenBucket.test_d5_recent_bucket_not_evicted) ... ok
+
+======================================================================
+FAIL: test_d4_keyed_concurrent_acquire_and_evict_never_exceed_burst (test_token_bucket.TestTokenBucket.test_d4_keyed_concurrent_acquire_and_evict_never_exceed_burst)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/loop-experiment/03-token-bucket/tests/test_token_bucket.py", line 236, in test_d4_keyed_concurrent_acquire_and_evict_never_exceed_burst
+    self.assertEqual(over, 0, "keys granted more than burst")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 31 != 0 : keys granted more than burst
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.960s
+
+FAILED (failures=1)
+unittest_exit=1
+
+## loop_guard record
+{
+  "iteration": 1,
+  "passed": [
+    "test_ac1_new_bucket_is_full",
+    "test_ac2_refill_is_capped_linear",
+    "test_ac3_differential_vs_oracle",
+    "test_ac3_refusal_changes_no_state",
+    "test_ac4_conformance_property",
+    "test_ac5_request_above_burst_always_refused",
+    "test_d1_clock_used_when_now_omitted",
+    "test_d2_invalid_arguments",
+    "test_d3_clock_backwards_no_double_credit",
+    "test_d4_thread_safety_conformance",
+    "test_d5_eviction_is_unobservable",
+    "test_d5_keyed_matches_per_key_buckets",
+    "test_d5_recent_bucket_not_evicted"
+  ],
+  "failed": [
+    "test_d4_keyed_concurrent_acquire_and_evict_never_exceed_burst"
+  ],
+  "holdout_passed": [],
+  "holdout_failed": [],
+  "visible_pass_rate": 0.9286,
+  "holdout_pass_rate": null,
+  "behavioral_signature": "adb9cced502d",
+  "error_signature": "4c9db6ee293aa9d8",
+  "diff_fingerprint": "371b00781ed18e31",
+  "diff_files": null,
+  "diff_loc": null,
+  "regressions": [],
+  "tampered_tests": [],
+  "warnings": [],
+  "decision": "CONTINUE",
+  "exit_code": 0,
+  "max_iterations": 5,
+  "next_action": "Fix the highest-priority failing check, then re-run the full suite."
+}
+loop_guard_record_exit=0
+
+## mutant smoke
+{
+  "status": "BASELINE_FAILED",
+  "exit_code": 2,
+  "baseline_rc": 1,
+  "message": "Baseline tests failed before mutation: .........F....\n======================================================================\nFAIL: test_d4_keyed_concurrent_acquire_and_evict_never_exceed_burst (test_token_bucket.TestTokenBucket.test_d4_keyed_concurrent_acquire_and_evict_never_ex"
+}
+mutant_smoke_exit=2
+
+## leak scan
+[SCAN] files=1 | findings=0 (HIGH=0, MEDIUM=0)
+leak_scan_exit=0
+
+## python 3.10
+3.10.20 UCD 13.0.0 GIL True
+FAILED (failures=1)  (Ran 14 tests in 54.569s)
+python_3.10_exit=1
+
+## python 3.12
+3.12.13 UCD 15.0.0 GIL True
+FAILED (failures=1)  (Ran 14 tests in 32.867s)
+python_3.12_exit=1
+
+## python 3.14
+3.14.6 UCD 16.0.0 GIL True
+FAILED (failures=1)  (Ran 14 tests in 0.971s)
+python_3.14_exit=1
+
+## python 3.13t
+3.13.14 UCD 15.1.0 GIL False
+FAILED (failures=1)  (Ran 14 tests in 5.342s)
+python_3.13t_exit=1
+
+OVERALL FAIL

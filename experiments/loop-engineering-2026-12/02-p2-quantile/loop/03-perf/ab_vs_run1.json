@@ -1,0 +1,55 @@
+{
+  "metric": "ingest_s_median",
+  "runs_per_side": 7,
+  "cpu_pinned": 3,
+  "order": "ABBAABBAABBAAB",
+  "checksum_parity": true,
+  "checksum": "2b83842c7cc8629b2d4d05ebfa61e423e9bb9d4eee81279b0693933aa1e01638",
+  "A": {
+    "cmd": "python3 -B bench/bench.py --impl bench/optimized_run1_p2.py --repeats 3 --timings-out {out}",
+    "n": 7,
+    "median": 1.2216,
+    "p25": 1.2182,
+    "p75": 1.2545,
+    "min": 1.1887,
+    "max": 1.2858,
+    "rel_iqr_pct": 2.97,
+    "values": [
+      1.2182,
+      1.2216,
+      1.2545,
+      1.2207,
+      1.2858,
+      1.1887,
+      1.2485
+    ]
+  },
+  "B": {
+    "cmd": "python3 -B bench/bench.py --impl src/p2.py --repeats 3 --timings-out {out}",
+    "n": 7,
+    "median": 0.941,
+    "p25": 0.9182,
+    "p75": 0.9728,
+    "min": 0.8924,
+    "max": 0.9951,
+    "rel_iqr_pct": 5.8,
+    "values": [
+      0.9369,
+      0.9728,
+      0.9546,
+      0.8924,
+      0.9182,
+      0.9951,
+      0.941
+    ]
+  },
+  "B_median_ci95": [
+    0.9182,
+    0.9728
+  ],
+  "speedup_median": 1.298,
+  "speedup_ci95": [
+    1.252,
+    1.366
+  ]
+}

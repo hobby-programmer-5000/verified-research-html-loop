@@ -1,0 +1,15 @@
+         55761126 function calls in 15.753 seconds
+
+   Ordered by: internal time
+   List reduced from 12 to 6 due to restriction <6>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       40    6.617    0.165   15.753    0.394 /home/user/loop-experiment/01-hangul-chosung/src/chosung.py:61(search)
+ 18048207    3.157    0.000    6.659    0.000 /home/user/loop-experiment/01-hangul-chosung/src/chosung.py:70(<genexpr>)
+  8913339    1.729    0.000    7.439    0.000 {built-in method builtins.all}
+  9134868    1.458    0.000    3.502    0.000 /home/user/loop-experiment/01-hangul-chosung/src/chosung.py:41(_char_matches)
+  3877947    1.406    0.000    2.044    0.000 /home/user/loop-experiment/01-hangul-chosung/src/chosung.py:23(choseong)
+ 11877947    1.049    0.000    1.049    0.000 {built-in method builtins.len}
+
+
+

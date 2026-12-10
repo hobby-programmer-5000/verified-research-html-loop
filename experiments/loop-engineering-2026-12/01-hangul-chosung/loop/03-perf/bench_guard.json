@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "failures": [],
+  "warnings": [],
+  "cgroup": {
+    "host_cpus": 4,
+    "cgroup_v2_quota_cpus": null,
+    "env_threads": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null
+    },
+    "warnings": []
+  },
+  "before": {
+    "cmd": "python3 -B bench/bench.py --impl bench/baseline_chosung.py",
+    "warmup_iters": 1,
+    "runs": 3,
+    "median_ms": 18214.6832,
+    "p95_ms": 18633.6169,
+    "iqr_ms": 848.8518,
+    "rel_iqr_pct": 4.66,
+    "ci95_ms": [
+      16982.4615,
+      18680.1651
+    ],
+    "min_ms": 16982.4615,
+    "max_ms": 18680.1651,
+    "deterministic_output": true,
+    "output_sha256": "5d18ed271dff10abdbe5b9da295df67b7875abc3bdfc1f0c2fd16d42c9e9e47c",
+    "output_sample": "7470b80b69d816cb16a2412307ca5cb30e91706839b51b68aa4f18cd88532458",
+    "warnings": []
+  },
+  "after": {
+    "cmd": "python3 -B bench/bench.py --impl src/chosung.py",
+    "warmup_iters": 1,
+    "runs": 3,
+    "median_ms": 977.5715,
+    "p95_ms": 979.4825,
+    "iqr_ms": 3.8756,
+    "rel_iqr_pct": 0.4,
+    "ci95_ms": [
+      971.9437,
+      979.6948
+    ],
+    "min_ms": 971.9437,
+    "max_ms": 979.6948,
+    "deterministic_output": true,
+    "output_sha256": "5d18ed271dff10abdbe5b9da295df67b7875abc3bdfc1f0c2fd16d42c9e9e47c",
+    "output_sample": "7470b80b69d816cb16a2412307ca5cb30e91706839b51b68aa4f18cd88532458",
+    "warnings": []
+  },
+  "parity": {
+    "ok": true,
+    "detail": "exact_sha256_match"
+  },
+  "comparison": {
+    "speedup_x": 18.6326,
+    "latency_reduction_pct": 94.63
+  }
+}

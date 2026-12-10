@@ -1,0 +1,39 @@
+# before start 2026-12-11T06:16:13+09:00: powershell -NoProfile -Command "powercfg /setactive 7d478a03-eb82-4019-95d1-0ec4b7cad757"
+# before end 2026-12-11T06:16:14+09:00 exit=0
+# command start 2026-12-11T06:16:14+09:00: ['C:\\Users\\ckstn\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe', '-B', '../tools/ab_interleaved.py', '--a', 'C:\\Users\\ckstn\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe -B bench/bench.py --impl bench/baseline_chosung.py --warmup-ms 500 --timings-out {out}', '--b', 'C:\\Users\\ckstn\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe -B bench/bench.py --impl src/chosung.py --warmup-ms 500 --timings-out {out}', '--metric', 'p95_ms', '--runs', '7', '--min-speedup', '2.0', '--out', 'loop/03-perf/ab_p95_local_run5.json']
+Traceback (most recent call last):
+  File "C:\Users\ckstn\gemini-skills\verified-research-html-loop\experiments\loop-engineering-2026-12\tools\ab_interleaved.py", line 100, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\ckstn\gemini-skills\verified-research-html-loop\experiments\loop-engineering-2026-12\tools\ab_interleaved.py", line 70, in main
+    checksum, value = run_once(cmd, a.cpu, a.metric)
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ckstn\gemini-skills\verified-research-html-loop\experiments\loop-engineering-2026-12\tools\ab_interleaved.py", line 29, in run_once
+    proc = subprocess.run(argv, capture_output=True, text=True, check=True)
+  File "C:\Users\ckstn\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ckstn\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ckstn\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\subprocess.py", line 1554, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] 지정된 파일을 찾을 수 없습니다
+# command end 2026-12-11T06:16:14+09:00 exit=1
+# after start 2026-12-11T06:16:14+09:00: powershell -NoProfile -Command "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e"
+# after end 2026-12-11T06:16:15+09:00 exit=0

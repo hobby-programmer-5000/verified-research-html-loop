@@ -1,0 +1,15 @@
+run 0 A p95_ms=127.207
+run 0 B p95_ms=4.436
+run 1 B p95_ms=4.441
+run 1 A p95_ms=126.468
+run 2 A p95_ms=134.844
+run 2 B p95_ms=4.647
+run 3 B p95_ms=4.693
+run 3 A p95_ms=132.508
+run 4 A p95_ms=132.846
+run 4 B p95_ms=4.898
+run 5 B p95_ms=5.216
+run 5 A p95_ms=136.152
+run 6 A p95_ms=133.619
+run 6 B p95_ms=4.446
+{"checksum_parity": true, "speedup_median": 28.587, "speedup_ci95": [27.122, 30.054], "B_median_ci95": [4.441, 4.898], "target_met": true}

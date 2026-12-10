@@ -1,0 +1,4 @@
+guava 33.3.1 SmoothBursty r=5/s at t=0 (fresh): granted 1 of 10 single permits
+fresh limiter, tryAcquire(10) at t=0 -> true (10 > 5 = 1 s of permits)
+then tryAcquire(1) at t=1.0 -> false, at t=1.999 -> false, at t=2.0 -> true
+after 10 s idle (stored permits capped at 5): granted 6 of 20 single permits at t=10

@@ -1,0 +1,2 @@
+clock_backwards r=1 b=10: tokens 1 at last=10, allow at t=5 -> True, last=5.0; then at t=10 granted=5 (no time passed since t=10; a monotonic-last design grants 0)
+tbf_conformance r=50 b=20 granted_events=2505 max_excess_over_B_plus_R_dt=0.000e+00 (<=1e-9 means conformant)

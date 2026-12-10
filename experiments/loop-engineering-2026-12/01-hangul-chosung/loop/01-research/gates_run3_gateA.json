@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "ledger_entries": 5,
+  "cited_urls_checked": 4,
+  "cited_dois_checked": 0,
+  "live_check": {
+    "enabled": true,
+    "urls_checked": 4,
+    "dois_checked": 0
+  },
+  "excerpt_check": {
+    "enabled": true,
+    "records_checked": 5,
+    "excerpts_checked": 38,
+    "excerpts_not_found": 0
+  },
+  "skipped_tools": [],
+  "error_count": 0,
+  "warning_count": 1,
+  "errors": [],
+  "warnings": [
+    {
+      "category": "grounding",
+      "gate": "live_url_https_downgrade",
+      "message": "https URL redirected to plain http (http://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/); cite a URL that stays on https: https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3"
+    }
+  ]
+}

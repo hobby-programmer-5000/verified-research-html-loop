@@ -1,0 +1,179 @@
+{
+  "schema": "loop-engineering/state@1",
+  "created_utc": "2026-12-10T18:33:27Z",
+  "goal": "토큰 버킷 run4: B-6 결함 D-2(10**400 OverflowError)와 D-5(역행 시각 evict, 사용자 결정: 리미터 단조 시각) 수정 → 재게이트 → A/B",
+  "max_backedges": 2,
+  "backedges": 2,
+  "stages": {
+    "research": {
+      "skill": "verified-research-html-loop",
+      "status": "VERIFIED_PASS",
+      "artifacts": [
+        "loop/01-research/spec.md",
+        "loop/01-research/gates_run4_iter3_local.log",
+        "loop/01-research/gates_run4_iter3_local_gateA.json",
+        "loop/01-research/brief.html",
+        "loop/01-research/evidence_ledger.json"
+      ],
+      "note": "run4 iter3: spec clarification after clean-room run4 iter2; Gate A live 0 warnings",
+      "runs": 3,
+      "started_epoch": 1796932519.951553,
+      "preexisting_evidence": {
+        "paths": [
+          "loop/01-research/brief.html",
+          "loop/01-research/evidence_ledger.json"
+        ],
+        "reason": "brief.html and evidence_ledger.json reused unchanged (only spec.md design decisions changed); re-verified by gates_run4_iter3_local.log"
+      }
+    },
+    "build": {
+      "skill": "sandbox-build-verify-loop",
+      "status": "VERIFIED_PASS",
+      "artifacts": [
+        "loop/02-build/verification.md",
+        "loop/02-build/gates_run4_iter3_local.log"
+      ],
+      "note": "build run4 iteration 3: tests only, regress OVERALL PASS",
+      "runs": 3,
+      "started_epoch": 1796932550.5590792
+    },
+    "perf": {
+      "skill": "perf-debug-engineering",
+      "status": "VERIFIED_PASS",
+      "artifacts": [
+        "loop/03-perf/ab_acquire_local_run4_iter3.json",
+        "loop/03-perf/regression_local_run4_iter3.log"
+      ],
+      "note": "run4 iter3 local (OpenCode running): s_median speedup 3.78x, CI95 [3.70, 3.92] >= 2.0, checksum 998d40c0 parity; regress OVERALL PASS, mutants 23/20/3 equivalent",
+      "runs": 3,
+      "started_epoch": 1796932851.2234607
+    }
+  },
+  "history": [
+    {
+      "utc": "2026-12-10T18:33:27Z",
+      "event": "start",
+      "stage": "research",
+      "run": 1
+    },
+    {
+      "utc": "2026-12-10T18:35:10Z",
+      "event": "finish",
+      "stage": "research",
+      "status": "VERIFIED_PASS",
+      "preexisting": "brief.html and evidence_ledger.json reused unchanged from research run 3 (only spec.md design decisions changed in run 4); re-verified by gates_run4_local.log"
+    },
+    {
+      "utc": "2026-12-10T18:35:11Z",
+      "event": "start",
+      "stage": "build",
+      "run": 1
+    },
+    {
+      "utc": "2026-12-10T18:48:07Z",
+      "event": "finish",
+      "stage": "build",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-10T18:48:58Z",
+      "event": "start",
+      "stage": "perf",
+      "run": 1
+    },
+    {
+      "utc": "2026-12-10T18:59:17Z",
+      "event": "finish",
+      "stage": "perf",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-10T19:13:28Z",
+      "event": "backedge",
+      "stage": "perf",
+      "to": "research",
+      "reason": "clean-room run4 (B6_CLEANROOM_REVIEW_RUN4.md, reproduced): spec AC-3 contradicts run-4 D-3 (refused requests move F and store buckets); V1 a raising call moves F; D-5 last sentence false in floating point; user decision 2026-12-11: F moves only on grants"
+    },
+    {
+      "utc": "2026-12-10T19:13:29Z",
+      "event": "start",
+      "stage": "research",
+      "run": 2
+    },
+    {
+      "utc": "2026-12-10T19:14:01Z",
+      "event": "finish",
+      "stage": "research",
+      "status": "VERIFIED_PASS",
+      "preexisting": "brief.html and evidence_ledger.json reused unchanged (only spec.md design decisions changed); re-verified by gates_run4_iter2_local.log"
+    },
+    {
+      "utc": "2026-12-10T19:14:02Z",
+      "event": "start",
+      "stage": "build",
+      "run": 2
+    },
+    {
+      "utc": "2026-12-10T19:21:40Z",
+      "event": "finish",
+      "stage": "build",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-10T19:25:40Z",
+      "event": "start",
+      "stage": "perf",
+      "run": 2
+    },
+    {
+      "utc": "2026-12-10T19:35:42Z",
+      "event": "finish",
+      "stage": "perf",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-10T19:55:19Z",
+      "event": "backedge",
+      "stage": "perf",
+      "to": "research",
+      "reason": "clean-room run4 iter2 (B6_CLEANROOM_REVIEW_RUN4_ITER2.md, reproduced): AC-5 fails beyond float precision (2**53+1 vs burst 2**53) because the spec does not state the comparison precision; test gaps K1 default n, T1-T4 non-float reals; user decision 2026-12-11: fix with the last back-edge"
+    },
+    {
+      "utc": "2026-12-10T19:55:19Z",
+      "event": "start",
+      "stage": "research",
+      "run": 3
+    },
+    {
+      "utc": "2026-12-10T19:55:50Z",
+      "event": "finish",
+      "stage": "research",
+      "status": "VERIFIED_PASS",
+      "preexisting": "brief.html and evidence_ledger.json reused unchanged (only spec.md design decisions changed); re-verified by gates_run4_iter3_local.log"
+    },
+    {
+      "utc": "2026-12-10T19:55:50Z",
+      "event": "start",
+      "stage": "build",
+      "run": 3
+    },
+    {
+      "utc": "2026-12-10T20:00:11Z",
+      "event": "finish",
+      "stage": "build",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "utc": "2026-12-10T20:00:51Z",
+      "event": "start",
+      "stage": "perf",
+      "run": 3
+    },
+    {
+      "utc": "2026-12-10T20:11:25Z",
+      "event": "finish",
+      "stage": "perf",
+      "status": "VERIFIED_PASS"
+    }
+  ]
+}

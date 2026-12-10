@@ -1,0 +1,21 @@
+{
+  "pid": 25468,
+  "started": "2026-12-11T06:21:06+09:00",
+  "command": [
+    "C:/Users/ckstn/AppData/Roaming/uv/python/cpython-3.13-windows-x86_64-none/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "C:/Users/ckstn/.claude/skills/loop-engineering/scripts/regate.py",
+    "--root",
+    ".",
+    "--source",
+    "src/chosung.py",
+    "--edge-probe",
+    "loop/03-perf/edge_probe_run4.py",
+    "--equivalent",
+    "31=E-31 in loop/02-build/verification.md (build run 5)",
+    "--equivalent",
+    "38=E-38 in loop/02-build/verification.md (build run 5)"
+  ]
+}

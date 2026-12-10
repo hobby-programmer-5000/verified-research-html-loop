@@ -1,0 +1,223 @@
+{
+  "version": 2,
+  "root": "/home/user/loop-experiment/03-token-bucket",
+  "max_iterations": 5,
+  "baseline_tests": {
+    "tests/test_token_bucket.py": {
+      "sha256": "9c7e8f98e265c3ab8926bdf2ee032ad46035d1ee3149a8a33abc49b2cea1c298",
+      "assertions": 48,
+      "weak_patterns": 0
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "passed": [
+        "test_ac1_new_bucket_is_full",
+        "test_ac2_refill_is_capped_linear",
+        "test_ac3_differential_vs_oracle",
+        "test_ac3_refusal_changes_no_state",
+        "test_ac5_request_above_burst_always_refused",
+        "test_d1_clock_used_when_now_omitted",
+        "test_d2_invalid_arguments",
+        "test_d3_clock_backwards_no_double_credit",
+        "test_d4_thread_safety_conformance",
+        "test_d5_eviction_is_unobservable",
+        "test_d5_keyed_matches_per_key_buckets",
+        "test_d5_recent_bucket_not_evicted"
+      ],
+      "failed": [
+        "test_ac4_conformance_property"
+      ],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 0.9231,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "39b27d4697d6",
+      "error_signature": "594ae514389a38c3",
+      "diff_fingerprint": "05111052bb5e759b",
+      "diff_files": null,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [],
+      "decision": "CONTINUE",
+      "exit_code": 0
+    },
+    {
+      "iteration": 2,
+      "passed": [
+        "test_ac1_new_bucket_is_full",
+        "test_ac2_refill_is_capped_linear",
+        "test_ac3_differential_vs_oracle",
+        "test_ac3_refusal_changes_no_state",
+        "test_ac4_conformance_property",
+        "test_ac5_request_above_burst_always_refused",
+        "test_d1_clock_used_when_now_omitted",
+        "test_d2_invalid_arguments",
+        "test_d3_clock_backwards_no_double_credit",
+        "test_d4_thread_safety_conformance",
+        "test_d5_eviction_is_unobservable",
+        "test_d5_keyed_matches_per_key_buckets",
+        "test_d5_recent_bucket_not_evicted"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "83405ca89621",
+      "error_signature": "none",
+      "diff_fingerprint": "2780bd573cabb054",
+      "diff_files": null,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [
+        {
+          "file": "tests/test_token_bucket.py",
+          "reason": "modified (assertions 45 -> 45, weak_patterns 0 -> 0)"
+        }
+      ],
+      "warnings": [],
+      "decision": "TEST_TAMPERING_DETECTED",
+      "exit_code": 13
+    },
+    {
+      "iteration": 3,
+      "passed": [
+        "test_ac1_new_bucket_is_full",
+        "test_ac2_refill_is_capped_linear",
+        "test_ac3_differential_vs_oracle",
+        "test_ac3_refusal_changes_no_state",
+        "test_ac4_conformance_property",
+        "test_ac5_request_above_burst_always_refused",
+        "test_d1_clock_used_when_now_omitted",
+        "test_d2_invalid_arguments",
+        "test_d3_clock_backwards_no_double_credit",
+        "test_d4_thread_safety_conformance",
+        "test_d5_eviction_is_unobservable",
+        "test_d5_keyed_matches_per_key_buckets",
+        "test_d5_recent_bucket_not_evicted"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "83405ca89621",
+      "error_signature": "none",
+      "diff_fingerprint": "ec5b4569ba26f352",
+      "diff_files": null,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [],
+      "decision": "VERIFIED_PASS",
+      "exit_code": 0
+    },
+    {
+      "iteration": 4,
+      "passed": [
+        "test_ac1_new_bucket_is_full",
+        "test_ac2_refill_is_capped_linear",
+        "test_ac3_differential_vs_oracle",
+        "test_ac3_refusal_changes_no_state",
+        "test_ac4_conformance_property",
+        "test_ac5_request_above_burst_always_refused",
+        "test_d1_clock_used_when_now_omitted",
+        "test_d2_invalid_arguments",
+        "test_d3_clock_backwards_no_double_credit",
+        "test_d4_thread_safety_conformance",
+        "test_d5_eviction_is_unobservable",
+        "test_d5_keyed_matches_per_key_buckets",
+        "test_d5_recent_bucket_not_evicted"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "83405ca89621",
+      "error_signature": "ae7f23c7088a261d",
+      "diff_fingerprint": "2500e1a8fcec90b8",
+      "diff_files": null,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [],
+      "decision": "VERIFIED_PASS",
+      "exit_code": 0
+    },
+    {
+      "iteration": 5,
+      "passed": [
+        "test_ac1_new_bucket_is_full",
+        "test_ac2_refill_is_capped_linear",
+        "test_ac3_differential_vs_oracle",
+        "test_ac3_refusal_changes_no_state",
+        "test_ac4_conformance_property",
+        "test_ac5_request_above_burst_always_refused",
+        "test_d1_clock_used_when_now_omitted",
+        "test_d2_invalid_arguments",
+        "test_d3_clock_backwards_no_double_credit",
+        "test_d4_thread_safety_conformance",
+        "test_d5_eviction_is_unobservable",
+        "test_d5_keyed_matches_per_key_buckets",
+        "test_d5_recent_bucket_not_evicted"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "83405ca89621",
+      "error_signature": "none",
+      "diff_fingerprint": "a5336412ca8a0db4",
+      "diff_files": null,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [
+        {
+          "file": "tests/test_token_bucket.py",
+          "reason": "modified (assertions 45 -> 48, weak_patterns 0 -> 0)"
+        }
+      ],
+      "warnings": [],
+      "decision": "TEST_TAMPERING_DETECTED",
+      "exit_code": 13
+    },
+    {
+      "iteration": 6,
+      "passed": [
+        "test_ac1_new_bucket_is_full",
+        "test_ac2_refill_is_capped_linear",
+        "test_ac3_differential_vs_oracle",
+        "test_ac3_refusal_changes_no_state",
+        "test_ac4_conformance_property",
+        "test_ac5_request_above_burst_always_refused",
+        "test_d1_clock_used_when_now_omitted",
+        "test_d2_invalid_arguments",
+        "test_d3_clock_backwards_no_double_credit",
+        "test_d4_thread_safety_conformance",
+        "test_d5_eviction_is_unobservable",
+        "test_d5_keyed_matches_per_key_buckets",
+        "test_d5_recent_bucket_not_evicted"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "83405ca89621",
+      "error_signature": "4c9db6ee293aa9d8",
+      "diff_fingerprint": "0c9fba22acb20dde",
+      "diff_files": null,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [],
+      "decision": "VERIFIED_PASS",
+      "exit_code": 0
+    }
+  ]
+}

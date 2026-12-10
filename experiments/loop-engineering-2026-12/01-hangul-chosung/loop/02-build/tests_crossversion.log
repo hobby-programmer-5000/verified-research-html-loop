@@ -1,0 +1,20 @@
+## 3.10 3.10.20 UCD 13.0.0
+Ran 13 tests in 0.474s
+
+OK
+exit=0
+## 3.12 3.12.13 UCD 15.0.0
+Ran 13 tests in 0.360s
+
+OK
+exit=0
+## 3.14 3.14.6 UCD 16.0.0
+Ran 13 tests in 0.295s
+
+OK
+exit=0
+## 3.13t 3.13.14 UCD 15.1.0
+Ran 13 tests in 0.408s
+
+OK
+exit=0

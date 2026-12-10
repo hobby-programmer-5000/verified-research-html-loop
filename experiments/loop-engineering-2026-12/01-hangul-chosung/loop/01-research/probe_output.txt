@@ -1,0 +1,9 @@
+python 3.13.18 unidata_version 15.1.0
+syllables 11172 hex_last 0xd7a3 NFD mismatches 0
+compat->choseong count 19
+NFD len 8 NFC roundtrip True
+NormalizationTest Part1 syllable rows 11172 of 11172
+NFD column vs L/V/T formula mismatches 0
+NFC column == source mismatches 0
+local toNFC(NFD column) == source mismatches 0
+dev UnicodeData vs local decomposition, 118 jamo code points: mismatches 0

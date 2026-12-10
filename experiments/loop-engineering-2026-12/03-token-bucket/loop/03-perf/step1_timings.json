@@ -1,0 +1,13 @@
+{
+  "impl": "bench/step1_token_bucket.py",
+  "calls": 1000000,
+  "keys": 100000,
+  "repeats": 5,
+  "s_median": 1.2643,
+  "s_min": 1.2386,
+  "ns_per_call_median": 1264.3,
+  "granted": 821762,
+  "buckets": 96515,
+  "sha256": "998d40c00700f6b396848700c066d8d11be535620cfc89713f5a0836a412e338",
+  "python": "3.13.18"
+}

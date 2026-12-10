@@ -1,0 +1,21 @@
+# before start 2026-12-11T06:16:31+09:00: powershell -NoProfile -Command "powercfg /setactive 7d478a03-eb82-4019-95d1-0ec4b7cad757"
+# before end 2026-12-11T06:16:32+09:00 exit=0
+# command start 2026-12-11T06:16:32+09:00: ['C:/Users/ckstn/AppData/Roaming/uv/python/cpython-3.13-windows-x86_64-none/python.exe', '-B', '../tools/ab_interleaved.py', '--a', 'C:/Users/ckstn/AppData/Roaming/uv/python/cpython-3.13-windows-x86_64-none/python.exe -B bench/bench.py --impl bench/baseline_chosung.py --warmup-ms 500 --timings-out {out}', '--b', 'C:/Users/ckstn/AppData/Roaming/uv/python/cpython-3.13-windows-x86_64-none/python.exe -B bench/bench.py --impl src/chosung.py --warmup-ms 500 --timings-out {out}', '--metric', 'p95_ms', '--runs', '7', '--min-speedup', '2.0', '--out', 'loop/03-perf/ab_p95_local_run5.json']
+run 0 A p95_ms=272.445
+run 0 B p95_ms=6.398
+run 1 B p95_ms=6.324
+run 1 A p95_ms=273.037
+run 2 A p95_ms=262.712
+run 2 B p95_ms=6.149
+run 3 B p95_ms=6.294
+run 3 A p95_ms=270.683
+run 4 A p95_ms=245.523
+run 4 B p95_ms=7.06
+run 5 B p95_ms=6.16
+run 5 A p95_ms=237.266
+run 6 A p95_ms=238.257
+run 6 B p95_ms=6.364
+{"checksum_parity": true, "speedup_median": 41.542, "speedup_ci95": [37.438, 43.081], "B_median_ci95": [6.16, 6.398], "min_speedup_met": true}
+# command end 2026-12-11T06:20:49+09:00 exit=0
+# after start 2026-12-11T06:20:49+09:00: powershell -NoProfile -Command "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e"
+# after end 2026-12-11T06:20:50+09:00 exit=0

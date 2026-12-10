@@ -1,0 +1,16 @@
+# research gates 2026-12-10T21:05:11+09:00 (01-hangul-chosung, 3.13.15)
+### Gate A (with --check-live)
+[WARN][live_url_https_downgrade] https URL redirected to plain http (http://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/); cite a URL that stays on https: https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3
+[PASS] Grounded 4 URL(s) and 0 DOI(s) against 5 ledger record(s), live=4 URLs/0 DOIs, excerpts=38 verified in 5 local cop(ies) (1 warning(s)).
+gateA_exit=0
+gateA_json_exit=0 (gates_run3_gateA.json)
+### Gate B
+[PASS] brief.html (html): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit[brief.html]=0
+[PASS] spec.md (md): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit[spec.md]=0
+[PASS] evidence_ledger.json (json): 0 table(s), math, citations & hygiene verified (0 warning(s)).
+gateB_exit[evidence_ledger.json]=0
+### Gate C
+[PASS] brief.html: Static security, 0 SVG(s), WCAG AAA, min WCAG ratio 11.28:1, links & hygiene verified (0 warning(s)).
+gateC_exit=0

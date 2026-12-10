@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Python 3.10+ (stdlib only) and the three stage skills installed as Claude Code skills or plugins.
 metadata:
   author: hobby-programmer-5000
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Loop Engineering (Orchestrator)
@@ -21,6 +21,12 @@ Run **Research → Build → Performance** as one bounded, evidence-gated pipeli
 **Skill names:** installed as personal skills they are `verified-research-html-loop`, `sandbox-build-verify-loop`, `perf-debug-engineering`; installed from the `loop-engineering` plugin marketplace they are namespaced (`verified-research-html-loop:verified-research-html-loop`, and so on). If a stage skill is missing, stop and tell the user which one to install; do not imitate it from memory.
 
 **Paths:** `scripts/` below is relative to this skill's folder (`${CLAUDE_SKILL_DIR}` in Claude Code). Never assume the working directory is the skill folder.
+
+| Script | Purpose |
+| :--- | :--- |
+| `scripts/loop_state.py` | Stage ledger: order, evidence, back-edge budget |
+| `scripts/regate.py` | Stage-3 regression re-gate in one command (Python projects): static gates, locked suite, edge probe, `loop_guard` record, mutant smoke on every site with extended operators, leak scan, cross-version suite |
+| `scripts/run_detached.py` | Run a command longer than ~10 minutes detached, with a log and a DONE file, optional before/after commands (e.g. power plan) |
 
 ## Security & Untrusted-Input Boundary
 
@@ -45,8 +51,9 @@ python -X utf8 -B "${CLAUDE_SKILL_DIR}/scripts/loop_state.py" status --markdown
 | `21` | `MISSING_EVIDENCE`: a cited artifact is not on disk, or perf lacks `--regression-evidence` | Produce the evidence; never cite files that do not exist |
 | `22` | `BACKEDGE_BUDGET`: back-edge budget exhausted; pipeline halted | Stop and report with the failing evidence |
 | `23` | `INVALID_TRANSITION`: e.g. `finish` without `start`, or skipping `build` | Follow the stage order |
+| `24` | `STALE_EVIDENCE`: an artifact was last modified before the stage's `start`, i.e. the work ran outside the ledger | Run `start` before doing the stage's work and re-produce the artifact; pass `--allow-preexisting "<reason>"` only for evidence you deliberately reuse (the reason is recorded and shown in `status`) |
 
-Terminal statuses reuse the stage skills' contract: `VERIFIED_PASS`, `PARTIAL_VERIFIED` (needs `--note` naming what is unverified), `BLOCKED_SPEC_CONFLICT`, `HALTED_LOOP_BUDGET`. `status` exits `0` complete, `1` incomplete, `2` halted.
+Terminal statuses reuse the stage skills' contract: `VERIFIED_PASS`, `PARTIAL_VERIFIED` (needs `--note` naming what is unverified), `BLOCKED_SPEC_CONFLICT`, `HALTED_LOOP_BUDGET`. `status` exits `0` complete (every stage `VERIFIED_PASS` or `SKIPPED`), `3` complete with at least one `PARTIAL_VERIFIED` stage (shown as `COMPLETE_WITH_PARTIAL`), `1` incomplete, `2` halted.
 
 ---
 
@@ -78,7 +85,14 @@ Invoke the stage skill with `spec.md` as the oracle definition:
 Invoke the stage skill. Its Stage 1 "Lock Correctness Oracle" **reuses** the stage-2 locked tests; do not write a weaker oracle.
 
 - Profile first; optimize only what the profile shows dominates and what `spec.md` targets.
-- After the final optimization, re-run the **full** stage-2 gate (static gates + complete test suite + `loop_guard.py record`) and save the output as `loop/03-perf/regression.log`. Finishing `perf` with a pass requires it:
+- After the final optimization, re-run the **full** stage-2 gate (static gates + complete test suite + `loop_guard.py record`) and save the output as `loop/03-perf/regression.log`. For a Python project, `regate.py` runs all of it and ends with `OVERALL PASS`/`OVERALL FAIL`:
+  ```bash
+  python -X utf8 -B "${CLAUDE_SKILL_DIR}/scripts/regate.py" --root . --source src/<module>.py \
+    --edge-probe loop/03-perf/<probe>.py > loop/03-perf/regression.log 2>&1
+  ```
+  It mutates every site, including integer constants ±1 and dropped `not`, and fails on any surviving mutant that is not declared with `--equivalent ID=REASON`. Mutant runs stop at the first failing test, so a mutant that makes searches hang is killed as soon as one test's watchdog fires; give long-running tests a watchdog shorter than `--mutant-timeout`. Write the equivalence proof in `loop/02-build/verification.md`.
+- Benchmarks and re-gates that take longer than ~10 minutes run under `run_detached.py` (`start`, then `wait` until it exits `0`). Before an A/B run, ask the user to close heavy apps, or to accept the noise; record which were open.
+- Finishing `perf` with a pass requires the regression log:
   ```bash
   python -X utf8 -B "${CLAUDE_SKILL_DIR}/scripts/loop_state.py" finish --stage perf --status VERIFIED_PASS \
     --artifact loop/03-perf/bench.json --regression-evidence loop/03-perf/regression.log
@@ -102,8 +116,17 @@ The re-opened stage and every later stage that already ran become `REOPENED`/`NE
 
 ### 5. Clean-Room Check & Deliver
 
-- For multi-module or security-sensitive results, finish with a read-only clean-room pass (fresh context; input only `spec.md`, the final diff and raw gate outputs), as both the build and perf skills recommend.
-- Deliver with `loop_state.py status --markdown` plus, in a few lines each: the verified research findings that shaped the build, the build's terminal status and test counts, the measured before/after numbers (median, p95, speedup, checksum parity), back-edges taken and why, and everything that stayed unverified (live credentials, hardware, external APIs).
+For multi-module or security-sensitive results, finish with a read-only clean-room pass, as both the build and perf skills recommend. In the 2026-12 experiments, each of three clean-room rounds found spec violations or test gaps that every automated gate had passed. Run it like this:
+
+1. **Bundle outside the repo:** `spec.md`, final `src/` and `tests/`, this round's diff (and earlier rounds' diffs if the review is a re-check), the raw gate and benchmark logs, probes and the baseline they compare against. Leave out earlier review reports, so the reviewer is not anchored on them.
+2. **Fresh-context reviewer** (a subagent that sees only the bundle). The brief asks for: spec vs code with minimal repros, spec items that contradict each other or cannot be tested, tests vs criteria with hand-applied mutants on the changed code, whether the logs support the claims (including declared-equivalent mutants), and whether any test was weakened. The reviewer writes a report into the bundle and replies with a short summary.
+3. **Reproduce every finding** before accepting it, and reject the ones that do not reproduce. Save the report in the repo with a table of what you re-ran and the verdict for each finding.
+4. **Fixing findings is a new pass, not an edit:** take a back-edge with the review file as evidence. If the ledger is already `COMPLETE`, start a new run (below). Ask the user about design decisions a fix needs.
+
+Starting a new run on a finished project: move `.loop-engineering/state.json` aside (e.g. `.loop-engineering.run2/`) and keep it, then run `loop_state.py init`. Keep `loop_guard.json` for its test locks and run `loop_guard.py new-run --reason "<review file>"` so the iteration count restarts. Give every new artifact a new name (`gates_run4.log`, `ab_..._run4.json`) and never overwrite earlier evidence.
+
+Deliver:
+- `loop_state.py status --markdown` plus, in a few lines each: the verified research findings that shaped the build, the build's terminal status and test counts, the measured before/after numbers (median, p95, speedup, checksum parity), back-edges taken and why, and everything that stayed unverified (live credentials, hardware, external APIs).
 
 ---
 
@@ -113,3 +136,5 @@ The re-opened stage and every later stage that already ran become `REOPENED`/`NE
 - **One oracle across stages.** Stage 3 must use the stage-2 locked tests; weakening or replacing them to make an optimization pass is test tampering (`loop_guard.py` exit `13`).
 - **Inner caps stay in force.** The outer back-edge budget does not reset or extend any stage's own iteration cap.
 - **Do not paste stage outputs into chat.** Hand-offs live in `loop/`; the chat gets the summary and links.
+- **A 100 % kill rate is not coverage of the spec.** The basic mutation operators never produce off-by-one bounds or a changed default argument; `regate.py` turns on the extended operators. A clean-room review still found gaps that no operator generates (a shifted range start), so keep the review for results that matter.
+- **Gate logs are evidence only for the code they ran on.** Re-run the gate after every change to `src/` or `tests/`, and name each log after its run and iteration.

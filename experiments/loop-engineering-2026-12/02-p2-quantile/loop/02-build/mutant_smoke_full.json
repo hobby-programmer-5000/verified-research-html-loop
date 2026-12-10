@@ -1,0 +1,552 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "source": "src/p2.py",
+  "mutants_tested": 53,
+  "mutants_killed": 50,
+  "mutants_timed_out": 0,
+  "timeouts_counted_as_killed": false,
+  "mutants_declared_equivalent": 0,
+  "filtered_dead_or_equiv": 0,
+  "kill_rate_pct": 94.3,
+  "kill_rate_base": 53,
+  "min_killed_required": 1,
+  "warnings": [
+    "survivor id(s) [4, 9, 22]: inspect source_line; add a test, or declare with --equivalent ID=REASON only if no input can tell the mutant apart."
+  ],
+  "results": [
+    {
+      "id": 0,
+      "kind": "cmp",
+      "line": 46,
+      "in_func": true,
+      "from": "GtE",
+      "to": "Gt",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 1,
+      "kind": "cmp",
+      "line": 60,
+      "in_func": true,
+      "from": "Lt",
+      "to": "LtE",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 2,
+      "kind": "binop",
+      "line": 62,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 3,
+      "kind": "cmp",
+      "line": 63,
+      "in_func": true,
+      "from": "Eq",
+      "to": "NotEq",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 4,
+      "kind": "binop",
+      "line": 66,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 0,
+      "result": "SURVIVED",
+      "source_line": "ns[:] = [0, 2 * p, 4 * p, 2 + 2 * p, 4]"
+    },
+    {
+      "id": 5,
+      "kind": "cmp",
+      "line": 68,
+      "in_func": true,
+      "from": "Lt",
+      "to": "LtE",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 6,
+      "kind": "cmp",
+      "line": 71,
+      "in_func": true,
+      "from": "Lt",
+      "to": "LtE",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 7,
+      "kind": "cmp",
+      "line": 73,
+      "in_func": true,
+      "from": "Lt",
+      "to": "LtE",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 8,
+      "kind": "cmp",
+      "line": 75,
+      "in_func": true,
+      "from": "Lt",
+      "to": "LtE",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 9,
+      "kind": "cmp",
+      "line": 77,
+      "in_func": true,
+      "from": "Lt",
+      "to": "LtE",
+      "test_rc": 0,
+      "result": "SURVIVED",
+      "source_line": "elif x < q[4]:"
+    },
+    {
+      "id": 10,
+      "kind": "binop",
+      "line": 82,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 11,
+      "kind": "binop",
+      "line": 86,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 12,
+      "kind": "binop",
+      "line": 90,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 13,
+      "kind": "binop",
+      "line": 94,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 14,
+      "kind": "cmp",
+      "line": 95,
+      "in_func": true,
+      "from": "GtE",
+      "to": "Gt",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 15,
+      "kind": "cmp",
+      "line": 95,
+      "in_func": true,
+      "from": "Gt",
+      "to": "GtE",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 16,
+      "kind": "binop",
+      "line": 95,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 17,
+      "kind": "binop",
+      "line": 95,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 18,
+      "kind": "cmp",
+      "line": 95,
+      "in_func": true,
+      "from": "LtE",
+      "to": "Lt",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 19,
+      "kind": "cmp",
+      "line": 95,
+      "in_func": true,
+      "from": "Lt",
+      "to": "LtE",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 20,
+      "kind": "binop",
+      "line": 95,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 21,
+      "kind": "binop",
+      "line": 95,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 22,
+      "kind": "cmp",
+      "line": 96,
+      "in_func": true,
+      "from": "Gt",
+      "to": "GtE",
+      "test_rc": 0,
+      "result": "SURVIVED",
+      "source_line": "s = 1 if d > 0 else -1"
+    },
+    {
+      "id": 23,
+      "kind": "binop",
+      "line": 97,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 24,
+      "kind": "binop",
+      "line": 97,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 25,
+      "kind": "binop",
+      "line": 97,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 26,
+      "kind": "binop",
+      "line": 97,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 27,
+      "kind": "binop",
+      "line": 98,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 28,
+      "kind": "binop",
+      "line": 98,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 29,
+      "kind": "binop",
+      "line": 98,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 30,
+      "kind": "binop",
+      "line": 98,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 31,
+      "kind": "binop",
+      "line": 98,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 32,
+      "kind": "binop",
+      "line": 98,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 33,
+      "kind": "binop",
+      "line": 98,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 34,
+      "kind": "binop",
+      "line": 98,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 35,
+      "kind": "binop",
+      "line": 99,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 36,
+      "kind": "binop",
+      "line": 99,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 37,
+      "kind": "binop",
+      "line": 99,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 38,
+      "kind": "binop",
+      "line": 99,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 39,
+      "kind": "binop",
+      "line": 99,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 40,
+      "kind": "binop",
+      "line": 99,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 41,
+      "kind": "binop",
+      "line": 99,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 42,
+      "kind": "binop",
+      "line": 100,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 43,
+      "kind": "binop",
+      "line": 100,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 44,
+      "kind": "binop",
+      "line": 103,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 45,
+      "kind": "binop",
+      "line": 103,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 46,
+      "kind": "binop",
+      "line": 103,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 47,
+      "kind": "binop",
+      "line": 103,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 48,
+      "kind": "binop",
+      "line": 103,
+      "in_func": true,
+      "from": "Add",
+      "to": "Sub",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 49,
+      "kind": "cmp",
+      "line": 113,
+      "in_func": true,
+      "from": "Eq",
+      "to": "NotEq",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 50,
+      "kind": "cmp",
+      "line": 115,
+      "in_func": true,
+      "from": "LtE",
+      "to": "Lt",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 51,
+      "kind": "binop",
+      "line": 116,
+      "in_func": true,
+      "from": "Sub",
+      "to": "Add",
+      "test_rc": 1,
+      "result": "KILLED"
+    },
+    {
+      "id": 52,
+      "kind": "cmp",
+      "line": 134,
+      "in_func": true,
+      "from": "NotEq",
+      "to": "Eq",
+      "test_rc": 1,
+      "result": "KILLED"
+    }
+  ]
+}

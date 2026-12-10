@@ -1,0 +1,75 @@
+{
+  "sources": [
+    {
+      "source_id": "src-1",
+      "title": "UnicodeData.txt (Unicode Character Database, unicode-org/unicodetools, dev snapshot)",
+      "canonical_url": "https://github.com/unicode-org/unicodetools/blob/main/unicodetools/data/ucd/dev/UnicodeData.txt",
+      "final_resolved_url": "https://raw.githubusercontent.com/unicode-org/unicodetools/main/unicodetools/data/ucd/dev/UnicodeData.txt",
+      "doi": null,
+      "authority_tier": 1,
+      "data_period": "2026",
+      "published_date": "2026-12-09",
+      "retrieved_utc": "2026-12-09T19:17:00Z",
+      "trace_completeness": "full",
+      "sha256": "43ec1b5ada9adcf304f330dbfa2d42d458ab60e1db70c14d7d70942a8077ac54",
+      "note": "Development snapshot of the UCD maintained by the Unicode Consortium; the released file on www.unicode.org was unreachable from this environment (network policy).",
+      "verbatim_excerpt": "1100;HANGUL CHOSEONG KIYEOK;Lo;0;L;;;;;N;;;;; | 1112;HANGUL CHOSEONG HIEUH;Lo;0;L;;;;;N;;;;; | 3131;HANGUL LETTER KIYEOK;Lo;0;L;<compat> 1100;;;;N;HANGUL LETTER GIYEOG;;;; | 3133;HANGUL LETTER KIYEOK-SIOS;Lo;0;L;<compat> 11AA;;;;N;HANGUL LETTER GIYEOG SIOS;;;; | 314E;HANGUL LETTER HIEUH;Lo;0;L;<compat> 1112;;;;N;;;;; | AC00;<Hangul Syllable, First>;Lo;0;L;;;;;N;;;;; | D7A3;<Hangul Syllable, Last>;Lo;0;L;;;;;N;;;;; | 11AA;HANGUL JONGSEONG KIYEOK-SIOS;Lo;0;L;;;;;N;;;;; | 3140;HANGUL LETTER RIEUL-HIEUH;Lo;0;L;<compat> 111A;;;;N;HANGUL LETTER LIEUL HIEUH;;;; | 111A;HANGUL CHOSEONG RIEUL-HIEUH;Lo;0;L;;;;;N;;;;;",
+      "verbatim_excerpts": [
+        "1100;HANGUL CHOSEONG KIYEOK;Lo;0;L;;;;;N;;;;;",
+        "1112;HANGUL CHOSEONG HIEUH;Lo;0;L;;;;;N;;;;;",
+        "3131;HANGUL LETTER KIYEOK;Lo;0;L;<compat> 1100;;;;N;HANGUL LETTER GIYEOG;;;;",
+        "3133;HANGUL LETTER KIYEOK-SIOS;Lo;0;L;<compat> 11AA;;;;N;HANGUL LETTER GIYEOG SIOS;;;;",
+        "314E;HANGUL LETTER HIEUH;Lo;0;L;<compat> 1112;;;;N;;;;;",
+        "AC00;<Hangul Syllable, First>;Lo;0;L;;;;;N;;;;;",
+        "D7A3;<Hangul Syllable, Last>;Lo;0;L;;;;;N;;;;;",
+        "11AA;HANGUL JONGSEONG KIYEOK-SIOS;Lo;0;L;;;;;N;;;;;",
+        "3140;HANGUL LETTER RIEUL-HIEUH;Lo;0;L;<compat> 111A;;;;N;HANGUL LETTER LIEUL HIEUH;;;;",
+        "111A;HANGUL CHOSEONG RIEUL-HIEUH;Lo;0;L;;;;;N;;;;;"
+      ]
+    },
+    {
+      "source_id": "src-2",
+      "title": "CPython Modules/unicodedata.c (Hangul decomposition constants)",
+      "canonical_url": "https://github.com/python/cpython/blob/main/Modules/unicodedata.c",
+      "final_resolved_url": "https://raw.githubusercontent.com/python/cpython/main/Modules/unicodedata.c",
+      "doi": null,
+      "authority_tier": 1,
+      "data_period": "2026",
+      "published_date": "2026-12-09",
+      "retrieved_utc": "2026-12-09T19:17:00Z",
+      "trace_completeness": "full",
+      "sha256": "5aa3e0dc0b7006ad75d18d2196291288445eb4686ae2583a3e7c002333e2ea0a",
+      "verbatim_excerpt": "#define SBase   0xAC00 | #define LBase   0x1100 | #define VBase   0x1161 | #define TBase   0x11A7 | #define LCount  19 | #define VCount  21 | #define TCount  28 | #define NCount  (VCount*TCount) | #define SCount  (LCount*NCount) | // See section 3.12.2, \"Hangul Syllable Decomposition\" | int L = LBase + SIndex / NCount;",
+      "verbatim_excerpts": [
+        "#define SBase   0xAC00",
+        "#define LBase   0x1100",
+        "#define LCount  19",
+        "#define VCount  21",
+        "#define TCount  28",
+        "#define NCount  (VCount*TCount)",
+        "#define SCount  (LCount*NCount)",
+        "// See section 3.12.2, \"Hangul Syllable Decomposition\"",
+        "int L = LBase + SIndex / NCount;"
+      ]
+    },
+    {
+      "source_id": "src-3",
+      "title": "Local probe: Python 3.13.18 unicodedata (UCD 15.1.0), all 11,172 syllables",
+      "canonical_url": "probe_output.txt",
+      "doi": null,
+      "authority_tier": 1,
+      "data_period": "2026",
+      "published_date": "2026-12-09",
+      "retrieved_utc": "2026-12-09T19:20:00Z",
+      "trace_completeness": "full",
+      "verbatim_excerpt": "python 3.13.18 unidata_version 15.1.0 | syllables 11172 hex_last 0xd7a3 NFD mismatches 0 | compat->choseong count 19 | NFD len 8 NFC roundtrip True",
+      "verbatim_excerpts": [
+        "python 3.13.18 unidata_version 15.1.0",
+        "syllables 11172 hex_last 0xd7a3 NFD mismatches 0",
+        "compat->choseong count 19",
+        "NFD len 8 NFC roundtrip True"
+      ],
+      "generator": "probe_unicode.py"
+    }
+  ]
+}

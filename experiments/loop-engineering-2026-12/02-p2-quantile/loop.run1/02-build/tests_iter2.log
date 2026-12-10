@@ -1,0 +1,17 @@
+test_ac1_initialization_after_five (test_p2.TestP2.test_ac1_initialization_after_five) ... ok
+test_ac2_extremes_are_min_and_max (test_p2.TestP2.test_ac2_extremes_are_min_and_max) ... ok
+test_ac3_ac4_ac7_differential_vs_src2_reference (test_p2.TestP2.test_ac3_ac4_ac7_differential_vs_src2_reference) ... ok
+test_ac4_desired_positions_not_accumulated (test_p2.TestP2.test_ac4_desired_positions_not_accumulated) ... ok
+test_ac5_small_n_exact_with_half_even_rounding (test_p2.TestP2.test_ac5_small_n_exact_with_half_even_rounding) ... ok
+test_ac6_marker_invariants (test_p2.TestP2.test_ac6_marker_invariants) ... ok
+test_ac8_accuracy_uniform_100k (test_p2.TestP2.test_ac8_accuracy_uniform_100k) ... ok
+test_d1_extend_equals_repeated_add (test_p2.TestP2.test_d1_extend_equals_repeated_add) ... ok
+test_d1_int_observations_accepted (test_p2.TestP2.test_d1_int_observations_accepted) ... ok
+test_d1_multiquantile_equals_independent_estimators (test_p2.TestP2.test_d1_multiquantile_equals_independent_estimators) ... ok
+test_d2_invalid_inputs (test_p2.TestP2.test_d2_invalid_inputs) ... ok
+test_d4_constant_size_state (test_p2.TestP2.test_d4_constant_size_state) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.373s
+
+OK

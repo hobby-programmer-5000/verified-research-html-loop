@@ -1,0 +1,96 @@
+"""Token bucket rate limiter.
+
+Spec: loop/01-research/spec.md. A bucket starts full (AC-1), refills linearly up
+to `burst` (AC-2), and grants a request only when enough tokens are present
+(AC-3); refusals change no state, as in golang.org/x/time/rate (ledger src-1).
+Unlike src-1, the last-update time never moves backwards (D-3).
+"""
+from __future__ import annotations
+
+import math
+import threading
+import time
+from numbers import Real
+from typing import Callable, Hashable
+
+
+def _positive(name: str, value: object) -> float:
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise TypeError(f"{name} must be a real number, got {type(value).__name__}")
+    value = float(value)
+    if not (math.isfinite(value) and value > 0):
+        raise ValueError(f"{name} must be finite and > 0, got {value!r}")
+    return value
+
+
+class TokenBucket:
+    """A single token bucket; safe to share between threads."""
+
+    __slots__ = ("rate", "burst", "_tokens", "_last", "_clock", "_lock")
+
+    def __init__(self, rate: float, burst: float, *, clock: Callable[[], float] = time.monotonic):
+        self.rate = _positive("rate", rate)
+        self.burst = _positive("burst", burst)
+        self._clock = clock
+        self._tokens = self.burst
+        self._last = clock()
+        self._lock = threading.Lock()
+
+    def _tokens_at(self, now: float) -> float:
+        if now <= self._last:
+            return self._tokens
+        return min(self.burst, self._tokens + (now - self._last) * self.rate)
+
+    def available(self, now: float | None = None) -> float:
+        with self._lock:
+            return self._tokens_at(self._clock() if now is None else now)
+
+    def try_acquire(self, n: float = 1, now: float | None = None) -> bool:
+        n = _positive("n", n)
+        with self._lock:
+            if now is None:
+                now = self._clock()
+            tokens = self._tokens_at(now)
+            if n <= self.burst and tokens >= n:
+                self._tokens = tokens - n
+                if now > self._last:
+                    self._last = now
+                return True
+            return False
+
+
+class KeyedLimiter:
+    """One token bucket per key (e.g. per client), created on first use."""
+
+    __slots__ = ("rate", "burst", "_clock", "_buckets", "_lock")
+
+    def __init__(self, rate: float, burst: float, *, clock: Callable[[], float] = time.monotonic):
+        self.rate = _positive("rate", rate)
+        self.burst = _positive("burst", burst)
+        self._clock = clock
+        self._buckets: dict[Hashable, TokenBucket] = {}
+        self._lock = threading.Lock()
+
+    def __len__(self) -> int:
+        return len(self._buckets)
+
+    def try_acquire(self, key: Hashable, n: float = 1, now: float | None = None) -> bool:
+        n = _positive("n", n)
+        if now is None:
+            now = self._clock()
+        with self._lock:
+            bucket = self._buckets.get(key)
+            if bucket is None:
+                bucket = TokenBucket(self.rate, self.burst, clock=lambda: now)
+                self._buckets[key] = bucket
+        return bucket.try_acquire(n, now=now)
+
+    def evict_idle(self, now: float | None = None) -> int:
+        """Drop buckets that are full at `now`; such a bucket is identical to a fresh one (D-5)."""
+        if now is None:
+            now = self._clock()
+        with self._lock:
+            idle = [k for k, b in self._buckets.items() if b.available(now) >= self.burst]
+            for k in idle:
+                del self._buckets[k]
+        return len(idle)

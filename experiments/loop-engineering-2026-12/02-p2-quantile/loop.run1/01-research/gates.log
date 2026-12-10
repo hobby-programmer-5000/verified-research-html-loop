@@ -1,0 +1,20 @@
+## iter1
+[PASS] Grounded 4 URL(s) and 1 DOI(s) against 5 ledger record(s) (0 warning(s)).
+A_exit=0
+[PASS] brief.html (html): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] spec.md (md): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] evidence_ledger.json (json): 0 table(s), math, citations & hygiene verified (0 warning(s)).
+B_exit=0
+[PASS] brief.html: Static security, 0 SVG(s), WCAG AAA, min WCAG ratio 11.28:1, links & hygiene verified (0 warning(s)).
+C_exit=0
+## iter1 Gate D: 3 defects (src-1 excerpt lacked five-marker sentence; src-2 excerpt lacked parabolic formula; src-3 excerpt lacked p=0.75/0.9/0.999 tolerance lines). Fixed in ledger; brief text unchanged.
+## iter2
+[PASS] Grounded 4 URL(s) and 1 DOI(s) against 5 ledger record(s) (0 warning(s)).
+A_exit=0
+[PASS] brief.html (html): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] spec.md (md): 1 table(s), math, citations & hygiene verified (0 warning(s)).
+[PASS] evidence_ledger.json (json): 0 table(s), math, citations & hygiene verified (0 warning(s)).
+B_exit=0
+[PASS] brief.html: Static security, 0 SVG(s), WCAG AAA, min WCAG ratio 11.28:1, links & hygiene verified (0 warning(s)).
+C_exit=0
+Gate D iter2: all 9 brief claims ENTAILED by ledger excerpts or probe output except claims citing src-4 (metadata only, used for paper identity only); 0 CONTRADICTED.

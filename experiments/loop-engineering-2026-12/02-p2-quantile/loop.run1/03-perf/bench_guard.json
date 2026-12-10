@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "failures": [],
+  "warnings": [],
+  "cgroup": {
+    "host_cpus": 4,
+    "cgroup_v2_quota_cpus": null,
+    "env_threads": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null
+    },
+    "warnings": []
+  },
+  "before": {
+    "cmd": "python3 -B bench/bench.py --impl bench/baseline_p2.py",
+    "warmup_iters": 1,
+    "runs": 7,
+    "median_ms": 2543.4751,
+    "p95_ms": 2730.3547,
+    "iqr_ms": 118.0354,
+    "rel_iqr_pct": 4.64,
+    "ci95_ms": [
+      2514.6739,
+      2697.1039
+    ],
+    "min_ms": 2487.4662,
+    "max_ms": 2744.6051,
+    "deterministic_output": true,
+    "output_sha256": "00b63b0985e15108ee8d5df14b40ff6c278e4fb23ca14bce11aca40c302bc6fe",
+    "output_sample": "2b83842c7cc8629b2d4d05ebfa61e423e9bb9d4eee81279b0693933aa1e01638",
+    "warnings": []
+  },
+  "after": {
+    "cmd": "python3 -B bench/bench.py --impl src/p2.py",
+    "warmup_iters": 1,
+    "runs": 7,
+    "median_ms": 1593.0802,
+    "p95_ms": 1621.8924,
+    "iqr_ms": 37.122,
+    "rel_iqr_pct": 2.33,
+    "ci95_ms": [
+      1563.9395,
+      1613.9575
+    ],
+    "min_ms": 1530.0111,
+    "max_ms": 1625.2931,
+    "deterministic_output": true,
+    "output_sha256": "00b63b0985e15108ee8d5df14b40ff6c278e4fb23ca14bce11aca40c302bc6fe",
+    "output_sample": "2b83842c7cc8629b2d4d05ebfa61e423e9bb9d4eee81279b0693933aa1e01638",
+    "warnings": []
+  },
+  "parity": {
+    "ok": true,
+    "detail": "exact_sha256_match"
+  },
+  "comparison": {
+    "speedup_x": 1.5966,
+    "latency_reduction_pct": 37.37
+  }
+}

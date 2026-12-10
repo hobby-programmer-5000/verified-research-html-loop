@@ -1,0 +1,184 @@
+## static gates
+[PASS] Checked 3 file(s) across 2 target(s) with 0 errors.
+static_gates_exit=0
+
+## unittest
+test_ac1_initialization_after_five (test_p2.TestP2.test_ac1_initialization_after_five) ... ok
+test_ac2_extremes_are_min_and_max (test_p2.TestP2.test_ac2_extremes_are_min_and_max) ... ok
+test_ac3_ac4_ac7_differential_vs_src2_reference (test_p2.TestP2.test_ac3_ac4_ac7_differential_vs_src2_reference) ... ok
+test_ac4_desired_positions_not_accumulated (test_p2.TestP2.test_ac4_desired_positions_not_accumulated) ... ok
+test_ac5_small_n_exact_with_half_even_rounding (test_p2.TestP2.test_ac5_small_n_exact_with_half_even_rounding) ... ok
+test_ac6_marker_invariants (test_p2.TestP2.test_ac6_marker_invariants) ... ok
+test_ac8_accuracy_on_boost_test_stream (test_p2.TestP2.test_ac8_accuracy_on_boost_test_stream) ... ok
+test_d1_extend_equals_repeated_add (test_p2.TestP2.test_d1_extend_equals_repeated_add) ... ok
+test_d1_int_observations_accepted (test_p2.TestP2.test_d1_int_observations_accepted) ... ok
+test_d1_multiquantile_equals_independent_estimators (test_p2.TestP2.test_d1_multiquantile_equals_independent_estimators) ... ok
+test_d2_invalid_inputs (test_p2.TestP2.test_d2_invalid_inputs) ... ok
+test_d3_extend_equals_add_bitwise (test_p2.TestP2.test_d3_extend_equals_add_bitwise) ... ok
+test_d3_signed_zero_follows_src2_max_branch (test_p2.TestP2.test_d3_signed_zero_follows_src2_max_branch) ... ok
+test_d4_constant_size_state (test_p2.TestP2.test_d4_constant_size_state) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.902s
+
+OK
+unittest_exit=0
+
+## edge probe
+1. add() steps compared 92148, mismatches 0
+2. extend() fast-path configurations compared 2000, mismatches 0
+3. generic-path cases compared 30 (ints, bool, str, nan, inf; list/tuple/iterator), mismatches 0
+edge_probe_exit=0
+
+## loop_guard record
+{
+  "iteration": 3,
+  "passed": [
+    "test_ac1_initialization_after_five",
+    "test_ac2_extremes_are_min_and_max",
+    "test_ac3_ac4_ac7_differential_vs_src2_reference",
+    "test_ac4_desired_positions_not_accumulated",
+    "test_ac5_small_n_exact_with_half_even_rounding",
+    "test_ac6_marker_invariants",
+    "test_ac8_accuracy_on_boost_test_stream",
+    "test_d1_extend_equals_repeated_add",
+    "test_d1_int_observations_accepted",
+    "test_d1_multiquantile_equals_independent_estimators",
+    "test_d2_invalid_inputs",
+    "test_d3_extend_equals_add_bitwise",
+    "test_d3_signed_zero_follows_src2_max_branch",
+    "test_d4_constant_size_state"
+  ],
+  "failed": [],
+  "holdout_passed": [],
+  "holdout_failed": [],
+  "visible_pass_rate": 1.0,
+  "holdout_pass_rate": null,
+  "behavioral_signature": "fa58f58e28fa",
+  "error_signature": "4c9db6ee293aa9d8",
+  "diff_fingerprint": "9bd314dd481acdae",
+  "diff_files": null,
+  "diff_loc": null,
+  "regressions": [],
+  "tampered_tests": [],
+  "warnings": [],
+  "decision": "VERIFIED_PASS",
+  "exit_code": 0,
+  "max_iterations": 5,
+  "next_action": "All recorded checks passed with zero regressions. Ready for clean-room audit & handoff."
+}
+loop_guard_record_exit=0
+
+## mutant smoke
+{"status": "PASS", "mutants_tested": 105, "mutants_killed": 96, "mutants_timed_out": 0, "mutants_declared_equivalent": 0, "kill_rate_pct": 91.4, "warnings": ["survivor id(s) [3, 4, 6, 53, 100, 101, 102, 103, 104]: inspect source_line; add a test, or declare with --equivalent ID=REASON only if no input can tell the mutant apart."]}
+  #0 line 25 cmp Eq->NotEq: KILLED
+  #1 line 25 binop Sub->Add: KILLED
+  #2 line 42 bool False->True: KILLED
+  #3 line 44 cmp NotEq->Eq: SURVIVED  [if type(x) is not float or x - x != 0.0:]
+  #4 line 44 binop Sub->Add: SURVIVED  [if type(x) is not float or x - x != 0.0:]
+  #5 line 45 bool False->True: KILLED
+  #6 line 46 bool True->False: SURVIVED  [return True]
+  #7 line 59 cmp GtE->Gt: KILLED
+  #8 line 75 cmp Lt->LtE: KILLED
+  #9 line 77 binop Add->Sub: KILLED
+  #10 line 78 cmp Eq->NotEq: KILLED
+  #11 line 82 cmp Lt->LtE: KILLED
+  #12 line 85 cmp Lt->LtE: KILLED
+  #13 line 87 cmp Lt->LtE: KILLED
+  #14 line 89 cmp Lt->LtE: KILLED
+  #15 line 91 cmp Lt->LtE: KILLED
+  #16 line 96 cmp Lt->LtE: KILLED
+  #17 line 98 cmp Lt->LtE: KILLED
+  #18 line 100 cmp Lt->LtE: KILLED
+  #19 line 104 binop Add->Sub: KILLED
+  #20 line 108 binop Sub->Add: KILLED
+  #21 line 109 cmp GtE->Gt: KILLED
+  #22 line 110 binop Add->Sub: KILLED
+  #23 line 111 cmp LtE->Lt: KILLED
+  #24 line 111 binop Sub->Add: KILLED
+  #25 line 114 cmp LtE->Lt: KILLED
+  #26 line 115 cmp GtE->Gt: KILLED
+  #27 line 115 binop Sub->Add: KILLED
+  #28 line 115 binop Sub->Add: KILLED
+  #29 line 120 binop Sub->Add: KILLED
+  #30 line 120 binop Add->Sub: KILLED
+  #31 line 121 binop Sub->Add: KILLED
+  #32 line 121 binop Add->Sub: KILLED
+  #33 line 122 binop Add->Sub: KILLED
+  #34 line 122 binop Sub->Add: KILLED
+  #35 line 123 binop Add->Sub: KILLED
+  #36 line 123 binop Add->Sub: KILLED
+  #37 line 123 binop Sub->Add: KILLED
+  #38 line 123 binop Sub->Add: KILLED
+  #39 line 123 binop Sub->Add: KILLED
+  #40 line 124 binop Sub->Add: KILLED
+  #41 line 124 binop Sub->Add: KILLED
+  #42 line 124 binop Sub->Add: KILLED
+  #43 line 124 binop Sub->Add: KILLED
+  #44 line 127 cmp Eq->NotEq: KILLED
+  #45 line 128 binop Add->Sub: KILLED
+  #46 line 128 binop Sub->Add: KILLED
+  #47 line 128 binop Sub->Add: KILLED
+  #48 line 130 binop Add->Sub: KILLED
+  #49 line 130 binop Sub->Add: KILLED
+  #50 line 130 binop Sub->Add: KILLED
+  #51 line 131 binop Add->Sub: KILLED
+  #52 line 132 binop Add->Sub: KILLED
+  #53 line 145 cmp Lt->LtE: SURVIVED  [while self._count < 5 and start < len(xs):]
+  #54 line 145 cmp Lt->LtE: KILLED
+  #55 line 148 cmp Eq->NotEq: KILLED
+  #56 line 151 binop Add->Sub: KILLED
+  #57 line 156 cmp Lt->LtE: KILLED
+  #58 line 161 cmp Lt->LtE: KILLED
+  #59 line 165 cmp Lt->LtE: KILLED
+  #60 line 168 cmp Lt->LtE: KILLED
+  #61 line 170 cmp Lt->LtE: KILLED
+  #62 line 175 binop Sub->Add: KILLED
+  #63 line 176 binop Sub->Add: KILLED
+  #64 line 177 binop Sub->Add: KILLED
+  #65 line 185 cmp GtE->Gt: KILLED
+  #66 line 186 binop Add->Sub: KILLED
+  #67 line 187 cmp LtE->Lt: KILLED
+  #68 line 187 binop Sub->Add: KILLED
+  #69 line 190 cmp LtE->Lt: KILLED
+  #70 line 191 cmp GtE->Gt: KILLED
+  #71 line 191 binop Sub->Add: KILLED
+  #72 line 191 binop Sub->Add: KILLED
+  #73 line 196 binop Sub->Add: KILLED
+  #74 line 196 binop Add->Sub: KILLED
+  #75 line 197 binop Sub->Add: KILLED
+  #76 line 197 binop Add->Sub: KILLED
+  #77 line 198 binop Add->Sub: KILLED
+  #78 line 198 binop Sub->Add: KILLED
+  #79 line 199 binop Add->Sub: KILLED
+  #80 line 199 binop Add->Sub: KILLED
+  #81 line 199 binop Sub->Add: KILLED
+  #82 line 199 binop Sub->Add: KILLED
+  #83 line 199 binop Sub->Add: KILLED
+  #84 line 200 binop Sub->Add: KILLED
+  #85 line 200 binop Sub->Add: KILLED
+  #86 line 200 binop Sub->Add: KILLED
+  #87 line 200 binop Sub->Add: KILLED
+  #88 line 203 cmp Eq->NotEq: KILLED
+  #89 line 204 binop Add->Sub: KILLED
+  #90 line 204 binop Sub->Add: KILLED
+  #91 line 204 binop Sub->Add: KILLED
+  #92 line 206 binop Add->Sub: KILLED
+  #93 line 206 binop Sub->Add: KILLED
+  #94 line 206 binop Sub->Add: KILLED
+  #95 line 207 binop Add->Sub: KILLED
+  #96 line 212 cmp Eq->NotEq: KILLED
+  #97 line 214 cmp LtE->Lt: KILLED
+  #98 line 215 binop Sub->Add: KILLED
+  #99 line 233 cmp NotEq->Eq: KILLED
+  #100 line 255 cmp Eq->NotEq: SURVIVED  [if len(adds) == 2:  # the common p95 + p99 case, without the inner loop]
+  #101 line 258 cmp NotEq->Eq: SURVIVED  [if type(x) is not float or x - x != 0.0:]
+  #102 line 258 binop Sub->Add: SURVIVED  [if type(x) is not float or x - x != 0.0:]
+  #103 line 264 cmp NotEq->Eq: SURVIVED  [if type(x) is not float or x - x != 0.0:]
+  #104 line 264 binop Sub->Add: SURVIVED  [if type(x) is not float or x - x != 0.0:]
+mutant_smoke_exit=0
+
+## leak scan
+[SCAN] files=1 | findings=0 (HIGH=0, MEDIUM=0)
+leak_scan_exit=0
+
