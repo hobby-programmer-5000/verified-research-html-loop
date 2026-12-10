@@ -237,3 +237,26 @@ Done = 세 실험 `loop_state.py status`가 COMPLETE(research·build·perf 모�
   - src는 바꾸지 않았다. 두 번째 검토에서 재현한 변이 7개가 모두 잡힌다.
 - 반복 3 이후에는 clean-room 검토를 하지 않았다. loop_guard 반복 횟수가 누적되는 문제(10 > 5)는 도구 쪽 문제로 남겼다.
 - 다음: 사용자에게 커밋 범위를 묻는다. 커밋·푸시는 지시가 있을 때만 한다.
+
+### 커밋 (2026-12-11, 사용자 지시 "커밋해줘")
+- `b8dca11`, 브랜치 `claude/three-repos-skill-build-sjgsjj`, 푸시하지 않았다.
+- 범위: 실험 1·3 전체(같은 파일에 섞인 run 3 산출물 포함), tools의 run 3·run 4 스크립트, ab_interleaved/race_probe_keyed2, 검토서 3개, `.gitignore`.
+- 커밋하지 않은 것: 실험 2, 저장소 루트의 SKILL.md·scripts·tests·.claude, sources 관련 tools(fetch_sources.py, sources_manifest.json, apply_c3_pins.py, c3_pinned_urls.json), run_exp2_build_run3_local.sh.
+- 이 메모 갱신 자체는 커밋 뒤에 쓴 것이라 커밋되지 않았다.
+
+### 스킬 개선 반영 (2026-12-11 06:10 KST, 사용자 지시 "스킬 개선에 반영", 미커밋)
+- **sandbox-build-verify-loop**
+  - `mutant_smoke.py --extended-operators`: 정수 상수 ±1 변이와 `not` 제거 변이를 추가했다. 결과에 `operators`, `mutation_sites_total`, `mutation_sites_pool`이 나온다.
+  - `loop_guard.py new-run --reason`: 반복 횟수를 run마다 다시 센다. 테스트 잠금과 이미 통과한 검사는 그대로 유지한다. 상한을 넘긴 기록은 통과해도 경고를 낸다.
+  - 테스트 18개 OK, SKILL.md에 기재했다.
+- **perf-debug-engineering**
+  - `bench_guard.py --interleave --min-speedup-ci X`: A/B를 교차로 실행하고, 짝지은 bootstrap으로 구한 속도 향상 CI 하한을 게이트로 쓴다.
+  - 테스트 7개 OK, SKILL.md에 기재했다.
+- **loop-engineering** (v1.1.0)
+  - `scripts/regate.py`: 3단계 재게이트. 확장 변이로 모든 후보 자리를 시험하고, 선언하지 않은 생존 변이나 시간 초과가 있으면 FAIL이다.
+  - `scripts/run_detached.py`: start/wait/status, DONE 파일, before/after 명령.
+  - SKILL.md에 clean-room 절차, 새 run 시작 절차, 장기 실행 안내를 추가했다.
+- **시험 결과**
+  - 3회차 이전 테스트에서 확장 변이가 clean-room이 찾은 빈틈 7개 중 4개(M1·M2·K1·T3)를 자동으로 잡았다.
+  - 최종 상태 regate: 실험 3은 PASS(35/35, 등가 3개). 실험 1은 FAIL이다. #31 `offset=0→-1`(L83)과 #38 `pos=0→-1`(L106)이 살아남았고, #41·#49는 시간 초과다. 등가인지 테스트 빈틈인지는 아직 판정하지 않았다. 원장 back-edge를 다 써서, 고치려면 새 run이 필요하다.
+- **사본과 설치본**: 리포 사본(.claude/skills/...)과 `~/.claude/skills`를 같은 내용으로 맞췄다. 설치본 백업은 스크래치의 `installed_backup_2026-12-11/`에 있다. 세 리포 모두 커밋하지 않았다.
