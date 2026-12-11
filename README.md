@@ -85,7 +85,7 @@ verified-research-html-loop/
 | Role | Contributor | Scope |
 | :--- | :--- | :--- |
 | **Project Owner & Research Loop Architect** | `@hobby-programmer-5000` | Loop design, domain & model-agnostic policy, verification standards, final sign-off |
-| **AI Co-Author & Verification Gate Engineer** | **Gemini** (`@gemini-code-assist-user`) | `SKILL.md` v2 specification, HTML/WCAG 2.2/SVG 2/math/slop/ledger scripts, reference packs, test suite & docs |
+| **AI Co-Author & Verification Gate Engineer** | **Gemini** (`@gemini-code-assist-user`) | `SKILL.md` v1–v2.2, 2026 literature pack, Gate A1–A5 provenance, `verify_html_gates.py` (WCAG 2.2, CSS4, APCA, CSP3, SVG 2 CTM), `verify_report_gates.py` (Decimal tables, multilingual slop, DOCX/PDF), `verify_evidence_ledger.py` (provenance, `--check-live`), `browser_bbox_probe.py`, references, tests, CI & install guide |
 | **AI Co-Author & Loop Engineering Implementer** | **Claude** (`@claude`) | `.claude/skills` copies + sync CI, `loop-engineering` orchestrator (`loop_state.py`, `regate.py`, `run_detached.py`), `--check-excerpts`, the `experiments/loop-engineering-2026-12` runs and fixes |
 
 ## License
