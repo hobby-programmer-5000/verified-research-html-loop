@@ -58,6 +58,7 @@ Run **fast deterministic Python gates first** (reporting ALL defects in one pass
    ```
    - Verifies 100% of report URLs/DOIs (across HTML, Markdown, JSON, native DOCX, and optional PDF) come from retrieved records, flags recency laundering (`published_date - data_period >= 2y`), and verifies Tier-1 conflicts are explicitly disclosed.
    - Add `--check-live` when network access is permitted to run cached live HTTP checks, Wayback Machine CDX `link_rot` vs hallucination classification on `404`/`410`, and Crossref DOI verification.
+     A `401`/`403`/`429` is `live_url_bot_blocked` (the site refused the client; existence unverified), retried on `raw.githubusercontent.com` for github.com blob links (`live_url_bot_blocked_raw_ok` when the raw copy loads). A `404`/`410` whose Wayback lookup cannot be reached is `live_url_dead_wayback_unverified` (warning, re-check later), not a hallucination error. An https URL that redirects to plain http gets `live_url_https_downgrade`.
 
 2. **Gate B: Format, Decimal Arithmetic & Multilingual Slop/Epistemic Audit:**
    ```bash

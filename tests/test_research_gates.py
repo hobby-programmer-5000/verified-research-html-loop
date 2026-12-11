@@ -395,6 +395,74 @@ Observers note adoption is dramatically transforming everything.
             self.assertEqual(len(calls), first_count)
             self.assertEqual(r2["exit_code"], 1)
 
+    def test_live_check_bot_block_raw_fallback_downgrade_and_wayback_unverified(self) -> None:
+        # A-2: a site-side 403 is "bot_blocked" (with a raw.githubusercontent.com retry for github blob links),
+        # an https->http redirect is warned about, and a 404 whose Wayback lookup times out is UNVERIFIED (warning),
+        # not "hallucinated" (error).
+        blob = "https://github.com/o/r/blob/abc123/src/x.c"
+        blocked = "https://github.com/o/r/blob/main/gone.c"
+
+        def fake_fetch(url: str, method: str, timeout: float, headers: dict[str, str]) -> tuple[int, str, bytes]:
+            if url in (blob, blocked):
+                return 403, url, b""
+            if url == "https://raw.githubusercontent.com/o/r/abc123/src/x.c":
+                return 200, url, b"int x;"
+            if url == "https://raw.githubusercontent.com/o/r/main/gone.c":
+                return 404, url, b""
+            if url == "https://www.example.org/public/18.0.0/ucd":
+                return 200, "http://www.example.org/public/18.0.0/ucd/", b""
+            if url == "https://example.org/dead":
+                return 404, url, b""
+            return 0, url, b""  # web.archive.org CDX times out
+
+        with tempfile.TemporaryDirectory() as td:
+            urls = [blob, blocked, "https://www.example.org/public/18.0.0/ucd", "https://example.org/dead"]
+            lp = pathlib.Path(td) / "ledger.json"
+            rp = pathlib.Path(td) / "rep.md"
+            lp.write_text(json.dumps({"sources": [{"source_id": f"s{i}", "canonical_url": u} for i, u in enumerate(urls)]}),
+                          encoding="utf-8")
+            rp.write_text(" ".join(urls) + "\n", encoding="utf-8")
+            r = vel.verify_ledger(lp, [rp], check_live=True, http_fetcher=fake_fetch)
+            self.assertEqual(r["errors"], [], r["errors"])
+            self.assertEqual(r["exit_code"], 0)
+            wg = [w["gate"] for w in r["warnings"]]
+            self.assertIn("live_url_bot_blocked_raw_ok", wg)
+            self.assertIn("live_url_bot_blocked", wg)
+            self.assertIn("live_url_https_downgrade", wg)
+            self.assertIn("live_url_dead_wayback_unverified", wg)
+            self.assertNotIn("live_url_http_error", wg)
+
+        # Wayback answered with no capture: still an error, as before.
+        def fake_fetch2(url: str, method: str, timeout: float, headers: dict[str, str]) -> tuple[int, str, bytes]:
+            if "web.archive.org/cdx" in url:
+                return 200, url, json.dumps([["timestamp", "statuscode"]]).encode()
+            return 404, url, b""
+
+        res = vel._live_check_url("https://example.org/nope", timeout=1, check_wayback=True, cache={}, fetcher=fake_fetch2)
+        self.assertEqual(res["classification"], "likely_hallucinated_url")
+
+    def test_live_check_requests_the_url_as_written_with_its_trailing_slash(self) -> None:
+        # Matching ignores a trailing slash, but the live request must keep it: unicode.org answers the slash-less
+        # form with a redirect to plain http, which A-2 now (correctly) warns about as a downgrade.
+        url = "https://www.example.org/core-spec/chapter-3/"
+        requested: list[str] = []
+
+        def fake_fetch(u: str, method: str, timeout: float, headers: dict[str, str]) -> tuple[int, str, bytes]:
+            requested.append(u)
+            if u == url:
+                return 200, u, b""
+            return 200, "http://www.example.org/core-spec/chapter-3/", b""  # slash-less form downgrades
+
+        with tempfile.TemporaryDirectory() as td:
+            lp = pathlib.Path(td) / "ledger.json"
+            rp = pathlib.Path(td) / "rep.html"
+            lp.write_text(json.dumps({"sources": [{"source_id": "s1", "canonical_url": url}]}), encoding="utf-8")
+            rp.write_text(f'<a href="{url}">{url}</a>\n', encoding="utf-8")
+            r = vel.verify_ledger(lp, [rp], check_live=True, http_fetcher=fake_fetch)
+            self.assertEqual(r["errors"], [], r["errors"])
+            self.assertEqual([w["gate"] for w in r["warnings"]], [], r["warnings"])
+            self.assertIn(url, requested)
+
     def test_v22_regressions_svg_pct_nested_var_css_strings_and_grad(self) -> None:
         # Angle grad support (100grad == 90deg)
         self.assertIsNotNone(vhg.parse_css_color("oklch(0.3 0.05 100grad)"))

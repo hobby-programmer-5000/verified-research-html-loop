@@ -199,6 +199,16 @@ def _default_http_fetch(url: str, method: str, timeout: float, headers: dict[str
         return 0, url, b""
 
 
+BOT_BLOCK_STATUSES = frozenset({401, 403, 429})
+_GITHUB_BLOB_RX = re.compile(r"^https://github\.com/([^/]+)/([^/]+)/blob/(.+)$")
+
+
+def _github_raw_url(url: str) -> str | None:
+    """github.com/<owner>/<repo>/blob/<ref>/<path> -> raw.githubusercontent.com/<owner>/<repo>/<ref>/<path>."""
+    m = _GITHUB_BLOB_RX.match(url.split("#", 1)[0])
+    return f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}/{m.group(3)}" if m else None
+
+
 def _live_check_url(
     url: str,
     *,
@@ -218,10 +228,24 @@ def _live_check_url(
         status, final_url, _ = fetcher(url, "GET", timeout, g_headers)
 
     result: dict[str, Any] = {"url": url, "http_status": status, "final_url": final_url, "classification": "ok"}
+    # A redirect from https to plain http is worth a warning even when the page loads.
+    if url.lower().startswith("https://") and str(final_url).lower().startswith("http://"):
+        result["downgraded_to_http"] = True
     if 200 <= status < 400:
         result["classification"] = "ok"
+    elif status in BOT_BLOCK_STATUSES:
+        # The site refused an automated client; that says nothing about whether the page exists.
+        result["classification"] = "bot_blocked"
+        raw = _github_raw_url(url)
+        if raw:
+            r_status, _, _ = fetcher(raw, "GET", timeout, {**headers, "Range": "bytes=0-1023"})
+            result["raw_fallback_url"] = raw
+            result["raw_fallback_status"] = r_status
+            if 200 <= r_status < 400:
+                result["classification"] = "ok_via_raw"
     elif status in {404, 410}:
         archived = False
+        wayback_answered = False
         if check_wayback:
             cdx_url = (
                 "https://web.archive.org/cdx/search/cdx?url="
@@ -232,12 +256,21 @@ def _live_check_url(
             if c_status == 200 and c_body:
                 try:
                     rows = json.loads(c_body.decode("utf-8", errors="replace"))
-                    if isinstance(rows, list) and len(rows) >= 2:
-                        archived = True
-                        result["wayback_timestamp"] = rows[1][0]
+                    if isinstance(rows, list):
+                        wayback_answered = True
+                        if len(rows) >= 2:
+                            archived = True
+                            result["wayback_timestamp"] = rows[1][0]
                 except Exception:
                     pass
-        result["classification"] = "link_rot" if archived else "likely_hallucinated_url"
+            result["wayback_status"] = c_status
+        if archived:
+            result["classification"] = "link_rot"
+        elif check_wayback and not wayback_answered:
+            # Wayback timed out or failed: the URL may or may not have existed. Unverified, not "hallucinated".
+            result["classification"] = "dead_wayback_unverified"
+        else:
+            result["classification"] = "likely_hallucinated_url"
     elif status == 0:
         result["classification"] = "unreachable"
     else:
@@ -298,6 +331,9 @@ def verify_ledger(
     skipped_tools: set[str] = set()
 
     ledger_urls: set[str] = set()
+    # Normalized URL -> URL as written in the ledger: matching ignores a trailing slash, but the live check must
+    # request the exact URL (some servers redirect the slash-less form, e.g. https -> http).
+    ledger_url_as_written: dict[str, str] = {}
     ledger_dois: set[str] = set()
     excerpt_summary = {"enabled": check_excerpts, "records_checked": 0, "excerpts_checked": 0, "excerpts_not_found": 0}
     conflict_groups: dict[str, list[str]] = {}
@@ -314,6 +350,7 @@ def verify_ledger(
         if url:
             u_norm = _norm_url(str(url))
             ledger_urls.add(u_norm)
+            ledger_url_as_written.setdefault(u_norm, str(url).strip())
             if any(rd in u_norm.lower() for rd in REDIRECT_DOMAINS):
                 errors.append(
                     {
@@ -325,6 +362,7 @@ def verify_ledger(
         if resolved:
             r_norm = _norm_url(str(resolved))
             ledger_urls.add(r_norm)
+            ledger_url_as_written.setdefault(r_norm, str(resolved).strip())
             if any(rd in r_norm.lower() for rd in REDIRECT_DOMAINS):
                 errors.append(
                     {
@@ -517,7 +555,7 @@ def verify_ledger(
         for u in sorted(cited_urls):
             if u.startswith("https://doi.org/"):
                 continue
-            res_u = _live_check_url(u, timeout=live_timeout, check_wayback=check_wayback, cache=cache, fetcher=fetcher)
+            res_u = _live_check_url(ledger_url_as_written.get(u, u), timeout=live_timeout, check_wayback=check_wayback, cache=cache, fetcher=fetcher)
             live_summary["urls_checked"] += 1
             cls = res_u["classification"]
             if cls == "likely_hallucinated_url":
@@ -536,12 +574,49 @@ def verify_ledger(
                         "message": f"Live URL returned HTTP {res_u['http_status']} but Wayback archive exists ({res_u.get('wayback_timestamp')}): {u[:100]}",
                     }
                 )
+            elif cls == "dead_wayback_unverified":
+                warnings.append(
+                    {
+                        "category": "grounding",
+                        "gate": "live_url_dead_wayback_unverified",
+                        "message": f"Live URL returned HTTP {res_u['http_status']} and Wayback could not be reached "
+                                   f"(status={res_u.get('wayback_status')}): existence UNVERIFIED, re-check later: {u[:100]}",
+                    }
+                )
+            elif cls == "bot_blocked":
+                warnings.append(
+                    {
+                        "category": "grounding",
+                        "gate": "live_url_bot_blocked",
+                        "message": f"Site refused the automated check (HTTP {res_u['http_status']})"
+                                   + (f"; raw copy also failed (status={res_u.get('raw_fallback_status')})" if res_u.get("raw_fallback_url") else "")
+                                   + f": existence UNVERIFIED, not evidence of a dead link: {u[:100]}",
+                    }
+                )
+            elif cls == "ok_via_raw":
+                warnings.append(
+                    {
+                        "category": "grounding",
+                        "gate": "live_url_bot_blocked_raw_ok",
+                        "message": f"github.com blocked the page (HTTP {res_u['http_status']}) but the raw copy loads "
+                                   f"({res_u.get('raw_fallback_url', '')[:100]}): {u[:100]}",
+                    }
+                )
             elif cls in {"unreachable", "http_error"}:
                 warnings.append(
                     {
                         "category": "grounding",
                         "gate": f"live_url_{cls}",
                         "message": f"Live URL check returned status={res_u['http_status']}: {u[:100]}",
+                    }
+                )
+            if res_u.get("downgraded_to_http"):
+                warnings.append(
+                    {
+                        "category": "grounding",
+                        "gate": "live_url_https_downgrade",
+                        "message": f"https URL redirected to plain http ({str(res_u.get('final_url'))[:100]}); "
+                                   f"cite a URL that stays on https: {u[:100]}",
                     }
                 )
         for d in sorted(cited_dois):
