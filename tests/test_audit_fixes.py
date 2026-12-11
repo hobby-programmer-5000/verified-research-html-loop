@@ -401,12 +401,14 @@ class TestBrowserProbe(_TmpDirCase):
         orig_wait, orig_js = bbp._wait_for_document, bbp.SVG_INSPECT_JS
         try:
             bbp._wait_for_document = lambda ws, url, deadline: "about:blank"  # type: ignore[assignment]
-            res = bbp.probe_html_svg_bbox(str(p), timeout=20)
+            # 60 s, not 20: this is the first test that starts a real Chrome, and a cold start on the GitHub
+            # Windows runner took over 20 s to open the CDP port (browser_cdp_timeout). A passing run is no slower.
+            res = bbp.probe_html_svg_bbox(str(p), timeout=60)
             self.assertEqual((res["status"], res["exit_code"]), ("ERROR", 5))
             self.assertEqual(res["errors"][0]["gate"], "browser_document_timeout")
             bbp._wait_for_document = orig_wait
             bbp.SVG_INSPECT_JS = "[]"  # a measurement that finds no SVG
-            res2 = bbp.probe_html_svg_bbox(str(p), timeout=20, expected_svgs=1)
+            res2 = bbp.probe_html_svg_bbox(str(p), timeout=60, expected_svgs=1)
             self.assertEqual(res2["status"], "FAIL")
             self.assertEqual([e["gate"] for e in res2["errors"]], ["browser_svg_count_mismatch"])
             self.assertEqual(res2["errors"][0]["line"], 1)
