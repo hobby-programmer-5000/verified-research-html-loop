@@ -1,11 +1,11 @@
 ---
 name: loop-engineering
-description: Orchestrate the three-stage Loop Engineering pipeline in fixed order: (1) verified-research-html-loop to ground facts and derive acceptance criteria, (2) sandbox-build-verify-loop to build against those criteria under bounded static/test/E2E gates, (3) perf-debug-engineering to profile and optimize with A/B proof — with explicit hand-off artifacts, a deterministic stage ledger, budgeted back-edges and a mandatory post-optimization regression re-gate. Use when one task spans research, build and performance (e.g. "research X, then build it and make it fast", "loop engineering", "루프 엔지니어링으로 진행해"). Do NOT use when only one stage applies; invoke that stage's skill directly.
+description: "Orchestrate the three-stage Loop Engineering pipeline in fixed order: (1) verified-research-html-loop to ground facts and derive acceptance criteria, (2) sandbox-build-verify-loop to build against those criteria under bounded static/test/E2E gates, (3) perf-debug-engineering to profile and optimize with A/B proof — with explicit hand-off artifacts, a deterministic stage ledger, budgeted back-edges and a mandatory post-optimization regression re-gate. Use when one task spans research, build and performance (e.g. \"research X, then build it and make it fast\", \"loop engineering\", \"루프 엔지니어링으로 진행해\"). Do NOT use when only one stage applies; invoke that stage's skill directly."
 license: MIT
-compatibility: Requires Python 3.10+ (stdlib only) and the three stage skills installed as Claude Code skills or plugins.
+compatibility: Requires Python 3.10+ (stdlib only) and the three stage skills installed as skills. scripts/regate.py looks for them next to this skill, then in ~/.config/opencode/skills and ~/.claude/skills (LOOP_SKILLS overrides), and needs a sandbox-build-verify-loop with mutant_smoke.py --extended-operators and loop_guard.py new-run.
 metadata:
   author: hobby-programmer-5000
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Loop Engineering (Orchestrator)
@@ -18,14 +18,14 @@ Run **Research → Build → Performance** as one bounded, evidence-gated pipeli
 | 2 | `build` | `sandbox-build-verify-loop` | 5 | Static gate exit `0`, full test suite green, `loop_guard.py` reports no exit `10`–`16` |
 | 3 | `perf` | `perf-debug-engineering` | 3–5 | `bench_guard.py` A/B with checksum parity **and** stage 2 gates re-run green on the optimized code |
 
-**Skill names:** installed as personal skills they are `verified-research-html-loop`, `sandbox-build-verify-loop`, `perf-debug-engineering`; installed from the `loop-engineering` plugin marketplace they are namespaced (`verified-research-html-loop:verified-research-html-loop`, and so on). If a stage skill is missing, stop and tell the user which one to install; do not imitate it from memory.
+**Skill names:** `verified-research-html-loop`, `sandbox-build-verify-loop` and `perf-debug-engineering`, each from its own repository. If a stage skill is missing, stop and tell the user which one to install; do not imitate it from memory.
 
 **Paths:** `scripts/` below is relative to this skill's folder (`${CLAUDE_SKILL_DIR}` in Claude Code). Never assume the working directory is the skill folder.
 
 | Script | Purpose |
 | :--- | :--- |
 | `scripts/loop_state.py` | Stage ledger: order, evidence, back-edge budget |
-| `scripts/regate.py` | Stage-3 regression re-gate in one command (Python projects): static gates, locked suite, edge probe, `loop_guard` record, mutant smoke on every site with extended operators, leak scan, cross-version suite |
+| `scripts/regate.py` | Stage-3 regression re-gate in one command (Python projects): static gates, locked suite, edge probe, `loop_guard` record, mutant smoke on every in-function mutation site with extended operators, leak scan, cross-version suite |
 | `scripts/run_detached.py` | Run a command longer than ~10 minutes detached, with a log and a DONE file, optional before/after commands (e.g. power plan) |
 
 ## Security & Untrusted-Input Boundary
@@ -90,7 +90,7 @@ Invoke the stage skill. Its Stage 1 "Lock Correctness Oracle" **reuses** the sta
   python -X utf8 -B "${CLAUDE_SKILL_DIR}/scripts/regate.py" --root . --source src/<module>.py \
     --edge-probe loop/03-perf/<probe>.py > loop/03-perf/regression.log 2>&1
   ```
-  It mutates every site, including integer constants ±1 and dropped `not`, and fails on any surviving mutant that is not declared with `--equivalent ID=REASON`. Mutant runs stop at the first failing test, so a mutant that makes searches hang is killed as soon as one test's watchdog fires; give long-running tests a watchdog shorter than `--mutant-timeout`. Write the equivalence proof in `loop/02-build/verification.md`.
+  It mutates every mutation site inside functions (every site if the file has no functions), including integer constants ±1 and dropped `not`, and fails on any surviving mutant that is not declared with `--equivalent ID=REASON`. Mutant runs stop at the first failing test, so a mutant that makes searches hang is killed as soon as one test's watchdog fires; give long-running tests a watchdog shorter than `--mutant-timeout`. Write the equivalence proof in `loop/02-build/verification.md`. Before any gate, `regate.py` checks that the installed stage scripts accept every flag it passes them; an older `sandbox-build-verify-loop` exits `2` with the missing flags and the change that added each.
 - Benchmarks and re-gates that take longer than ~10 minutes run under `run_detached.py` (`start`, then `wait` until it exits `0`). Before an A/B run, ask the user to close heavy apps, or to accept the noise; record which were open.
 - Finishing `perf` with a pass requires the regression log:
   ```bash
@@ -136,5 +136,5 @@ Deliver:
 - **One oracle across stages.** Stage 3 must use the stage-2 locked tests; weakening or replacing them to make an optimization pass is test tampering (`loop_guard.py` exit `13`).
 - **Inner caps stay in force.** The outer back-edge budget does not reset or extend any stage's own iteration cap.
 - **Do not paste stage outputs into chat.** Hand-offs live in `loop/`; the chat gets the summary and links.
-- **A 100 % kill rate is not coverage of the spec.** The basic mutation operators never produce off-by-one bounds or a changed default argument; `regate.py` turns on the extended operators. A clean-room review still found gaps that no operator generates (a shifted range start), so keep the review for results that matter.
+- **A 100 % kill rate is not coverage of the spec.** The basic mutation operators never change an integer constant, so an off-by-one constant or a changed default argument goes unnoticed; `regate.py` turns on the extended operators. A clean-room review still found gaps that no operator generates (a shifted range start), so keep the review for results that matter.
 - **Gate logs are evidence only for the code they ran on.** Re-run the gate after every change to `src/` or `tests/`, and name each log after its run and iteration.

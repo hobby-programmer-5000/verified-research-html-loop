@@ -9,14 +9,19 @@ Steps, in order, each printed with a `<step>_exit=<rc>` line:
   mutant smoke on the changed source, every mutation site, extended operators by default
   leak scan (perf-debug-engineering leak_pattern_scan.py)
   the suite again on other interpreters (cross-version)
-The last line is `OVERALL PASS` or `OVERALL FAIL`; exit 0 only on PASS.
+The last line is `OVERALL PASS` or `OVERALL FAIL`; exit 0 on PASS, 1 on FAIL, 2 when the preflight fails.
 
 A surviving mutant fails the gate unless it is declared with --equivalent ID=REASON (put the proof in the
 build verification notes). Timeouts also fail unless --timeouts-count-as-killed is given.
 
 Interpreters for the cross-version step: --pythons "3.10,3.12=/path/python3.12,3.13t" (a version without a path is
 found with `uv python find`); default 3.10,3.12,3.14,3.13t; --pythons "" skips the step.
-Sibling skills are found next to this skill, then in ~/.claude/skills; LOOP_SKILLS overrides both.
+Sibling skills are found next to this skill, then in ~/.config/opencode/skills, then in ~/.claude/skills;
+LOOP_SKILLS overrides all.
+
+Before any step, a preflight checks that the installed stage scripts accept every flag this script passes them
+(sandbox-build-verify-loop 0a68413 or later: mutant_smoke.py --extended-operators, loop_guard.py new-run).
+An older or missing stage skill exits 2 with the missing flags listed, instead of failing halfway with a usage error.
 """
 from __future__ import annotations
 
@@ -25,10 +30,61 @@ import json
 import os
 import pathlib
 import re
+import shlex
 import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve()
+
+# Flags this script passes to the sandbox-build-verify-loop scripts. A flag missing from an installed script's
+# --help means that copy is older than the change named here.
+MUTANT_FLAGS = {
+    "--root": "v2.1", "--source": "v2.1", "--test-cmd": "v2.1", "--max-mutants": "v2.1", "--min-killed": "v2.1",
+    "--timeout": "v2.1", "--json": "v2.1",
+    "--equivalent": "b367dc2 (reviewed equivalent mutants)",
+    "--timeouts-count-as-killed": "b367dc2 (timeouts reported separately)",
+}
+EXTENDED_FLAG = {"--extended-operators": "0a68413 (extended mutation operators)"}
+GUARD_RECORD_FLAGS = {
+    "--state": "v2", "--passed": "v2", "--failed": "v2", "--error-text": "v2", "--allow-test-update": "v2",
+    "--root": "v2",
+}
+GUARD_SUBCOMMANDS = {"new-run": "0a68413 (per-run iterations; SKILL.md uses it to start a new run)"}
+
+
+def _quote(path: str) -> str:
+    """Quote an interpreter path for a command string that mutant_smoke.py splits with shlex."""
+    if os.name == "nt":
+        return f'"{path}"' if " " in path else path
+    return shlex.quote(path)
+
+
+def preflight(skills: pathlib.Path, py: str, extended: bool) -> list[str]:
+    """Return a list of problems with the installed stage skills; empty when regate can run."""
+    sb = skills / "sandbox-build-verify-loop" / "scripts"
+    missing = [str(sb / f) for f in ("run_static_gates.py", "loop_guard.py", "mutant_smoke.py") if not (sb / f).is_file()]
+    if missing:
+        return [f"sandbox-build-verify-loop not found under {skills}: missing {', '.join(missing)} "
+                "(install it next to this skill, or set LOOP_SKILLS)"]
+    problems: list[str] = []
+    rc, mhelp = _run([py, "-X", "utf8", "-B", str(sb / "mutant_smoke.py"), "--help"], timeout=60)
+    need = {**MUTANT_FLAGS, **(EXTENDED_FLAG if extended else {})}
+    for flag, since in need.items():
+        if not re.search(re.escape(flag) + r"\b", mhelp):
+            problems.append(f"mutant_smoke.py has no {flag}: update sandbox-build-verify-loop to {since} or later")
+    if rc != 0:
+        problems.append(f"mutant_smoke.py --help exited {rc}")
+    rc, ghelp = _run([py, "-X", "utf8", "-B", str(sb / "loop_guard.py"), "record", "--help"], timeout=60)
+    for flag, since in GUARD_RECORD_FLAGS.items():
+        if not re.search(re.escape(flag) + r"\b", ghelp):
+            problems.append(f"loop_guard.py record has no {flag}: update sandbox-build-verify-loop to {since} or later")
+    if rc != 0:
+        problems.append(f"loop_guard.py record --help exited {rc}")
+    _, gtop = _run([py, "-X", "utf8", "-B", str(sb / "loop_guard.py"), "--help"], timeout=60)
+    for sub, since in GUARD_SUBCOMMANDS.items():
+        if sub not in gtop:
+            problems.append(f"loop_guard.py has no {sub} subcommand: update sandbox-build-verify-loop to {since} or later")
+    return problems
 
 
 def _skills_dir() -> pathlib.Path:
@@ -37,6 +93,9 @@ def _skills_dir() -> pathlib.Path:
     sibling = HERE.parents[2]
     if (sibling / "sandbox-build-verify-loop").is_dir():
         return sibling
+    opencode = pathlib.Path.home() / ".config" / "opencode" / "skills"
+    if (opencode / "sandbox-build-verify-loop").is_dir():
+        return opencode
     return pathlib.Path.home() / ".claude" / "skills"
 
 
@@ -112,8 +171,15 @@ def main(argv: list[str] | None = None) -> int:
     mut = skills / "sandbox-build-verify-loop" / "scripts" / "mutant_smoke.py"
     leak = skills / "perf-debug-engineering" / "scripts" / "leak_pattern_scan.py"
     root = pathlib.Path(a.root).resolve()
-    os.chdir(root)
     py = sys.executable
+    problems = preflight(skills, py, extended=not a.basic_operators)
+    if problems:
+        print(f"# regate root={root} source={a.source} skills={skills}\n\n## preflight", flush=True)
+        for line in problems:
+            print(f"  {line}", flush=True)
+        print("preflight_exit=2\nOVERALL FAIL", flush=True)
+        return 2
+    os.chdir(root)
     ok = True
 
     def step(name: str, rc: int, out: str, good: bool | None = None) -> None:
@@ -140,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
     mcmd = [py, "-X", "utf8", "-B", str(mut), "--root", ".", "--source", a.source,
             # -f: stop at the first failure, so a mutant that hangs every test (caught by a per-test watchdog)
             # fails within one watchdog period instead of running into the per-mutant timeout.
-            "--test-cmd", f"{py} -X utf8 -B -m unittest discover -s {a.tests} -f",
+            "--test-cmd", f"{_quote(py)} -X utf8 -B -m unittest discover -s {_quote(a.tests)} -f",
             "--max-mutants", str(a.max_mutants), "--min-killed", str(a.min_killed),
             "--timeout", str(a.mutant_timeout), "--json"]
     if not a.basic_operators:
