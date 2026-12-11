@@ -12,7 +12,7 @@ Exit codes:
   1  Format, citation, link, redirect, or PII failure
   2  Deterministic arithmetic / table sum failure
   3  AI-slop / unanchored-weasel density threshold exceeded (with --strict-slop)
-  4  Invalid CLI usage or file not found
+  4  Invalid CLI usage, file not found, or text file not decodable as UTF-8
 """
 from __future__ import annotations
 
@@ -86,25 +86,96 @@ ZH_SLOP_RULES: list[tuple[str, re.Pattern[str]]] = [
 # 1. Table Extraction & Deterministic Decimal Arithmetic Gate
 # ---------------------------------------------------------------------------
 
-TOTAL_ROW_RX = re.compile(r"^(?:total|sum|overall\s+total|grand\s+total|합계|총계|소계|合計|总计)\b", re.I)
-NUM_CELL_RX = re.compile(r"^[\$€£¥₩]?\s*([-+]?\d{1,3}(?:,\d{3})*(?:\.\d+)?|[-+]?\d+(?:\.\d+)?)\s*(%)?$")
+TOTAL_ROW_RX = re.compile(r"^(?:total|sum|overall\s+total|grand\s+total|합계|총계|合計|总计)\b", re.I)
+SUBTOTAL_ROW_RX = re.compile(r"^(?:sub-?\s?total|소계|小計|小计)\b", re.I)
+# Optional currency prefix, the number, then an optional unit suffix (%, %p, pp, USD, kg, 원, 명, 건, ...).
+NUM_CELL_RX = re.compile(
+    r"^[\$€£¥₩]?\s*([-+]?\d{1,3}(?:,\d{3})*(?:\.\d+)?|[-+]?\d+(?:\.\d+)?)\s*(%p|%|[A-Za-z]{1,4}|[\uAC00-\uD7A3]{1,2})?$"
+)
+_MD_EMPHASIS_RX = re.compile(r"^(\*\*|__|\*|_|~~|`)(.+)\1$", re.S)
 
 
-def _parse_decimal_cell(cell: str) -> tuple[Decimal, bool, int] | None:
-    """Return (value, is_percent, decimal_places) or None if non-numeric."""
-    s = cell.strip().replace("\u2212", "-")
+def _strip_md_inline(cell: str) -> str:
+    """Remove Markdown emphasis/inline-code wrappers: '**Total**' -> 'Total', '`150`' -> '150'."""
+    s = cell.strip()
+    while True:
+        m = _MD_EMPHASIS_RX.match(s)
+        if not m or not m.group(2).strip():
+            return s
+        s = m.group(2).strip()
+
+
+class _Cell:
+    """A parsed numeric table cell."""
+
+    __slots__ = ("value", "is_pct", "places", "unit", "approx", "paren")
+
+    def __init__(self, value: Decimal, is_pct: bool, places: int, unit: str, approx: bool, paren: bool = False) -> None:
+        self.value, self.is_pct, self.places, self.unit, self.approx = value, is_pct, places, unit, approx
+        self.paren = paren  # written as '(n)': an accounting negative or a footnote-style number
+
+
+def _parse_cell(cell: str) -> _Cell | None:
+    """Parse '1,234', '12.5%', '1,000원', '10 USD', '(20)' (accounting negative), '≈ 3,580' (approximate)."""
+    s = _strip_md_inline(cell).replace("\u2212", "-")
+    approx = False
+    if s[:1] in {"≈", "~"}:
+        approx, s = True, s[1:].strip()
+    negative = False
+    if len(s) > 2 and s[0] == "(" and s[-1] == ")":
+        negative, s = True, s[1:-1].strip()
     if not s or s in {"-", "—", "N/A", "n/a"}:
         return None
     m = NUM_CELL_RX.match(s)
     if not m:
         return None
     raw_num = m.group(1).replace(",", "")
-    is_pct = bool(m.group(2))
+    unit = m.group(2) or ""
+    is_pct = unit == "%"
     dec_places = len(raw_num.split(".")[1]) if "." in raw_num else 0
     try:
-        return Decimal(raw_num), is_pct, dec_places
+        value = Decimal(raw_num)
     except InvalidOperation:
         return None
+    if negative:
+        if value < 0:
+            return None
+        value = -value
+    return _Cell(value, is_pct, dec_places, "" if is_pct else unit.lower(), approx, negative)
+
+
+def _sum_check(cells: list[_Cell], total: _Cell) -> tuple[bool, Decimal, Decimal, Decimal]:
+    """(total fits the sum?, reported, computed, tolerance) for one reading of a column."""
+    computed = sum((c.value for c in cells), Decimal("0"))
+    exact = not total.is_pct and not total.approx and total.places == 0 and all(c.places == 0 for c in cells)
+    if exact:
+        # Whole-number counts/amounts are exact: no rounding slack (mark a rounded total with '≈').
+        tol = Decimal("0")
+    else:
+        # Each shown value may be rounded by half a unit in its last place.
+        ulps = sum((Decimal("10") ** (-c.places) for c in cells), Decimal("0"))
+        tol = Decimal("0.5") * (ulps + Decimal("10") ** (-total.places))
+    return abs(total.value - computed) <= tol, total.value, computed, tol
+
+
+def _unsigned(c: _Cell) -> _Cell:
+    return _Cell(abs(c.value), c.is_pct, c.places, c.unit, c.approx) if c.paren else c
+
+
+def _parse_decimal_cell(cell: str) -> tuple[Decimal, bool, int] | None:
+    """Return (value, is_percent, decimal_places) or None if non-numeric (backward-compatible helper)."""
+    c = _parse_cell(cell)
+    return None if c is None else (c.value, c.is_pct, c.places)
+
+
+def _row_kind(row: list[str]) -> str:
+    """'subtotal', 'total' or '' for a table row, judged by its first cell (Markdown emphasis ignored)."""
+    if not row:
+        return ""
+    label = _strip_md_inline(row[0])
+    if SUBTOTAL_ROW_RX.search(label):
+        return "subtotal"
+    return "total" if TOTAL_ROW_RX.search(label) else ""
 
 
 def _verify_tables(tables: list[list[list[str]]], source_label: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -115,36 +186,73 @@ def _verify_tables(tables: list[list[list[str]]], source_label: str) -> tuple[li
             continue
         header = rows[0]
         data_rows = rows[1:]
-        # Scan all Total/Sum/합계 rows (not just data_rows[-1], so trailing footnote rows don't skip math checks)
-        segment_start = 0
+        # Scan all Total/Sum/합계 rows (not just data_rows[-1], so trailing footnote rows don't skip math checks).
+        # A subtotal (소계/Subtotal) sums the plain rows since the previous (sub)total; a grand total sums every
+        # plain row since the previous grand total, so subtotals in between never empty its body.
+        grand_start = 0
+        sub_start = 0
         for r_idx, row in enumerate(data_rows):
-            if not row or not TOTAL_ROW_RX.search(row[0].strip()):
+            kind = _row_kind(row)
+            if not kind:
                 continue
-            body_rows = data_rows[segment_start:r_idx]
-            segment_start = r_idx + 1
+            start = sub_start if kind == "subtotal" else grand_start
+            body_rows = [br for br in data_rows[start:r_idx] if not _row_kind(br)]
+            sub_start = r_idx + 1
+            if kind == "total":
+                grand_start = r_idx + 1
             if not body_rows:
                 continue
             for col in range(1, min(len(header), len(row))):
-                parsed_total = _parse_decimal_cell(row[col])
-                if parsed_total is None:
+                total_cell = _parse_cell(row[col])
+                if total_cell is None:
                     continue
-                rep_val, rep_pct, dec_places = parsed_total
-                vals: list[Decimal] = []
+                rep_val, rep_pct = total_cell.value, total_cell.is_pct
+                cells: list[_Cell] = []
                 all_parsed = True
                 for br in body_rows:
-                    if col >= len(br):
+                    pv = _parse_cell(br[col]) if col < len(br) else None
+                    if pv is None or pv.is_pct != rep_pct or pv.unit != total_cell.unit:
                         all_parsed = False
                         break
-                    pv = _parse_decimal_cell(br[col])
-                    if pv is None or pv[1] != rep_pct:
-                        all_parsed = False
-                        break
-                    vals.append(pv[0])
-                if all_parsed and vals:
-                    computed = sum(vals, Decimal("0"))
-                    # Generous rounding bound: 0.5 * N * 10^-d (min 0.01 for integer display)
-                    tol = max(Decimal("0.5") * Decimal(len(vals)) * (Decimal("10") ** (-dec_places)), Decimal("0.01"))
-                    if abs(rep_val - computed) > tol:
+                    cells.append(pv)
+                if not all_parsed:
+                    warnings.append(
+                        {
+                            "category": "math",
+                            "gate": "table_column_unchecked",
+                            "message": (
+                                f"{source_label} Table {t_idx} col '{header[col].strip()}': numeric {_strip_md_inline(row[0])} "
+                                f"{_strip_md_inline(row[col])!r} not checked (a body cell is not a number in the same unit)"
+                            ),
+                        }
+                    )
+                if all_parsed and cells:
+                    fits, rep_val, computed, tol = _sum_check(cells, total_cell)
+                    paren_cells = [c for c in cells + [total_cell] if c.paren]
+                    if not fits and paren_cells:
+                        # '(n)' is read as an accounting negative only when that reading fits the Total. If it
+                        # fits as a plain number or as a footnote marker (cell left out) instead, the column is
+                        # ambiguous: warn. A Total that fits no reading is still a mismatch.
+                        alt_total = _unsigned(total_cell)
+                        readings = (
+                            [_unsigned(c) for c in cells],
+                            [c for c in cells if not c.paren],
+                        )
+                        if any(r and _sum_check(r, alt_total)[0] for r in readings):
+                            warnings.append(
+                                {
+                                    "category": "math",
+                                    "gate": "table_column_unchecked",
+                                    "message": (
+                                        f"{source_label} Table {t_idx} col '{header[col].strip()}': "
+                                        f"{len(paren_cells)} parenthesised value(s) do not add up as accounting negatives "
+                                        f"(Total={rep_val} vs computed sum={computed}) but may be footnote-style numbers; "
+                                        f"column not checked"
+                                    ),
+                                }
+                            )
+                            continue
+                    if not fits:
                         errors.append(
                             {
                                 "category": "math",
@@ -159,7 +267,7 @@ def _verify_tables(tables: list[list[list[str]]], source_label: str) -> tuple[li
             # Also check 100% composition if Total is a percentage
             for col in range(1, min(len(header), len(row))):
                 pt = _parse_decimal_cell(row[col])
-                if pt and pt[1] and Decimal("95") <= pt[0] <= Decimal("105") and abs(pt[0] - Decimal("100")) > Decimal("0.5"):
+                if kind == "total" and pt and pt[1] and Decimal("95") <= pt[0] <= Decimal("105") and abs(pt[0] - Decimal("100")) > Decimal("0.5"):
                     warnings.append(
                         {
                             "category": "math",
@@ -168,6 +276,14 @@ def _verify_tables(tables: list[list[list[str]]], source_label: str) -> tuple[li
                         }
                     )
     return errors, warnings
+
+
+def _span_count(raw: str | None) -> int:
+    try:
+        n = int(str(raw).strip())
+    except (TypeError, ValueError):
+        return 1
+    return n if 1 <= n <= 1000 else 1
 
 
 class _HTMLTableAndProseParser(html.parser.HTMLParser):
@@ -180,6 +296,7 @@ class _HTMLTableAndProseParser(html.parser.HTMLParser):
         self._cur_table: list[list[str]] = []
         self._cur_row: list[str] | None = None
         self._cur_cell: list[str] | None = None
+        self._cur_span = 1
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         t = tag.lower()
@@ -192,6 +309,7 @@ class _HTMLTableAndProseParser(html.parser.HTMLParser):
             self._cur_row = []
         elif t in {"td", "th"} and self._cur_row is not None:
             self._cur_cell = []
+            self._cur_span = _span_count(dict(attrs).get("colspan"))
 
     def handle_data(self, data: str) -> None:
         if self._cur_cell is not None:
@@ -204,7 +322,9 @@ class _HTMLTableAndProseParser(html.parser.HTMLParser):
         if t in {"script", "style", "svg", "code", "pre", "blockquote"} and self._skip_depth > 0:
             self._skip_depth -= 1
         if t in {"td", "th"} and self._cur_cell is not None and self._cur_row is not None:
+            # A cell spanning n columns fills n column slots, so later cells stay under their headers.
             self._cur_row.append("".join(self._cur_cell).strip())
+            self._cur_row.extend([""] * (self._cur_span - 1))
             self._cur_cell = None
         elif t == "tr" and self._cur_row is not None:
             if self._cur_row:
@@ -221,7 +341,8 @@ class _HTMLTableAndProseParser(html.parser.HTMLParser):
 # ---------------------------------------------------------------------------
 
 def _slugify_heading(text: str) -> str:
-    s = re.sub(r"[`*_~]", "", text.strip().lower())
+    s = re.sub(r"[`*~]", "", text.strip().lower())
+    s = re.sub(r"(?<!\w)_+|_+(?!\w)", "", s)  # emphasis underscores; 'max_age' keeps its '_' like GitHub
     s = re.sub(r"[^\w\s-]", "", s)
     s = re.sub(r"\s+", "-", s).strip("-")
     return s
@@ -461,6 +582,10 @@ def _audit_docx(fp: pathlib.Path) -> tuple[list[dict[str, Any]], list[dict[str, 
                     for tc in tr:
                         if tc.tag.endswith("}tc"):
                             row_cells.append(_text_of(tc).strip())
+                            span_el = next((el for el in tc.iter() if el.tag.endswith("}gridSpan")), None)
+                            if span_el is not None:
+                                span = _span_count(next((v for k, v in span_el.attrib.items() if k.endswith("}val") or k == "val"), None))
+                                row_cells.extend([""] * (span - 1))
                     if row_cells:
                         tbl_rows.append(row_cells)
                 if tbl_rows:
@@ -541,7 +666,22 @@ def audit_report(path: str, *, strict_slop: bool = False, no_pii: bool = False) 
         warnings.extend(p_warn)
         raw = prose
     else:
-        raw = fp.read_text(encoding="utf-8")
+        try:
+            raw = fp.read_text(encoding="utf-8-sig")  # a leading UTF-8 BOM is allowed
+        except UnicodeDecodeError as exc:
+            return {
+                "file": str(fp),
+                "format": ext.lstrip(".") or "text",
+                "status": "ERROR",
+                "exit_code": 4,
+                "tables_checked": 0,
+                "skipped_tools": [],
+                "slop_metrics": {},
+                "error_count": 1,
+                "warning_count": 0,
+                "errors": [{"category": "input", "gate": "input_not_utf8", "message": f"{fp.name}: not valid UTF-8 text: {exc}"}],
+                "warnings": [],
+            }
 
     # Common invisible Unicode & placeholder hygiene
     for m in INVISIBLE_UNICODE_RX.finditer(raw):
@@ -638,12 +778,20 @@ def audit_report(path: str, *, strict_slop: bool = False, no_pii: bool = False) 
     }
 
 
+class _UsageExit4Parser(argparse.ArgumentParser):
+    """argparse exits 2 on bad usage, which is this gate's arithmetic failure code; usage errors exit 4."""
+
+    def error(self, message: str) -> None:  # type: ignore[override]
+        self.print_usage(sys.stderr)
+        self.exit(4, f"{self.prog}: error: {message}\n")
+
+
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(
+    p = _UsageExit4Parser(
         description=(
             "Multi-format research report gate (Markdown, HTML, JSON, DOCX, optional PDF): table Decimal arithmetic, "
             "citation/anchor integrity, multilingual AI-slop & calibrated uncertainty, and PII guard. "
-            "Exit codes: 0=pass, 1=format/link/PII, 2=math, 3=slop(--strict-slop), 4=missing file."
+            "Exit codes: 0=pass, 1=format/link/PII, 2=math, 3=slop(--strict-slop), 4=bad usage, missing or non-UTF-8 file."
         )
     )
     p.add_argument("files", nargs="+", help="Report file(s) (.md, .html, .json, .docx, .pdf) to verify.")

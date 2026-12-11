@@ -357,6 +357,8 @@ Observers note adoption is dramatically transforming everything.
                 return 200, url, json.dumps({"message": {"title": ["Valid Paper"]}}).encode()
             if "api.crossref.org/works/10.1000%2Fbad" in url:
                 return 404, url, b""
+            if "doi.org/api/handles/10.1000/bad" in url:  # doi.org confirms the DOI does not exist (RV-vrh-F3)
+                return 404, url, b""
             return 0, url, b""
 
         with tempfile.TemporaryDirectory() as td:

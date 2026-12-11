@@ -2,15 +2,16 @@
 """Optional zero-dependency offline Chromium/Edge CDP DOM SVG getBBox()+getCTM() probe.
 
 Launches a local headless browser with offline host isolation (`MAP * ~NOTFOUND , EXCLUDE 127.0.0.1`),
-measures exact rendered `<svg>` `<text>` bounding boxes via `getBBox()` + `getCTM()`, and verifies
-viewBox clipping and text-to-text overlaps. Gracefully reports `skipped_missing_tool` if no local
-Chromium/Edge binary is available.
+waits until the tab has loaded the report itself (not the initial about:blank), measures exact rendered
+`<svg>` `<text>` bounding boxes via `getBBox()` + `getCTM()`, and verifies viewBox clipping and
+text-to-text overlaps. A run that never reaches the report document is an ERROR, never a PASS. Gracefully
+reports SKIPPED if no local Chromium/Edge binary is available.
 
 Exit codes:
   0  PASS (or SKIPPED when --allow-missing and browser unavailable)
-  2  Rendered SVG clipping or severe overlap detected
-  4  Invalid arguments or file missing
-  5  Browser launch / CDP timeout or unavailable (without --allow-missing)
+  2  Rendered SVG clipping, fewer SVGs measured than expected, or severe overlap detected
+  4  Invalid CLI usage or file missing (checked before looking for a browser)
+  5  Browser launch / CDP timeout, report document never loaded, or browser unavailable (without --allow-missing)
 """
 from __future__ import annotations
 
@@ -205,7 +206,10 @@ SVG_INSPECT_JS = r"""
       return;
     }
     const rootCtm = svg.getScreenCTM();
-    if (!rootCtm) return;
+    if (!rootCtm) {
+      results.push({ svgIndex: idx + 1, skipped: 'no_screen_ctm', textCount: 0, clips: [], overlaps: [] });
+      return;
+    }
     const invRoot = rootCtm.inverse();
     const minX = vb.x, minY = vb.y, maxX = vb.x + vb.width, maxY = vb.y + vb.height;
     const boxes = [];
@@ -255,15 +259,59 @@ SVG_INSPECT_JS = r"""
 """
 
 
-def probe_html_svg_bbox(html_path: str, timeout: float = 12.0) -> dict[str, Any]:
-    """Measure live rendered SVG text bounding boxes using offline headless Chromium/Edge."""
+def _probe_error(exit_code: int, gate: str, message: str) -> dict[str, Any]:
+    return {
+        "status": "ERROR",
+        "exit_code": exit_code,
+        "svgs": [],
+        "errors": [{"category": "svg", "gate": gate, "line": 1, "message": message}],
+        "warnings": [],
+    }
+
+
+def _same_document(href: Any, target_url: str) -> bool:
+    return isinstance(href, str) and urllib.parse.unquote(href) == urllib.parse.unquote(target_url)
+
+
+def _wait_for_document(ws: "_MinimalCDPWebSocket", target_url: str, deadline: float) -> str:
+    """Wait until the tab shows target_url with readyState 'complete'; return the last location seen.
+
+    Chrome starts every tab on about:blank, whose readyState is already 'complete', so readyState alone
+    would measure an empty document. If the tab has not left about:blank after a while, navigate it."""
+    last_href = ""
+    navigated = False
+    started = time.monotonic()
+    while time.monotonic() < deadline:
+        r_state = ws.call(
+            "Runtime.evaluate",
+            {"expression": "JSON.stringify([location.href, document.readyState])", "returnByValue": True},
+        )
+        raw = r_state.get("result", {}).get("result", {}).get("value")
+        try:
+            href, state = json.loads(raw) if isinstance(raw, str) else ("", "")
+        except ValueError:
+            href, state = "", ""
+        last_href = str(href)
+        if _same_document(href, target_url) and state == "complete":
+            return last_href
+        if not navigated and not _same_document(href, target_url) and time.monotonic() - started > 3.0:
+            ws.call("Page.navigate", {"url": target_url})
+            navigated = True
+        time.sleep(0.1)
+    return last_href
+
+
+def probe_html_svg_bbox(html_path: str, timeout: float = 12.0, expected_svgs: int | None = None) -> dict[str, Any]:
+    """Measure live rendered SVG text bounding boxes using offline headless Chromium/Edge.
+
+    expected_svgs: number of top-level <svg> elements a static parse found; measuring fewer is an error."""
+    fp = pathlib.Path(html_path).resolve()
+    if not fp.is_file():
+        return _probe_error(4, "file_exists", f"Not found: {fp}")
+
     browser = find_chromium_binary()
     if not browser:
         return {"status": "SKIPPED", "skipped_tool": "chromium/msedge", "svgs": [], "errors": [], "warnings": []}
-
-    fp = pathlib.Path(html_path).resolve()
-    if not fp.exists():
-        return {"status": "ERROR", "exit_code": 4, "errors": [{"gate": "file_exists", "message": f"Not found: {fp}"}]}
 
     # Serve single HTML directory on 127.0.0.1:0
     class _QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -328,30 +376,52 @@ def probe_html_svg_bbox(html_path: str, timeout: float = 12.0) -> dict[str, Any]
             try:
                 with opener.open(f"http://127.0.0.1:{cdp_port}/json/list", timeout=1.5) as resp:
                     targets = json.loads(resp.read().decode("utf-8", errors="replace"))
-                    for t in targets:
-                        if t.get("type") == "page" and t.get("webSocketDebuggerUrl"):
-                            ws_url = t["webSocketDebuggerUrl"]
-                            break
-                if ws_url:
+                pages = [t for t in targets if t.get("type") == "page" and t.get("webSocketDebuggerUrl")]
+                # Prefer the tab that already shows the report over a stray about:blank tab.
+                pages.sort(key=lambda t: not _same_document(t.get("url"), target_url))
+                if pages:
+                    ws_url = pages[0]["webSocketDebuggerUrl"]
                     break
             except Exception:
-                time.sleep(0.2)
+                pass
+            time.sleep(0.2)
         if not ws_url:
-            return {"status": "ERROR", "exit_code": 5, "errors": [{"gate": "browser_cdp_timeout", "message": "Timed out waiting for headless browser CDP"}]}
+            return _probe_error(5, "browser_cdp_timeout", f"Timed out after {timeout:g}s waiting for headless browser CDP")
 
-        ws = _MinimalCDPWebSocket(ws_url, timeout=timeout)
-        # Wait briefly for document.readyState === 'complete'
-        while time.monotonic() < deadline:
-            r_state = ws.call("Runtime.evaluate", {"expression": "document.readyState", "returnByValue": True})
-            val = r_state.get("result", {}).get("result", {}).get("value")
-            if val == "complete":
-                break
-            time.sleep(0.1)
-
-        ev = ws.call("Runtime.evaluate", {"expression": SVG_INSPECT_JS, "returnByValue": True})
-        svgs = ev.get("result", {}).get("result", {}).get("value") or []
+        try:
+            ws = _MinimalCDPWebSocket(ws_url, timeout=timeout)
+            last_href = _wait_for_document(ws, target_url, deadline)
+            if not _same_document(last_href, target_url):
+                return _probe_error(
+                    5,
+                    "browser_document_timeout",
+                    f"Browser never loaded the report within {timeout:g}s (tab still at {last_href or 'no document'}); nothing was measured",
+                )
+            expr = "JSON.stringify({href: location.href, svgs: " + SVG_INSPECT_JS.strip() + "})"
+            ev = ws.call("Runtime.evaluate", {"expression": expr, "returnByValue": True})
+        except (OSError, RuntimeError, ValueError) as exc:
+            return _probe_error(5, "browser_cdp_error", f"CDP session failed: {exc}")
+        raw_val = ev.get("result", {}).get("result", {}).get("value")
+        try:
+            measured = json.loads(raw_val) if isinstance(raw_val, str) else {}
+        except ValueError:
+            measured = {}
+        if not _same_document(measured.get("href"), target_url):
+            return _probe_error(
+                5, "browser_document_timeout", f"Measurement ran on {measured.get('href') or 'no document'}, not the report"
+            )
+        svgs = measured.get("svgs") or []
         errors: list[dict[str, Any]] = []
         warnings: list[dict[str, Any]] = []
+        if expected_svgs is not None and len(svgs) < expected_svgs:
+            errors.append(
+                {
+                    "category": "svg",
+                    "gate": "browser_svg_count_mismatch",
+                    "line": 1,
+                    "message": f"Browser measured {len(svgs)} SVG(s) but the document has {expected_svgs}",
+                }
+            )
         for s in svgs:
             sidx = s.get("svgIndex")
             if s.get("error"):
@@ -396,8 +466,16 @@ def probe_html_svg_bbox(html_path: str, timeout: float = 12.0) -> dict[str, Any]
         shutil.rmtree(user_data_dir, ignore_errors=True)
 
 
+class _UsageExit4Parser(argparse.ArgumentParser):
+    """argparse exits 2 on bad usage; this script documents (and uses 2 for) rendered clipping, so usage is 4."""
+
+    def error(self, message: str) -> None:  # type: ignore[override]
+        self.print_usage(sys.stderr)
+        self.exit(4, f"{self.prog}: error: {message}\n")
+
+
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Offline headless Chromium/Edge SVG getBBox()+getCTM() verifier.")
+    p = _UsageExit4Parser(description="Offline headless Chromium/Edge SVG getBBox()+getCTM() verifier.")
     p.add_argument("html_file", help="Path to static HTML report.")
     p.add_argument("--timeout", type=float, default=12.0, help="Hard timeout in seconds (default: 12).")
     p.add_argument("--allow-missing", action="store_true", help="Exit 0 with SKIPPED if no browser binary is installed.")

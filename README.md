@@ -6,7 +6,7 @@
 
 ## What's New in v2.2.0
 
-- **2023–2026 Literature Frontiers (`references/literature_frontiers_2026.md`):** Verbatim-verified synthesis of 60 `cs.CL`/`cs.AI` arXiv papers covering `G-Cite` vs `P-Cite`, NLI vs multi-agent debate, `(coverage, risk)` abstention reporting, and judge self-family bias.
+- **2023–2026 Literature Frontiers (`references/literature_frontiers_2026.md`):** Synthesis of 60 `cs.CL`/`cs.AI` arXiv papers covering `G-Cite` vs `P-Cite`, NLI vs multi-agent debate, `(coverage, risk)` abstention reporting, and judge self-family bias.
 - **Gate A1–A5 Provenance & Ledger Hardening (`scripts/verify_evidence_ledger.py`):** Enforces `trace_completeness`, `excerpt_scope=metadata_only`, `evidence_postdates_claim`, `evidence_language=translated`, and `--strict-provenance`; blocks leaked search-proxy redirects inside the ledger itself; fixes balanced-parenthesis URL extraction (e.g., Wikipedia links).
 - **CSS4 / SVG 2 / Multi-Format & CDP Bug Fixes:** Fixes SVG percentage/unit coordinates (`<text x="50%" y="50%">`), CSS4 `grad` angle parsing, nested `var(--a, var(--b, rgb(...)))` fallbacks, `content: "}"` CSS string block parsing, SVG `--contrast-policy wcag22+apca` parity, escaped `\|` Markdown cells, mid-table `Total` rows, double HTML unescaping, and RFC 6455 fragmented WebSocket CDP frames (`scripts/browser_bbox_probe.py`).
 
@@ -20,7 +20,7 @@
 
 - **Upgraded HTML / CSS4 / WCAG 2.2 / SVG 2 Gate (`scripts/verify_html_gates.py`):**
   - **Bug Fixes & Batch Diagnostics:** Fixed the line-24 raw-string quote bug, replaced fail-fast single-assert crashes with full-document multi-defect collection (`--json` + distinct exit codes), and wired WCAG contrast verification directly into the gate (previously dead code).
-  - **W3C WCAG 2.2 + CSS Color 4 + Advisory APCA:** Uses the normative `0.04045` sRGB linearization constant, resolves `:root` custom properties (`var(--token, fallback)`), parses `#hex`, `rgb/rgba`, `hsl/hsla`, `oklab()`, and `oklch()` with alpha compositing, enforces AAA (`7.0:1` normal / `4.5:1` large) or AA (`--level aa`), and reports advisory polarity-aware APCA `Lc`.
+  - **W3C WCAG 2.2 + CSS Color 4 + Advisory APCA:** Uses the `0.04045` sRGB linearization constant (from the informative note in WCAG 2.2's relative-luminance definition), resolves `:root` custom properties (`var(--token, fallback)`), parses `#hex`, `rgb/rgba`, `hsl/hsla`, `oklab()`, and `oklch()` with alpha compositing, enforces AAA (`7.0:1` normal / `4.5:1` large) or AA (`--level aa`), and reports advisory polarity-aware APCA `Lc`.
   - **Accurate SVG 2 Layout Engine:** Parses inline `<svg>` via HTML5 DOM (not fragile regexes), honors `viewBox` `(min_x, min_y, w, h)` with spaces or commas, accumulates 3×3 affine CTM transforms (`translate`/`scale`/`rotate(a[,cx,cy])`/`skew`/`matrix`), evaluates `<tspan>` chunks per line, estimates multilingual widths via Unicode UAX #11 (`unicodedata.east_asian_width`) + proportional Latin metrics, and flags pairwise text-label overlaps.
   - **AST Security, CSP3 & Link Hygiene:** Blocks `<script>`, `<foreignObject>`, SMIL `<animate>`/`<set>`, `on*`, HTML-entity-obfuscated `javascript:`/`data:text/html`/`data:image/svg+xml`, external CSS/font/image leakage; checks `<meta http-equiv="Content-Security-Policy">`, broken `#anchor` links, leaked search-proxy redirects, unencoded DOI characters (`<`/`>`), invisible Unicode, placeholders, `[data-lang]` parity, and optional `--no-pii`.
 - **Multi-Format Arithmetic & Multilingual Anti-Slop Gate (`scripts/verify_report_gates.py`):**
@@ -61,7 +61,7 @@ python -X utf8 -B -m unittest discover -s tests -v
 ## Repository Structure
 
 ```text
-verified-research-html-loop/
+verified-research-html-loop/             # main files (.claude/, .github/ and experiments/ not shown)
 ├── SKILL.md                              # Core deep-research & verification skill (v2.2.0)
 ├── scripts/
 │   ├── verify_html_gates.py              # AST security, CSP3, WCAG 2.2/APCA, light/dark CSS4, SVG 2 CTM/UAX#11 & link gate
@@ -72,9 +72,13 @@ verified-research-html-loop/
 │   ├── fact-check-and-provenance.md      # Evidence ledger schema, 2-pass entailment & conflict hierarchy
 │   ├── math-and-anti-slop.md             # Decimal math, multilingual slop density & calibrated uncertainty
 │   ├── html-svg-multiformat-gates.md     # WCAG 2.2/APCA, CSP3, SVG 2 layout & non-HTML format checklists
-│   └── literature_frontiers_2026.md      # Verbatim-verified 2023-2026 arXiv cross-analysis (60 cs.CL/cs.AI papers)
+│   └── literature_frontiers_2026.md      # 2023-2026 arXiv cross-analysis (60 cs.CL/cs.AI papers)
 ├── tests/
-│   └── test_research_gates.py            # Unit & integration test suite for all bundled scripts
+│   ├── test_research_gates.py            # Unit & integration tests for the bundled scripts
+│   ├── test_audit_fixes.py               # Regression tests for the 2026-12 audit fixes
+│   ├── test_loop_state.py                # loop-engineering stage ledger tests
+│   ├── test_regate.py                    # loop-engineering re-gate tests
+│   └── test_run_detached.py              # loop-engineering detached-run tests
 ├── CONTRIBUTORS.md                       # Human-AI role division
 ├── LICENSE                               # MIT License
 └── README.md
