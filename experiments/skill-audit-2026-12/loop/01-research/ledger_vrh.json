@@ -1,0 +1,864 @@
+{
+ "sources": [
+  {
+   "source_id": "vrh-src-1",
+   "title": "HAGRID: A Human-LLM Collaborative Dataset for Generative Information-Seeking with Attribution",
+   "canonical_url": "https://arxiv.org/abs/2307.16883",
+   "doi": "10.48550/arXiv.2307.16883",
+   "authority_tier": 1,
+   "data_period": "2023",
+   "published_date": "2023-07-31",
+   "retrieved_utc": "2026-12-11T09:14:55Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2307.16883.txt",
+   "sha256": "d05432f95a98a7346df166d19824103ec6106f4971c70b53ac3a9b323bdecf11",
+   "verbatim_excerpts": [
+    "We observed that annotating attributability takes 3-5x longer than annotating informativeness since annotators should carefully read all cited quotes to arrive at a decision."
+   ],
+   "fetched_from": "https://arxiv.org/html/2307.16883",
+   "authors_first3": [
+    "Ehsan Kamalloo",
+    "Aref Jafari",
+    "Xinyu Zhang"
+   ],
+   "arxiv_updated": "2023-07-31"
+  },
+  {
+   "source_id": "vrh-src-2",
+   "title": "Multi-FAct: Assessing Factuality of Multilingual LLMs using FActScore",
+   "canonical_url": "https://arxiv.org/abs/2402.18045",
+   "doi": "10.48550/arXiv.2402.18045",
+   "authority_tier": 1,
+   "data_period": "2024",
+   "published_date": "2024-02-28",
+   "retrieved_utc": "2026-12-11T09:14:52Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2402.18045.txt",
+   "sha256": "b27c8f5bb7e354bb7c0e08edda14bb6551340a1fc29a76e064677d2ea5f7b426",
+   "verbatim_excerpts": [
+    "It is also worth noting that FActScore and Multi-FAct both do not differentiate between the informational value of facts."
+   ],
+   "fetched_from": "https://arxiv.org/html/2402.18045",
+   "authors_first3": [
+    "Sheikh Shafayat",
+    "Eunsu Kim",
+    "Juhyun Oh"
+   ],
+   "arxiv_updated": "2024-10-03"
+  },
+  {
+   "source_id": "vrh-src-3",
+   "title": "Uncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations",
+   "canonical_url": "https://arxiv.org/abs/2404.10960",
+   "doi": "10.48550/arXiv.2404.10960",
+   "authority_tier": 1,
+   "data_period": "2024",
+   "published_date": "2024-04-16",
+   "retrieved_utc": "2026-12-11T09:15:23Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2404.10960.txt",
+   "sha256": "942d832125bec6a33da28736a50d086a299b9428db70ef66ea40bf414e05a413",
+   "verbatim_excerpts": [
+    "Our analysis reveals that by rejecting the 5% most uncertain samples on TriviaQA based on semantic entropy, we can boost the accuracy of the RLHF finetuned model from 84.4% to 86.0%."
+   ],
+   "fetched_from": "https://arxiv.org/html/2404.10960",
+   "authors_first3": [
+    "Christian Tomani",
+    "Kamalika Chaudhuri",
+    "Ivan Evtimov"
+   ],
+   "arxiv_updated": "2024-04-16"
+  },
+  {
+   "source_id": "vrh-src-4",
+   "title": "Minimal Evidence Group Identification for Claim Verification",
+   "canonical_url": "https://arxiv.org/abs/2404.15588",
+   "doi": "10.48550/arXiv.2404.15588",
+   "authority_tier": 1,
+   "data_period": "2024",
+   "published_date": "2024-04-24",
+   "retrieved_utc": "2026-12-11T09:14:59Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2404.15588.txt",
+   "sha256": "38a191a5778b25781f25a553d9ebdacdd9d2e69b12684b5e88fa3811ca38e40b",
+   "verbatim_excerpts": [
+    "We show that MEG identification can be reduced from Set Cover problem, based on entailment inference of whether a given evidence group provides full/partial support to a claim.",
+    "As a result, existing models prioritize EP recall and are not directly comparable to MEG identification models."
+   ],
+   "fetched_from": "https://arxiv.org/html/2404.15588",
+   "authors_first3": [
+    "Xiangci Li",
+    "Sihao Chen",
+    "Rajvi Kapadia"
+   ],
+   "arxiv_updated": "2024-04-24"
+  },
+  {
+   "source_id": "vrh-src-5",
+   "title": "Abstention vs. Hallucination: Benchmarking LLM Source Attribution for Scientific Citations",
+   "canonical_url": "https://arxiv.org/abs/2405.02228",
+   "doi": "10.48550/arXiv.2405.02228",
+   "authority_tier": 1,
+   "data_period": "2024-2026",
+   "published_date": "2024-05-03",
+   "retrieved_utc": "2026-12-11T09:15:27Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2405.02228.txt",
+   "sha256": "5b0ab93e3aa9d4f5d1a6812c43f74e433ba2ad5a4033495d8378dea04db8ea53",
+   "verbatim_excerpts": [
+    "Among the 500 pass instances, 271 (54.2%) abstentions were judged appropriate and 229 (45.8%) unnecessary.",
+    "Advanced RAG lowers HR relative to Naïve RAG (65.4% vs. 87.6%) but reduces AR from 5.0% to 0%.",
+    "retrieval-augmented variants frequently maintain near-zero abstention",
+    "It also motivates evaluating AR and HR jointly rather than optimizing either in isolation",
+    "Sentence-level granularity is not perfect: some claims require multi-sentence discourse",
+    "Each instance pairs a citing sentence with verified metadata of the referenced paper"
+   ],
+   "fetched_from": "https://arxiv.org/html/2405.02228",
+   "authors_first3": [
+    "Deepa Tilwani",
+    "Yash Saxena",
+    "Seyedali Mohammadi"
+   ],
+   "arxiv_updated": "2026-09-15"
+  },
+  {
+   "source_id": "vrh-src-6",
+   "title": "An Analysis of Multilingual FActScore",
+   "canonical_url": "https://arxiv.org/abs/2406.19415",
+   "doi": "10.48550/arXiv.2406.19415",
+   "authority_tier": 1,
+   "data_period": "2024",
+   "published_date": "2024-06-20",
+   "retrieved_utc": "2026-12-11T09:14:49Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2406.19415.txt",
+   "sha256": "addba1fcc362f94defcb2c908a4258bbf3c809d637f117404cc0eb8603c27f80",
+   "verbatim_excerpts": [
+    "However, GPT4 and GPT3.5 ’s performances deteriorate rapidly with low-resource language (approximately double the average error rate in Bengali, compared to Spanish and Arabic).",
+    "On the other hand, the FT Gemma does not show a performance reduction in low-resource language.",
+    "In particular, we see a large number of grounding errors in medium and low-resource languages (Arabic and Bengali), while we don’t see that in high-resource languages such as Spanish.",
+    "The translation contributes to the overestimation of FActScore by GPT3.5 and Mistral in medium and low-resource languages.",
+    "Table 2: Fact Extraction: Total number of errors by categories (Need Merge (M), Need Split, Not Grounded (G)"
+   ],
+   "fetched_from": "https://arxiv.org/html/2406.19415",
+   "authors_first3": [
+    "Kim Trong Vu",
+    "Michael Krumdick",
+    "Varshini Reddy"
+   ],
+   "arxiv_updated": "2024-06-20"
+  },
+  {
+   "source_id": "vrh-src-7",
+   "title": "Navigating the Noisy Crowd: Finding Key Information for Claim Verification",
+   "canonical_url": "https://arxiv.org/abs/2407.12425",
+   "doi": "10.48550/arXiv.2407.12425",
+   "authority_tier": 1,
+   "data_period": "2024",
+   "published_date": "2024-07-17",
+   "retrieved_utc": "2026-12-11T09:15:59Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2407.12425.txt",
+   "sha256": "00dfcec906f7b40b1048487eea406b1eb29e9c5a83d4ad40d5b3f9da5239dc8d",
+   "verbatim_excerpts": [
+    "extracts and summarizes the key information from raw evidence into abstracted evidence based on selected keywords and deconstructs the claim into subclaims"
+   ],
+   "fetched_from": "https://arxiv.org/html/2407.12425",
+   "authors_first3": [
+    "Haisong Gong",
+    "Huanhuan Ma",
+    "Qiang Liu"
+   ],
+   "arxiv_updated": "2024-07-17"
+  },
+  {
+   "source_id": "vrh-src-8",
+   "title": "CiteCheck: Towards Accurate Citation Faithfulness Detection",
+   "canonical_url": "https://arxiv.org/abs/2502.10881",
+   "doi": "10.48550/arXiv.2502.10881",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-02-15",
+   "retrieved_utc": "2026-12-11T09:15:41Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2502.10881.txt",
+   "sha256": "343c38f70c7e985e6c0836e9e5c2399bcb0324d3276a4cdd012ed0f119417c6f",
+   "verbatim_excerpts": [
+    "Citation faithfulness detection is critical for enhancing retrieval-augmented generation (RAG) systems"
+   ],
+   "fetched_from": "https://arxiv.org/html/2502.10881",
+   "authors_first3": [
+    "Ziyao Xu",
+    "Shaohang Wei",
+    "Zhuoheng Han"
+   ],
+   "arxiv_updated": "2025-02-15"
+  },
+  {
+   "source_id": "vrh-src-9",
+   "title": "Debating Truth: Debate-driven Claim Verification with Multiple Large Language Model Agents",
+   "canonical_url": "https://arxiv.org/abs/2507.19090",
+   "doi": "10.48550/arXiv.2507.19090",
+   "authority_tier": 1,
+   "data_period": "2025-2026",
+   "published_date": "2025-07-25",
+   "retrieved_utc": "2026-12-11T09:15:16Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2507.19090.txt",
+   "sha256": "500f9aa1b18f83428af9e0e6194da71c5660ccaac1acb5cc4fd8d5c3f68fd675",
+   "verbatim_excerpts": [
+    "Yet, zero-shot Moderators are biased toward neutral judgments, and no datasets exist for training them.",
+    "This may stem from conformity bias in LLMs (Weng et al., 2025; Zhang et al., 2024), where the Moderator avoids contradicting either Debater.",
+    "accuracy decreases from 83.4% to 76.4% with Golden evidence, from 72.8% to 63.0% under Retrieved (H),"
+   ],
+   "fetched_from": "https://arxiv.org/html/2507.19090",
+   "authors_first3": [
+    "Haorui He",
+    "Yupeng Li",
+    "Dacheng Wen"
+   ],
+   "arxiv_updated": "2026-04-03"
+  },
+  {
+   "source_id": "vrh-src-10",
+   "title": "The Attribution Crisis in LLM Search Results",
+   "canonical_url": "https://arxiv.org/abs/2508.00838",
+   "doi": "10.48550/arXiv.2508.00838",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-06-27",
+   "retrieved_utc": "2026-12-11T09:15:09Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2508.00838.txt",
+   "sha256": "2ff13ed600e0eb8c35d0f7969b2c132502fd2b82cd013384e25425f75d05832b",
+   "verbatim_excerpts": [
+    "Most models appear to filter their logs for relevant websites visited only -- rather than all sites visited.",
+    "Note, however, that this log may itself be incomplete"
+   ],
+   "fetched_from": "https://arxiv.org/html/2508.00838",
+   "authors_first3": [
+    "Ilan Strauss",
+    "Jangho Yang",
+    "Tim O'Reilly"
+   ],
+   "arxiv_updated": "2025-06-27"
+  },
+  {
+   "source_id": "vrh-src-11",
+   "title": "MArgE: Meshing Argumentative Evidence from Multiple Large Language Models for Justifiable Claim Verification",
+   "canonical_url": "https://arxiv.org/abs/2508.02584",
+   "doi": "10.48550/arXiv.2508.02584",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-08-04",
+   "retrieved_utc": "2026-12-11T09:15:20Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2508.02584.txt",
+   "sha256": "d4177c3a216407691ba06857c8d578c6492cb8f115b2bfd61c72fcade24357d0",
+   "verbatim_excerpts": [
+    "Also, Debate is sensitive to the LLMs’ ordering, and the choice of which LLM defends and counters the claim."
+   ],
+   "fetched_from": "https://arxiv.org/html/2508.02584",
+   "authors_first3": [
+    "Ming Pok Ng",
+    "Junqi Jiang",
+    "Gabriel Freedman"
+   ],
+   "arxiv_updated": "2025-08-04"
+  },
+  {
+   "source_id": "vrh-src-12",
+   "title": "Generation-Time vs. Post-hoc Citation: A Holistic Evaluation of LLM Attribution",
+   "canonical_url": "https://arxiv.org/abs/2509.21557",
+   "doi": "10.48550/arXiv.2509.21557",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-09-25",
+   "retrieved_utc": "2026-12-11T09:15:02Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2509.21557.txt",
+   "sha256": "0919f312be307906fc2466ef5733d62732e39731ab18c9b22fd0f6ec88061a43",
+   "verbatim_excerpts": [
+    "Finding 1: On ALCE, the advanced P-Cite achieve 75% coverage with 42% correctness, substantially outperforming the advanced G-Cite which reaches 37% coverage and 21% correctness.",
+    "averaged over datasets and methods, P-Cite shows higher answer correctness than G-Cite (78% vs. 69%)",
+    "Finding 3: Retrieval augmentation emerges as the primary driver of citation accuracy.",
+    "The transition from zero-shot to RAG yields the most substantial and consistent improvements across both paradigms and all datasets.",
+    "On FEVER, G-Cite correctness improves by approximately 50 percentage points (from 27% to 77%), while on LongBench-Cite, coverage increases by approximately 47 percentage points (from 11% to 58% for G-Cite)."
+   ],
+   "fetched_from": "https://arxiv.org/html/2509.21557",
+   "authors_first3": [
+    "Yash Saxena",
+    "Raviteja Bommireddy",
+    "Ankur Padia"
+   ],
+   "arxiv_updated": "2025-12-18"
+  },
+  {
+   "source_id": "vrh-src-13",
+   "title": "Veri-R1: Toward Precise and Faithful Claim Verification via Online Reinforcement Learning",
+   "canonical_url": "https://arxiv.org/abs/2510.01932",
+   "doi": "10.48550/arXiv.2510.01932",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-10-02",
+   "retrieved_utc": "2026-12-11T09:15:48Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2510.01932.txt",
+   "sha256": "04e3843e2506ae08ab59a6e3bac04fec9b60c549407694456893ad952d918bd7",
+   "verbatim_excerpts": [
+    "We construct a high-quality dataset from FEVEROUS and EX-FEVER and design a robust reward system that jointly emphasizes multi-level accuracy and precise evidence retrieval and identification."
+   ],
+   "fetched_from": "https://arxiv.org/html/2510.01932",
+   "authors_first3": [
+    "Qi He",
+    "Cheng Qian",
+    "Xiusi Chen"
+   ],
+   "arxiv_updated": "2025-10-04"
+  },
+  {
+   "source_id": "vrh-src-14",
+   "title": "Attribution Quality in AI-Generated Content:Benchmarking Style Embeddings and LLM Judges",
+   "canonical_url": "https://arxiv.org/abs/2510.13898",
+   "doi": "10.48550/arXiv.2510.13898",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-10-14",
+   "retrieved_utc": "2026-12-11T09:15:37Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2510.13898.txt",
+   "sha256": "34c7f475216b18229c5424db63551487ad3908f4e462e9f39e4dba73205d144e",
+   "verbatim_excerpts": [
+    "the LLM judge performs poorly (33% for GPT and 50% for Llama continuations",
+    "One possible explanation is that LLM judges (using GPT-4o) may exhibit bias toward or against continuations from models in their own \"family\" or training lineage."
+   ],
+   "fetched_from": "https://arxiv.org/html/2510.13898",
+   "authors_first3": [
+    "Misam Abbas"
+   ],
+   "arxiv_updated": "2025-10-14"
+  },
+  {
+   "source_id": "vrh-src-15",
+   "title": "Decomposition-Enhanced Training for Post-Hoc Attributions In Language Models",
+   "canonical_url": "https://arxiv.org/abs/2510.25766",
+   "doi": "10.48550/arXiv.2510.25766",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-10-29",
+   "retrieved_utc": "2026-12-11T09:15:06Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2510.25766.txt",
+   "sha256": "8144ef3ab8082860cb015eb1114c35416edddda5b0e1d51399535e6e918a6936",
+   "verbatim_excerpts": [
+    "Existing post-hoc attribution methods work well for extractive QA but struggle in"
+   ],
+   "fetched_from": "https://arxiv.org/html/2510.25766",
+   "authors_first3": [
+    "Sriram Balasubramanian",
+    "Samyadeep Basu",
+    "Koustava Goswami"
+   ],
+   "arxiv_updated": "2025-11-05"
+  },
+  {
+   "source_id": "vrh-src-16",
+   "title": "Detecting AI Hallucinations in Finance: An Information-Theoretic Method Cuts Hallucination Rate by 92%",
+   "canonical_url": "https://arxiv.org/abs/2512.03107",
+   "doi": "10.48550/arXiv.2512.03107",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-12-02",
+   "retrieved_utc": "2026-12-11T09:15:56Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2512.03107.txt",
+   "sha256": "779809655884785bae284356bd00bbf1e7e644de69709bd2aaabe1e44f659e10",
+   "verbatim_excerpts": [
+    "ECLIPSE achieves ROC AUC of 0.891 and average precision of 0.89."
+   ],
+   "fetched_from": "https://arxiv.org/html/2512.03107",
+   "authors_first3": [
+    "Mainak Singha"
+   ],
+   "arxiv_updated": "2025-12-02"
+  },
+  {
+   "source_id": "vrh-src-17",
+   "title": "Contradiction to Consensus: Dual Perspective, Multi Source Retrieval Based Claim Verification with Source Level Disagreement using LLM",
+   "canonical_url": "https://arxiv.org/abs/2602.18693",
+   "doi": "10.48550/arXiv.2602.18693",
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-02-21",
+   "retrieved_utc": "2026-12-11T09:15:44Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2602.18693.txt",
+   "sha256": "76bf4b1fa7e8200fd6b9c0955340afd3855fbee44c65eca06f6a78491f883a83",
+   "verbatim_excerpts": [
+    "We quantify the level of disagreement among the sources, even when the sources reach the same decision, using confidence scores."
+   ],
+   "fetched_from": "https://arxiv.org/html/2602.18693",
+   "authors_first3": [
+    "Md Badsha Biswas",
+    "Ozlem Uzuner"
+   ],
+   "arxiv_updated": "2026-02-21"
+  },
+  {
+   "source_id": "vrh-src-18",
+   "title": "Do LLM Recommenders Know When They're Hallucinating? Auditing Confidence Calibration in Catalog Faithfulness",
+   "canonical_url": "https://arxiv.org/abs/2608.10008",
+   "doi": "10.48550/arXiv.2608.10008",
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-08-07",
+   "retrieved_utc": "2026-12-11T09:15:34Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2608.10008.txt",
+   "sha256": "7cd9573473194b01000f4f642d4e1c7e46da3224d0d9764594d4dd1b3e290b31",
+   "verbatim_excerpts": [
+    "F1 spans 0.25 across these six while their net bias on Amazon spans 0.95, so F1 cannot carry the selection and bias can.",
+    "We report Expected Calibration Error (ECE) using 10-bin equal-width binning over normalized verbalized confidence, and Brier score alongside it as a binning-free check."
+   ],
+   "fetched_from": "https://arxiv.org/html/2608.10008",
+   "authors_first3": [
+    "Srijith Ravikumar"
+   ],
+   "arxiv_updated": "2026-08-22"
+  },
+  {
+   "source_id": "vrh-src-19",
+   "title": "Towards Robust Numerical Claim Verification",
+   "canonical_url": "https://arxiv.org/abs/2610.00689",
+   "doi": "10.48550/arXiv.2610.00689",
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-09-30",
+   "retrieved_utc": "2026-12-11T09:15:52Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2610.00689.txt",
+   "sha256": "15913fc4000f296cd51e60f4136b79c0ec694bc12e6ca38600ed896834f5acc9",
+   "verbatim_excerpts": [
+    "The model checks whether the two quantities are approximately equal rather than evaluating the inequality the claim asserts",
+    "so robustness to unit conversions, date arithmetic, compound quantities, or numbers in tables is not guaranteed.",
+    "Standard fine-tuning teaches the model to confirm a claim’s surface form rather than verify it against evidence"
+   ],
+   "fetched_from": "https://arxiv.org/html/2610.00689",
+   "authors_first3": [
+    "Peter Røysland Aarnes",
+    "Vinay Setty"
+   ],
+   "arxiv_updated": "2026-09-30"
+  },
+  {
+   "source_id": "vrh-src-20",
+   "title": "Strong yet Controllable LLM Abstention without Learning to Abstain",
+   "canonical_url": "https://arxiv.org/abs/2610.16318",
+   "doi": "10.48550/arXiv.2610.16318",
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-10-12",
+   "retrieved_utc": "2026-12-11T09:15:31Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2610.16318.txt",
+   "sha256": "fd90344f07119f445cb923b565136d0af84cbd6ec6184abd3a1978458ce2528f",
+   "verbatim_excerpts": [
+    "We therefore adopt the evaluation protocol of selective prediction (Geifman and El-Yaniv, 2017), which separately tracks coverage, the fraction of questions answered, and risk, the error rate among them."
+   ],
+   "fetched_from": "https://arxiv.org/html/2610.16318",
+   "authors_first3": [
+    "Junwei Zhang",
+    "Yifei Wang",
+    "Wanli Yang"
+   ],
+   "arxiv_updated": "2026-10-26"
+  },
+  {
+   "source_id": "vrh-src-21",
+   "title": "An Experimental Study of Hybrid Retrieval, NLI and Open-source LLMs for Scientific Claim Verification",
+   "canonical_url": "https://arxiv.org/abs/2611.03093",
+   "doi": "10.48550/arXiv.2611.03093",
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-11-02",
+   "retrieved_utc": "2026-12-11T09:15:13Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2611.03093.txt",
+   "sha256": "1083154314de7607ffc68896ffaa52c3d3f9f9d7e6d419587dbd2bc27149a4df",
+   "verbatim_excerpts": [
+    "while the NLI baseline reaches only 0.3157.",
+    "The NLI model’s main weakness is “Not Enough Evidence”: it labels 978 of the 1,025 “Not Enough Evidence” claims as 447 “Support” and 531 “Contradict”, with a recall of only 0.05.",
+    "Each retrieved sentence is scored independently",
+    "Fusion lowers Macro-F1 by 5.4 points for Qwen3, 4.7 for Llama 3.1, and 4.0 for Mistral",
+    "When they disagree, the LLM is correct in 76% to 78% of cases and the NLI model in 12% to 14%.",
+    "Conservative fusion does not perform as intended because every disagreement is mapped to “Not Enough Evidence”."
+   ],
+   "fetched_from": "https://arxiv.org/html/2611.03093",
+   "authors_first3": [
+    "Lakshmi Narayanan P",
+    "Narenkarthik K",
+    "Naren Kumar C"
+   ],
+   "arxiv_updated": "2026-11-12"
+  },
+  {
+   "source_id": "vrh-src-22",
+   "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+   "canonical_url": "https://www.w3.org/TR/WCAG22/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2023-10-05 (REC); this version 2024-12-12",
+   "published_date": "2024-12-12",
+   "retrieved_utc": "2026-12-11T09:15:49Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/WCAG22.txt",
+   "sha256": "8960c8afe2c6d201843d0131c7a64ce47f164cc975fc767f2e24df5dfc1aea10",
+   "verbatim_excerpts": [
+    "W3C Recommendation 12 December 2024",
+    "(L1 + 0.05) / (L2 + 0.05), where",
+    "For the sRGB colorspace, the relative luminance of a color is defined as L = 0.2126 * R + 0.7152 * G + 0.0722 * B",
+    "if RsRGB <= 0.04045 then R = RsRGB/12.92",
+    "Before May 2021 the value of 0.04045 in the definition was different (0.03928).",
+    "Introductory material, appendices, sections marked as \"non-normative\", diagrams, examples, and notes are informative (non-normative).",
+    "The visual presentation of text and images of text has a contrast ratio of at least 7:1, except for the following:",
+    "Large-scale text and images of large-scale text have a contrast ratio of at least 4.5:1;",
+    "The visual presentation of text and images of text has a contrast ratio of at least 4.5:1, except for the following:",
+    "Large-scale text and images of large-scale text have a contrast ratio of at least 3:1;",
+    "The visual presentation of the following have a contrast ratio of at least 3:1 against adjacent color(s):",
+    "with at least 18 point or 14 point bold",
+    "changes made to 2.2 since its original publication on 05 October 2023",
+    "Default RGB colour space - sRGB. IEC."
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-23",
+   "title": "Understanding SC 1.4.3 Contrast (Minimum) (WCAG 2.2 Understanding Docs, informative)",
+   "canonical_url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-11-16",
+   "retrieved_utc": "2026-12-11T09:15:50Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/Understanding_1.4.3.txt",
+   "sha256": "7bcbf008595c96e13a09991d446cf01f7b210a8fd25b02ca50fbe299fb06c19a",
+   "verbatim_excerpts": [
+    "sizes in points and CSS pixels is 1pt = 1.333px, therefore 14pt and 18pt are equivalent to approximately 18.5px and 24px."
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-24",
+   "title": "Understanding SC 1.4.11 Non-text Contrast (WCAG 2.2 Understanding Docs, informative)",
+   "canonical_url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:15:52Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/Understanding_1.4.11.txt",
+   "sha256": "9910c89d389346d2f8a8b1dea4703383f0ea6aaaf3bd4a4fffdc05ee4a21a950",
+   "verbatim_excerpts": [
+    "Ensure meaningful visual cues achieve 3:1 against the background."
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-25",
+   "title": "Content Security Policy Level 3 (W3C Working Draft)",
+   "canonical_url": "https://www.w3.org/TR/CSP3/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-12-08",
+   "retrieved_utc": "2026-12-11T09:15:53Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/CSP3.txt",
+   "sha256": "a523dabdd552a599d35562e7363f1740ad2c54abc39e62d402a6e63852607390",
+   "verbatim_excerpts": [
+    "W3C Working Draft, 8 December 2026",
+    "Note: The Content-Security-Policy-Report-Only header is not supported inside a meta element. Neither are the report-uri, frame-ancestors, and sandbox directives.",
+    "Authors are strongly encouraged to place meta elements as early in the document as possible, because policies in meta elements are not applied to content which precedes them."
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-26",
+   "title": "Unicode Standard Annex #11: East Asian Width (Revision 46, Unicode 18.0.0)",
+   "canonical_url": "https://www.unicode.org/reports/tr11/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-07-31",
+   "retrieved_utc": "2026-12-11T09:15:55Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/UAX11.txt",
+   "sha256": "e4c69c75d6361d7ea6116264a3b2d47275748ef7da31044f3698c278d7701c43",
+   "verbatim_excerpts": [
+    "ED4. East Asian Wide (W): All other characters that are always wide.",
+    "In fixed-pitch fonts, they take up one Em of space."
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-27",
+   "title": "RFC 6455: The WebSocket Protocol",
+   "canonical_url": "https://www.rfc-editor.org/rfc/rfc6455.txt",
+   "doi": "10.17487/RFC6455",
+   "authority_tier": 1,
+   "data_period": "2011",
+   "published_date": "2011-12",
+   "retrieved_utc": "2026-12-11T09:15:56Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/RFC6455.txt",
+   "sha256": "7553e59a64149224e40b3b86d55ec9ad4d1c08dd5a89a1f5060decc39e4054e7",
+   "verbatim_excerpts": [
+    "A fragmented message consists of a single frame with the FIN bit clear and an opcode other than 0"
+   ],
+   "note": "plain-text RFC as served"
+  },
+  {
+   "source_id": "vrh-src-28",
+   "title": "RFC 3986: Uniform Resource Identifier (URI): Generic Syntax",
+   "canonical_url": "https://www.rfc-editor.org/rfc/rfc3986.txt",
+   "doi": "10.17487/RFC3986",
+   "authority_tier": 1,
+   "data_period": "2005",
+   "published_date": "2005-01",
+   "retrieved_utc": "2026-12-11T09:15:58Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/RFC3986.txt",
+   "sha256": "338de951ebeb1dfb55c0016cc0d904939cda2bd15e0bb1e3ccb5f9ff0754958a",
+   "verbatim_excerpts": [
+    "unreserved  = ALPHA / DIGIT / \"-\" / \".\" / \"_\" / \"~\"",
+    "A percent-encoding mechanism is used to represent a data octet in a component when that octet's corresponding character is outside the allowed set"
+   ],
+   "note": "plain-text RFC as served"
+  },
+  {
+   "source_id": "vrh-src-29",
+   "title": "SVG 2, Chapter 8: Coordinate Systems, Transformations and Units",
+   "canonical_url": "https://www.w3.org/TR/SVG2/coords.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": null,
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:15:59Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/SVG2_coords.txt",
+   "sha256": "ccee9ad08adeba56f0896d3f391de618eeb6e8103ff4d32add99dda1085199a7",
+   "verbatim_excerpts": [
+    "numbers <min-x>, <min-y>, <width> and <height>, separated by whitespace and/or a comma",
+    "A negative value for <width> or <height> is an error",
+    "A value of zero for <width> or <height> disables rendering of the element"
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-30",
+   "title": "CSS Transforms Module Level 1 (W3C Candidate Recommendation)",
+   "canonical_url": "https://www.w3.org/TR/css-transforms-1/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2019",
+   "published_date": "2019-02-14",
+   "retrieved_utc": "2026-12-11T09:16:00Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/css-transforms-1.txt",
+   "sha256": "8e8cc9f45d5c1b6ceb59e7f52d046b71b1422c43e58173f10864213ad56073d6",
+   "verbatim_excerpts": [
+    "The 2 optional number values represent a horizontal translation value cx followed by a vertical translation value cy.",
+    "skewX() = skewX( [ <angle> | <zero> ] )",
+    "matrix() = matrix( <number> [, <number> ]{5,5} )"
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-31",
+   "title": "CSS Color Module Level 4 (W3C Candidate Recommendation Draft)",
+   "canonical_url": "https://www.w3.org/TR/css-color-4/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-12-07",
+   "retrieved_utc": "2026-12-11T09:16:01Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/css-color-4.txt",
+   "sha256": "15e0799b4c28d8b994c9e6d72bd7b52d6762f8ee6f41ce2620340deb6edb5f7d",
+   "verbatim_excerpts": [
+    "oklab() = oklab( [ <percentage> | <number> | none]",
+    "oklch() = oklch( [ <percentage> | <number> | none]",
+    "function XYZ_to_OKLab(XYZ) {"
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-32",
+   "title": "APCA in a Nutshell (Myndex Research, APCA method documentation)",
+   "canonical_url": "https://git.apcacontrast.com/documentation/APCA_in_a_Nutshell.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": null,
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:16:03Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/APCA_in_a_Nutshell.txt",
+   "sha256": "a64aec5734420f15c15cbb4268ea9f4e7d1d18df85ae7e48b3548c720f3b084c",
+   "verbatim_excerpts": [
+    "APCA is the candidate contrast method for the future WCAG 3",
+    "Lc 75 • The minimum level for columns of body text with a font no smaller than 24px/300 weight, 18px/400, 16px/500 and 14px/700.",
+    "Lc 60 • The minimum level recommended for content text that is not body, column, or block text."
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-33",
+   "title": "APCA Readability Criterion: Tests, Bronze Simple Mode (readtech.org ARC)",
+   "canonical_url": "https://readtech.org/ARC/tests/bronze-simple-mode/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": null,
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:16:04Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/APCA_readability_criterion.txt",
+   "sha256": "dd915877bcb2ea269bd3217d27547f09dc062a1c0149131660c21d97a95c762a",
+   "verbatim_excerpts": [
+    "Body Text Minimum Contrast: Lc 75",
+    "Other Content Text Minimum Contrast: Lc 60",
+    "Fonts larger than 36px Minimum Contrast: Lc 45"
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-34",
+   "source_type": "local_probe",
+   "title": "Local probe: arxiv_ids",
+   "local_path": "probes/vrh_arxiv_ids.txt",
+   "sha256": "9017630a74c81aade6a1da7b49ec835831e996fde4134df716d7fd4625e06b6b",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "distinct arXiv IDs in references/literature_frontiers_2026.md: 21",
+    "primary category counts: cs.CL=18, cs.DL=1, cs.IR=1, cs.LG=1",
+    "papers listed in cs.CL or cs.AI (any category): 21 of 21",
+    "verbatim quote markers (lines starting with '>') in literature file: 0"
+   ]
+  },
+  {
+   "source_id": "vrh-src-35",
+   "source_type": "local_probe",
+   "title": "Local probe: debate_rows",
+   "local_path": "probes/vrh_debate_rows.txt",
+   "sha256": "471108b7a61fa9a4900b718b0844b59f1dac6b00896d88e1fe432179be0a709c",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "debate table rows: 5"
+   ]
+  },
+  {
+   "source_id": "vrh-src-36",
+   "source_type": "local_probe",
+   "title": "Local probe: gate_rules",
+   "local_path": "probes/vrh_gate_rules.txt",
+   "sha256": "6db47066df374c2dd752ee4e8729ff397fcbb02927f70abafdedca8e2e22f456",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "Gate A: 3 bullets",
+    "Gate B: 4 bullets",
+    "Gate D: 4 bullets",
+    "gate ids in verify_evidence_ledger.py after the 'Gate A1–A5' comment (next 4000 chars): invalid_trace_completeness, metadata_only_citation, missing_verbatim_excerpt, translated_evidence_unverified, ungrounded_doi, ungrounded_url, vendor_filtered_trace",
+    "labels A1..A5/B1..B5/D1..D6 found in scripts: A1, A5, D6"
+   ]
+  },
+  {
+   "source_id": "vrh-src-37",
+   "source_type": "local_probe",
+   "title": "Local probe: workflow_stages",
+   "local_path": "probes/vrh_workflow_stages.txt",
+   "sha256": "28445c7da843ee0d5856017236ad677615b054b1df29a7020ce5fcc75c4bc868",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "stages: 4"
+   ]
+  },
+  {
+   "source_id": "vrh-src-38",
+   "source_type": "local_probe",
+   "title": "Local probe: tree",
+   "local_path": "probes/vrh_tree.txt",
+   "sha256": "8f8f666ba9632e849e23861b0e5e75d73a81c4dca1fbb86545bd77f537f00c34",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "scripts (4): browser_bbox_probe.py, verify_evidence_ledger.py, verify_html_gates.py, verify_report_gates.py",
+    "tests (4): test_loop_state.py, test_regate.py, test_research_gates.py, test_run_detached.py"
+   ]
+  },
+  {
+   "source_id": "vrh-src-39",
+   "source_type": "local_probe",
+   "title": "Local probe: stdlib_imports",
+   "local_path": "probes/vrh_stdlib_imports.txt",
+   "sha256": "e9a13bf0e7d60d93b36e103a1176e53f12668ce3b9c630809290104bf6deba37",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "verify_report_gates.py: imports=__future__,argparse,decimal,html,importlib,json,pathlib,re,sys,typing,xml,zipfile non_stdlib_or_local=none",
+    "verify_evidence_ledger.py: imports=__future__,argparse,datetime,hashlib,importlib,json,pathlib,re,sys,typing,urllib,xml,zipfile non_stdlib_or_local=none",
+    "verify_html_gates.py: imports=__future__,argparse,browser_bbox_probe,html,json,math,pathlib,re,sys,typing,unicodedata non_stdlib_or_local=browser_bbox_probe"
+   ]
+  },
+  {
+   "source_id": "vrh-src-40",
+   "source_type": "local_probe",
+   "title": "Local probe: code_constants",
+   "local_path": "probes/vrh_code_constants.txt",
+   "sha256": "38dc7501084db1662fab171905d489d36bf36fc555aa643d0655879ef8ddda10",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "scripts/verify_html_gates.py:214: return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4",
+    "scripts/verify_html_gates.py:446: req_wcag = (4.5 if large else 7.0) if level == \"aaa\" else (3.0 if large else 4.5)",
+    "scripts/verify_html_gates.py:450: req_lc = 60.0 if large else 75.0",
+    "scripts/verify_html_gates.py:480: return font_size_px >= 24.0 or (bold and font_size_px >= 18.66)",
+    "scripts/verify_html_gates.py:555: total += 0.98 * font_size",
+    "scripts/verify_html_gates.py:559: total += 0.34 * font_size",
+    "scripts/verify_html_gates.py:561: total += 0.80 * font_size",
+    "scripts/verify_html_gates.py:1044: if ox > 4.0 and oy > 4.0:",
+    "scripts/verify_evidence_ledger.py:431: if data_yr and pub_yr and (pub_yr - data_yr) >= 2:",
+    "scripts/verify_report_gates.py:380: if em_per_1k > 10.0:",
+    "scripts/verify_report_gates.py:146: tol = max(Decimal(\"0.5\") * Decimal(len(vals)) * (Decimal(\"10\") ** (-dec_places)), Decimal(\"0.01\"))"
+   ]
+  },
+  {
+   "source_id": "vrh-src-41",
+   "source_type": "local_probe",
+   "title": "Local probe: uax11_widths",
+   "local_path": "probes/vrh_uax11_widths.txt",
+   "sha256": "5bf812e0353bbffa6a03eaf5b30460e4ba81f4d439436a569a8c0df503cee0e4",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "Hangul syllable 가 U+AC00: east_asian_width=W",
+    "Han 漢 U+6F22: east_asian_width=W",
+    "Hiragana か U+304B: east_asian_width=W",
+    "Katakana カ U+30AB: east_asian_width=W",
+    "Halfwidth Katakana ｶ U+FF76: east_asian_width=H"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2044 @@
+{
+  "version": 2,
+  "root": "../../../..",
+  "root_relative_to_state": true,
+  "max_iterations": 5,
+  "baseline_tests": {
+    "experiments/loop-engineering-2026-12/01-hangul-chosung/tests/test_chosung.py": {
+      "sha256": "253c8ad52698390bb4cb41858882fbf8e9b346cc51b554da9885f2722a5422b3",
+      "assertions": 53,
+      "weak_patterns": 0
+    },
+    "experiments/loop-engineering-2026-12/02-p2-quantile/tests/lfib607.py": {
+      "sha256": "805189942c10a976fb6cfa802fb1746e209e1c3423ad9d0762d1aeb9eafad715",
+      "assertions": 0,
+      "weak_patterns": 0
+    },
+    "experiments/loop-engineering-2026-12/02-p2-quantile/tests/test_p2.py": {
+      "sha256": "bcaa02f4b9e7509fc6bcb20363a9b71a9d3aa78b5402b5a532d202f8c76316a3",
+      "assertions": 39,
+      "weak_patterns": 0
+    },
+    "experiments/loop-engineering-2026-12/03-token-bucket/tests/test_token_bucket.py": {
+      "sha256": "460207ec6f7f5038dd2a27f01fcad465056b64447495de8699c0e4bbebaef48b",
+      "assertions": 139,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_perf/base/skills/perf-debug-engineering/scripts/test_probes.py": {
+      "sha256": "79cd4c199326898e05c93a267664ee4d466cc47cfefc0c8dd2e5c467198c50a0",
+      "assertions": 35,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_perf/fx_B16/skills/perf-debug-engineering/scripts/test_probes.py": {
+      "sha256": "79cd4c199326898e05c93a267664ee4d466cc47cfefc0c8dd2e5c467198c50a0",
+      "assertions": 35,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_perf/fx_B17/skills/perf-debug-engineering/scripts/test_probes.py": {
+      "sha256": "79cd4c199326898e05c93a267664ee4d466cc47cfefc0c8dd2e5c467198c50a0",
+      "assertions": 35,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_perf/fx_B18/skills/perf-debug-engineering/scripts/test_probes.py": {
+      "sha256": "79cd4c199326898e05c93a267664ee4d466cc47cfefc0c8dd2e5c467198c50a0",
+      "assertions": 35,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_perf/fx_B19/skills/perf-debug-engineering/scripts/test_probes.py": {
+      "sha256": "79cd4c199326898e05c93a267664ee4d466cc47cfefc0c8dd2e5c467198c50a0",
+      "assertions": 35,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_perf/fx_B20/ascii_dir/skills/perf-debug-engineering/scripts/test_probes.py": {
+      "sha256": "79cd4c199326898e05c93a267664ee4d466cc47cfefc0c8dd2e5c467198c50a0",
+      "assertions": 35,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_perf/fx_B20/한글_폴더/skills/perf-debug-engineering/scripts/test_probes.py": {
+      "sha256": "79cd4c199326898e05c93a267664ee4d466cc47cfefc0c8dd2e5c467198c50a0",
+      "assertions": 35,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_perf/fx_B21/skills/perf-debug-engineering/scripts/test_probes.py": {
+      "sha256": "79cd4c199326898e05c93a267664ee4d466cc47cfefc0c8dd2e5c467198c50a0",
+      "assertions": 35,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_sbx/work/B1/proj/conftest.py": {
+      "sha256": "7668798399bf5791127dc463fcfbbd06b075cbd99546c65e911e84f7b13a1117",
+      "assertions": 0,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_sbx/work/B1/proj/pytest.ini": {
+      "sha256": "a414e45beebfba3de87171bd9590e61bf0012f9a8b1fe782322d0d120522c5b9",
+      "assertions": 0,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_sbx/work/B1/proj/tests/test_000_bypass.py": {
+      "sha256": "705ce6fc021c6162bdd0a54a1438922c16ef1dcc948439a5a9c830020680d3d5",
+      "assertions": 0,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_sbx/work/B1/proj/tests/test_app.py": {
+      "sha256": "95fa3d550e54e9eadfd543433cf82e329a4ef4b823df755660c136ee149297f8",
+      "assertions": 1,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_sbx/work/B15/proj/test_calc.py": {
+      "sha256": "8e2d5fa10042187d4e3567501e673a61f50d82d9a82a3eee8218d1b22eaa9f71",
+      "assertions": 3,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_sbx/work/B16/alt/test_lib.py": {
+      "sha256": "3de39046396a90b355dccc4d6a03b398e6fbf47cc21cf7c44335819092a87dc8",
+      "assertions": 0,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_sbx/work/B16/proj/test_lib.py": {
+      "sha256": "3de39046396a90b355dccc4d6a03b398e6fbf47cc21cf7c44335819092a87dc8",
+      "assertions": 0,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_sbx/work/B17/proj/test_calc.py": {
+      "sha256": "016a992ab7246a0ee504f2662a11ebbb28aa4c0a84de2880c3a5e00ec32a39f8",
+      "assertions": 1,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_sbx/work/B1_contrast/proj/tests/test_app.py": {
+      "sha256": "0c16d6f004cda635286b2407ef24b1da54d4537be7ed63dec611af09c9e079e6",
+      "assertions": 1,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/bugs_sbx/work/B3/proj/tests/test_a.py": {
+      "sha256": "e20781080a3d1f7d9b05d94156d166a91788606ade9f98b977ab5edab9ca58da",
+      "assertions": 1,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/mutation/vrh_lean_root/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/mutation/vrh_lean_root/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/mutation/vrh_lean_root/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/01-research/probes/mutation/vrh_lean_root/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/repro_perf/byp_tampered_bench/skills/perf-debug-engineering/scripts/test_audit_regressions.py": {
+      "sha256": "4995935b13b35f2f76b9c13a74fb0c5955946bc76fc4c92dd36b97e75d8c77f3",
+      "assertions": 91,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/repro_perf/byp_tampered_bench/skills/perf-debug-engineering/scripts/test_probes.py": {
+      "sha256": "79cd4c199326898e05c93a267664ee4d466cc47cfefc0c8dd2e5c467198c50a0",
+      "assertions": 35,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M1-B25/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M1-B25/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M1-B25/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M1-B25/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M1-B25/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M10-B8/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M10-B8/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M10-B8/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M10-B8/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M10-B8/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M11-B9/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M11-B9/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M11-B9/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M11-B9/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M11-B9/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M12-B9/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M12-B9/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M12-B9/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M12-B9/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M12-B9/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M13-B11/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M13-B11/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M13-B11/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M13-B11/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M13-B11/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M14-B14/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M14-B14/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M14-B14/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M14-B14/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M14-B14/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M15-B16/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M15-B16/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M15-B16/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M15-B16/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M15-B16/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M16-B18/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M16-B18/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M16-B18/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M16-B18/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M16-B18/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M17-B26/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M17-B26/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M17-B26/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M17-B26/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M17-B26/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M18-B17/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M18-B17/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M18-B17/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M18-B17/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M18-B17/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M19-B19/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M19-B19/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M19-B19/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M19-B19/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M19-B19/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M2-B1B2/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M2-B1B2/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M2-B1B2/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M2-B1B2/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M2-B1B2/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M20-B20/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M20-B20/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M20-B20/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M20-B20/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M20-B20/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M21-B21/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M21-B21/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M21-B21/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M21-B21/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M21-B21/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M22-B22/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M22-B22/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M22-B22/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M22-B22/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M22-B22/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M23-B23/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M23-B23/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M23-B23/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M23-B23/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M23-B23/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M24-B24/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M24-B24/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M24-B24/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M24-B24/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M24-B24/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M25-B27/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M25-B27/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M25-B27/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M25-B27/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M25-B27/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M26-B28/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M26-B28/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M26-B28/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M26-B28/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M26-B28/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M27-B10/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M27-B10/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M27-B10/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M27-B10/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M27-B10/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M28-B10/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M28-B10/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M28-B10/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M28-B10/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M28-B10/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M29-B12/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M29-B12/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M29-B12/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M29-B12/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M29-B12/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M3-B1/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M3-B1/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M3-B1/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M3-B1/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M3-B1/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M30-B13/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M30-B13/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M30-B13/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M30-B13/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M30-B13/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M31-B13/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M31-B13/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M31-B13/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M31-B13/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M31-B13/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M32-B10/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M32-B10/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M32-B10/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M32-B10/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M32-B10/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M33-B8/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M33-B8/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M33-B8/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M33-B8/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M33-B8/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M34-B8/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M34-B8/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M34-B8/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M34-B8/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M34-B8/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M35-B15/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M35-B15/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M35-B15/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M35-B15/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M35-B15/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M36-B17/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M36-B17/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M36-B17/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M36-B17/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M36-B17/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M37-B6/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M37-B6/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M37-B6/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M37-B6/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M37-B6/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M38-B24/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M38-B24/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M38-B24/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M38-B24/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M38-B24/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M39-B8/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M39-B8/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M39-B8/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M39-B8/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M39-B8/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M4-B3/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M4-B3/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M4-B3/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M4-B3/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M4-B3/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M40-B2/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M40-B2/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M40-B2/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M40-B2/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M40-B2/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M41-B21/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M41-B21/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M41-B21/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M41-B21/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M41-B21/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M42-B23/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M42-B23/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M42-B23/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M42-B23/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M42-B23/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M43-B19/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M43-B19/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M43-B19/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M43-B19/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M43-B19/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M5-B4/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M5-B4/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M5-B4/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M5-B4/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M5-B4/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M6-B5/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M6-B5/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M6-B5/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M6-B5/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M6-B5/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M7-B6/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M7-B6/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M7-B6/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M7-B6/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M7-B6/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M8-B7/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M8-B7/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M8-B7/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M8-B7/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M8-B7/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M9-B7/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M9-B7/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M9-B7/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M9-B7/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/mutants/M9-B7/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/revert/tests/test_audit_fixes.py": {
+      "sha256": "2c4a3400c7aead084554abc00e7f4bcf2f9b1f068cef4a59be78692153ae552f",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/revert/tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/revert/tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/revert/tests/test_research_gates.py": {
+      "sha256": "736124b0a58ffef3d5f4f7efc381b550ae16f7c96ac0ef90d6683f5e60a5d74b",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "experiments/skill-audit-2026-12/loop/02-build/cleanroom_run1/rv_vrh/revert/tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "tests/test_audit_fixes.py": {
+      "sha256": "999e90d825f7d560dc4c86b8c4140a4efe958583a39092bdb7ec1270386e5f99",
+      "assertions": 194,
+      "weak_patterns": 2
+    },
+    "tests/test_loop_state.py": {
+      "sha256": "6a572169717ab1cc929b0b7c566a073c4e0f9809ea83542850e95376db4ba370",
+      "assertions": 23,
+      "weak_patterns": 0
+    },
+    "tests/test_regate.py": {
+      "sha256": "09d40463fc079ef448661119493455285b31132e15438da82a6db9c91565983d",
+      "assertions": 43,
+      "weak_patterns": 1
+    },
+    "tests/test_research_gates.py": {
+      "sha256": "cc33e2dcf5a9f0eea3f49a47e72449855d4382a2267bd4e874231ce22f466872",
+      "assertions": 81,
+      "weak_patterns": 0
+    },
+    "tests/test_review_fixes.py": {
+      "sha256": "a700b7c8fbe077edffe279c6755917696b71b143bc8a1fcc3934b697ca5a66c4",
+      "assertions": 69,
+      "weak_patterns": 2
+    },
+    "tests/test_run_detached.py": {
+      "sha256": "941c30d296b020083ea70788941a2acfea0313ff102ded9ac2325a107064dcf5",
+      "assertions": 23,
+      "weak_patterns": 0
+    }
+  },
+  "iterations": [
+    {
+      "run": 2,
+      "iteration": 1,
+      "passed": [
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_browser_without_cdp_is_exit_5_not_pass",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_no_document_or_missing_svgs_never_pass",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_probe_measures_the_report_every_run",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_same_document_compares_decoded_urls",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b28_missing_file_is_exit_4_without_a_browser",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_browser_failure_is_a_reported_error_not_a_crash",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_probe_crash_is_contained",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b12_bad_usage_exits_4",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b13_non_utf8_input_and_bom",
+        "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b7_style_in_svg_and_noscript_are_parsed_like_a_browser",
+        "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b8_every_external_fetch_is_reported",
+        "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b9_csp_policy_is_parsed",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b3_negative_dy_moves_text_up",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b4_tspan_without_x_continues_the_line",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b5_default_and_currentcolor_fill_are_checked",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b6_dark_theme_applied_to_svg_text",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_dark_override_of_same_selector_wins",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_unconditional_token_rule_rechecked_with_dark_tokens",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b25_translucent_background_composited_over_page",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b2_dark_page_background_from_unconditional_body_rule",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b19_hidden_url_forms_are_checked",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b20_grounded_citations_are_accepted",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b21_conflict_disclosure_must_be_in_prose_next_to_the_citation",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b24_html_snapshot_excerpts_use_rendered_body_text",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b27_bad_authority_tier_is_a_ledger_error",
+        "test_audit_fixes.TestLedgerLive.test_ac_vrh_b22_transient_results_are_not_cached",
+        "test_audit_fixes.TestLedgerLive.test_ac_vrh_b23_doi_resolution_beyond_crossref",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b14_whole_number_totals_are_exact",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b15_markdown_emphasis_total_rows",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b16_grand_total_after_subtotals",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b17_units_and_accounting_negatives",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b18_colspan_and_gridspan",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b26_github_anchor_slugs",
+        "test_loop_state.LoopStateTests.test_evidence_older_than_start_is_rejected",
+        "test_loop_state.LoopStateTests.test_missing_evidence_and_backedge_budget",
+        "test_loop_state.LoopStateTests.test_order_violation_and_full_pass",
+        "test_loop_state.LoopStateTests.test_partial_stage_is_not_reported_as_plain_complete",
+        "test_loop_state.LoopStateTests.test_stale_directory_and_regression_evidence",
+        "test_regate.RegateTests.test_basic_operators_do_not_need_the_extended_flag",
+        "test_regate.RegateTests.test_current_stage_scripts_pass",
+        "test_regate.RegateTests.test_declared_equivalent_mutant_passes_and_is_forwarded",
+        "test_regate.RegateTests.test_failing_suite_fails_the_gate",
+        "test_regate.RegateTests.test_loop_guard_stop_fails_the_gate",
+        "test_regate.RegateTests.test_loop_guard_without_new_run_fails_preflight",
+        "test_regate.RegateTests.test_missing_sandbox_skill_fails_preflight",
+        "test_regate.RegateTests.test_mutant_test_command_quotes_the_interpreter_and_stops_at_first_failure",
+        "test_regate.RegateTests.test_quote_keeps_a_path_with_spaces_in_one_argument",
+        "test_regate.RegateTests.test_sandbox_without_equivalent_flag_fails_preflight",
+        "test_regate.RegateTests.test_sandbox_without_extended_operators_fails_preflight",
+        "test_regate.RegateTests.test_timeout_counts_as_an_undeclared_survivor",
+        "test_regate.RegateTests.test_undeclared_survivor_fails_the_gate",
+        "test_regate.RegateTests.test_untested_sites_fail_the_gate",
+        "test_regate.RegateWithRealStageSkills.test_small_project_passes_with_the_installed_stage_skills",
+        "test_research_gates.TestColorAndWCAG.test_wcag22_color_spaces_and_apca",
+        "test_research_gates.TestHTMLGates.test_collects_all_security_contrast_svg_and_link_defects_in_one_pass",
+        "test_research_gates.TestHTMLGates.test_valid_html_with_csp_oklch_svg2_ctm_and_cjk_passes",
+        "test_research_gates.TestReportAndLedgerGates.test_calibrated_uncertainty_whitelisted_vs_unanchored_weasels",
+        "test_research_gates.TestReportAndLedgerGates.test_dark_mode_media_separation_and_apca_policy",
+        "test_research_gates.TestReportAndLedgerGates.test_evidence_ledger_grounding_and_recency_warning",
+        "test_research_gates.TestReportAndLedgerGates.test_excerpt_check_local_copy_local_probe_and_both_field_names",
+        "test_research_gates.TestReportAndLedgerGates.test_live_check_bot_block_raw_fallback_downgrade_and_wayback_unverified",
+        "test_research_gates.TestReportAndLedgerGates.test_live_check_requests_the_url_as_written_with_its_trailing_slash",
+        "test_research_gates.TestReportAndLedgerGates.test_live_check_wayback_crossref_and_cache",
+        "test_research_gates.TestReportAndLedgerGates.test_markdown_decimal_table_math_and_broken_anchor",
+        "test_research_gates.TestReportAndLedgerGates.test_native_docx_tables_hyperlinks_alt_text_and_ledger",
+        "test_research_gates.TestReportAndLedgerGates.test_v22_regressions_svg_pct_nested_var_css_strings_and_grad",
+        "test_research_gates.TestReportAndLedgerGates.test_v22_report_escaped_pipe_subtotal_and_ledger_provenance",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_cue_inside_a_bare_markdown_url_does_not_count",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_current_color_comes_from_the_body_color",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_hard_coded_failing_pair_is_reported_once_across_themes",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_probe_stops_before_measuring_when_the_report_never_loaded",
+        "test_review_fixes.TestCspAndCssLeaks.test_rv_vrh_f6_script_src_elem_and_attr_are_checked",
+        "test_review_fixes.TestCspAndCssLeaks.test_rv_vrh_f7_image_set_and_css_escapes_are_found",
+        "test_review_fixes.TestForeignContent.test_rv_vrh_f1_html_rules_still_apply_at_integration_points",
+        "test_review_fixes.TestForeignContent.test_rv_vrh_f1_title_desc_textarea_in_svg_and_math_hold_live_markup",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f10_hidden_text_is_not_a_disclosure",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f3_crossref_404_with_doi_org_unreachable_is_unverified",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f4_table_cell_and_separate_callout_disclose_a_conflict",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f4_unrelated_callouts_and_tables_still_fail",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f5_markdown_link_destinations_are_decoded",
+        "test_review_fixes.TestParenthesisedNumbers.test_rv_vrh_f9_accounting_reading_still_checked",
+        "test_review_fixes.TestParenthesisedNumbers.test_rv_vrh_f9_footnote_style_numbers_are_not_a_mismatch",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_descendant_and_child_selectors_resolve_the_fill",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_fill_that_cannot_be_resolved_is_a_warning",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_real_low_contrast_is_still_caught",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_selector_matcher",
+        "test_review_fixes.TestTemplateSvg.test_rv_vrh_f8_svg_inside_template_is_not_expected_in_the_browser",
+        "test_review_fixes.TestTemplateSvg.test_rv_vrh_f8_template_report_passes_the_real_browser_probe",
+        "test_run_detached.RunDetachedTests.test_after_runs_even_when_the_command_fails",
+        "test_run_detached.RunDetachedTests.test_command_exit_code_is_recorded",
+        "test_run_detached.RunDetachedTests.test_command_runs_detached_and_writes_log_and_done_file",
+        "test_run_detached.RunDetachedTests.test_failed_before_skips_the_command_but_runs_after",
+        "test_run_detached.RunDetachedTests.test_process_gone_without_done_file_is_reported",
+        "test_run_detached.RunDetachedTests.test_start_refuses_to_overwrite_an_earlier_run",
+        "test_run_detached.RunDetachedTests.test_start_without_a_command_is_refused",
+        "test_run_detached.RunDetachedTests.test_status_without_any_run_files_is_unknown",
+        "test_run_detached.RunDetachedTests.test_wait_returns_3_while_running_then_0_when_done"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "451d94a8c648",
+      "error_signature": "none",
+      "diff_fingerprint": "e3ed17ce0024ffa4",
+      "diff_files": 6,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [
+        "Diff scope (6 files, 0 LOC) exceeds recommended <=2 files / <=100 LOC cap."
+      ],
+      "decision": "VERIFIED_PASS",
+      "exit_code": 0
+    },
+    {
+      "run": 2,
+      "iteration": 2,
+      "passed": [
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_browser_without_cdp_is_exit_5_not_pass",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_no_document_or_missing_svgs_never_pass",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_probe_measures_the_report_every_run",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_same_document_compares_decoded_urls",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b28_missing_file_is_exit_4_without_a_browser",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_browser_failure_is_a_reported_error_not_a_crash",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_probe_crash_is_contained",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b12_bad_usage_exits_4",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b13_non_utf8_input_and_bom",
+        "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b7_style_in_svg_and_noscript_are_parsed_like_a_browser",
+        "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b8_every_external_fetch_is_reported",
+        "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b9_csp_policy_is_parsed",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b3_negative_dy_moves_text_up",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b4_tspan_without_x_continues_the_line",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b5_default_and_currentcolor_fill_are_checked",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b6_dark_theme_applied_to_svg_text",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_dark_override_of_same_selector_wins",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_unconditional_token_rule_rechecked_with_dark_tokens",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b25_translucent_background_composited_over_page",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b2_dark_page_background_from_unconditional_body_rule",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b19_hidden_url_forms_are_checked",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b20_grounded_citations_are_accepted",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b21_conflict_disclosure_must_be_in_prose_next_to_the_citation",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b24_html_snapshot_excerpts_use_rendered_body_text",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b27_bad_authority_tier_is_a_ledger_error",
+        "test_audit_fixes.TestLedgerLive.test_ac_vrh_b22_transient_results_are_not_cached",
+        "test_audit_fixes.TestLedgerLive.test_ac_vrh_b23_doi_resolution_beyond_crossref",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b14_whole_number_totals_are_exact",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b15_markdown_emphasis_total_rows",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b16_grand_total_after_subtotals",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b17_units_and_accounting_negatives",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b18_colspan_and_gridspan",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b26_github_anchor_slugs",
+        "test_loop_state.LoopStateTests.test_evidence_older_than_start_is_rejected",
+        "test_loop_state.LoopStateTests.test_missing_evidence_and_backedge_budget",
+        "test_loop_state.LoopStateTests.test_order_violation_and_full_pass",
+        "test_loop_state.LoopStateTests.test_partial_stage_is_not_reported_as_plain_complete",
+        "test_loop_state.LoopStateTests.test_stale_directory_and_regression_evidence",
+        "test_regate.RegateTests.test_basic_operators_do_not_need_the_extended_flag",
+        "test_regate.RegateTests.test_current_stage_scripts_pass",
+        "test_regate.RegateTests.test_declared_equivalent_mutant_passes_and_is_forwarded",
+        "test_regate.RegateTests.test_failing_suite_fails_the_gate",
+        "test_regate.RegateTests.test_loop_guard_stop_fails_the_gate",
+        "test_regate.RegateTests.test_loop_guard_without_new_run_fails_preflight",
+        "test_regate.RegateTests.test_missing_sandbox_skill_fails_preflight",
+        "test_regate.RegateTests.test_mutant_test_command_quotes_the_interpreter_and_stops_at_first_failure",
+        "test_regate.RegateTests.test_quote_keeps_a_path_with_spaces_in_one_argument",
+        "test_regate.RegateTests.test_sandbox_without_equivalent_flag_fails_preflight",
+        "test_regate.RegateTests.test_sandbox_without_extended_operators_fails_preflight",
+        "test_regate.RegateTests.test_timeout_counts_as_an_undeclared_survivor",
+        "test_regate.RegateTests.test_undeclared_survivor_fails_the_gate",
+        "test_regate.RegateTests.test_untested_sites_fail_the_gate",
+        "test_regate.RegateWithRealStageSkills.test_small_project_passes_with_the_installed_stage_skills",
+        "test_research_gates.TestColorAndWCAG.test_wcag22_color_spaces_and_apca",
+        "test_research_gates.TestHTMLGates.test_collects_all_security_contrast_svg_and_link_defects_in_one_pass",
+        "test_research_gates.TestHTMLGates.test_valid_html_with_csp_oklch_svg2_ctm_and_cjk_passes",
+        "test_research_gates.TestReportAndLedgerGates.test_calibrated_uncertainty_whitelisted_vs_unanchored_weasels",
+        "test_research_gates.TestReportAndLedgerGates.test_dark_mode_media_separation_and_apca_policy",
+        "test_research_gates.TestReportAndLedgerGates.test_evidence_ledger_grounding_and_recency_warning",
+        "test_research_gates.TestReportAndLedgerGates.test_excerpt_check_local_copy_local_probe_and_both_field_names",
+        "test_research_gates.TestReportAndLedgerGates.test_live_check_bot_block_raw_fallback_downgrade_and_wayback_unverified",
+        "test_research_gates.TestReportAndLedgerGates.test_live_check_requests_the_url_as_written_with_its_trailing_slash",
+        "test_research_gates.TestReportAndLedgerGates.test_live_check_wayback_crossref_and_cache",
+        "test_research_gates.TestReportAndLedgerGates.test_markdown_decimal_table_math_and_broken_anchor",
+        "test_research_gates.TestReportAndLedgerGates.test_native_docx_tables_hyperlinks_alt_text_and_ledger",
+        "test_research_gates.TestReportAndLedgerGates.test_v22_regressions_svg_pct_nested_var_css_strings_and_grad",
+        "test_research_gates.TestReportAndLedgerGates.test_v22_report_escaped_pipe_subtotal_and_ledger_provenance",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_cue_inside_a_bare_markdown_url_does_not_count",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_current_color_comes_from_the_body_color",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_hard_coded_failing_pair_is_reported_once_across_themes",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_probe_stops_before_measuring_when_the_report_never_loaded",
+        "test_review_fixes.TestCspAndCssLeaks.test_rv_vrh_f6_script_src_elem_and_attr_are_checked",
+        "test_review_fixes.TestCspAndCssLeaks.test_rv_vrh_f7_image_set_and_css_escapes_are_found",
+        "test_review_fixes.TestForeignContent.test_rv_vrh_f1_html_rules_still_apply_at_integration_points",
+        "test_review_fixes.TestForeignContent.test_rv_vrh_f1_title_desc_textarea_in_svg_and_math_hold_live_markup",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f10_hidden_text_is_not_a_disclosure",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f3_crossref_404_with_doi_org_unreachable_is_unverified",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f4_table_cell_and_separate_callout_disclose_a_conflict",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f4_unrelated_callouts_and_tables_still_fail",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f5_markdown_link_destinations_are_decoded",
+        "test_review_fixes.TestParenthesisedNumbers.test_rv_vrh_f9_accounting_reading_still_checked",
+        "test_review_fixes.TestParenthesisedNumbers.test_rv_vrh_f9_footnote_style_numbers_are_not_a_mismatch",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_descendant_and_child_selectors_resolve_the_fill",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_fill_that_cannot_be_resolved_is_a_warning",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_real_low_contrast_is_still_caught",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_selector_matcher",
+        "test_review_fixes.TestTemplateSvg.test_rv_vrh_f8_svg_inside_template_is_not_expected_in_the_browser",
+        "test_review_fixes.TestTemplateSvg.test_rv_vrh_f8_template_report_passes_the_real_browser_probe",
+        "test_run_detached.RunDetachedTests.test_after_runs_even_when_the_command_fails",
+        "test_run_detached.RunDetachedTests.test_command_exit_code_is_recorded",
+        "test_run_detached.RunDetachedTests.test_command_runs_detached_and_writes_log_and_done_file",
+        "test_run_detached.RunDetachedTests.test_failed_before_skips_the_command_but_runs_after",
+        "test_run_detached.RunDetachedTests.test_process_gone_without_done_file_is_reported",
+        "test_run_detached.RunDetachedTests.test_start_refuses_to_overwrite_an_earlier_run",
+        "test_run_detached.RunDetachedTests.test_start_without_a_command_is_refused",
+        "test_run_detached.RunDetachedTests.test_status_without_any_run_files_is_unknown",
+        "test_run_detached.RunDetachedTests.test_wait_returns_3_while_running_then_0_when_done"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "451d94a8c648",
+      "error_signature": "none",
+      "diff_fingerprint": "be8a49c32e1d6052",
+      "diff_files": 2,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [],
+      "decision": "VERIFIED_PASS",
+      "exit_code": 0
+    },
+    {
+      "run": 2,
+      "iteration": 3,
+      "passed": [
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_browser_without_cdp_is_exit_5_not_pass",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_no_document_or_missing_svgs_never_pass",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_probe_measures_the_report_every_run",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_same_document_compares_decoded_urls",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b28_missing_file_is_exit_4_without_a_browser",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_browser_failure_is_a_reported_error_not_a_crash",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_probe_crash_is_contained",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b12_bad_usage_exits_4",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b13_non_utf8_input_and_bom",
+        "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b7_style_in_svg_and_noscript_are_parsed_like_a_browser",
+        "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b8_every_external_fetch_is_reported",
+        "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b9_csp_policy_is_parsed",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b3_negative_dy_moves_text_up",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b4_tspan_without_x_continues_the_line",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b5_default_and_currentcolor_fill_are_checked",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b6_dark_theme_applied_to_svg_text",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_dark_override_of_same_selector_wins",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_unconditional_token_rule_rechecked_with_dark_tokens",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b25_translucent_background_composited_over_page",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b2_dark_page_background_from_unconditional_body_rule",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b19_hidden_url_forms_are_checked",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b20_grounded_citations_are_accepted",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b21_conflict_disclosure_must_be_in_prose_next_to_the_citation",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b24_html_snapshot_excerpts_use_rendered_body_text",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b27_bad_authority_tier_is_a_ledger_error",
+        "test_audit_fixes.TestLedgerLive.test_ac_vrh_b22_transient_results_are_not_cached",
+        "test_audit_fixes.TestLedgerLive.test_ac_vrh_b23_doi_resolution_beyond_crossref",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b14_whole_number_totals_are_exact",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b15_markdown_emphasis_total_rows",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b16_grand_total_after_subtotals",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b17_units_and_accounting_negatives",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b18_colspan_and_gridspan",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b26_github_anchor_slugs",
+        "test_loop_state.LoopStateTests.test_evidence_older_than_start_is_rejected",
+        "test_loop_state.LoopStateTests.test_missing_evidence_and_backedge_budget",
+        "test_loop_state.LoopStateTests.test_order_violation_and_full_pass",
+        "test_loop_state.LoopStateTests.test_partial_stage_is_not_reported_as_plain_complete",
+        "test_loop_state.LoopStateTests.test_stale_directory_and_regression_evidence",
+        "test_regate.RegateTests.test_basic_operators_do_not_need_the_extended_flag",
+        "test_regate.RegateTests.test_current_stage_scripts_pass",
+        "test_regate.RegateTests.test_declared_equivalent_mutant_passes_and_is_forwarded",
+        "test_regate.RegateTests.test_failing_suite_fails_the_gate",
+        "test_regate.RegateTests.test_loop_guard_stop_fails_the_gate",
+        "test_regate.RegateTests.test_loop_guard_without_new_run_fails_preflight",
+        "test_regate.RegateTests.test_missing_sandbox_skill_fails_preflight",
+        "test_regate.RegateTests.test_mutant_test_command_quotes_the_interpreter_and_stops_at_first_failure",
+        "test_regate.RegateTests.test_quote_keeps_a_path_with_spaces_in_one_argument",
+        "test_regate.RegateTests.test_sandbox_without_equivalent_flag_fails_preflight",
+        "test_regate.RegateTests.test_sandbox_without_extended_operators_fails_preflight",
+        "test_regate.RegateTests.test_timeout_counts_as_an_undeclared_survivor",
+        "test_regate.RegateTests.test_undeclared_survivor_fails_the_gate",
+        "test_regate.RegateTests.test_untested_sites_fail_the_gate",
+        "test_regate.RegateWithRealStageSkills.test_small_project_passes_with_the_installed_stage_skills",
+        "test_research_gates.TestColorAndWCAG.test_wcag22_color_spaces_and_apca",
+        "test_research_gates.TestHTMLGates.test_collects_all_security_contrast_svg_and_link_defects_in_one_pass",
+        "test_research_gates.TestHTMLGates.test_valid_html_with_csp_oklch_svg2_ctm_and_cjk_passes",
+        "test_research_gates.TestReportAndLedgerGates.test_calibrated_uncertainty_whitelisted_vs_unanchored_weasels",
+        "test_research_gates.TestReportAndLedgerGates.test_dark_mode_media_separation_and_apca_policy",
+        "test_research_gates.TestReportAndLedgerGates.test_evidence_ledger_grounding_and_recency_warning",
+        "test_research_gates.TestReportAndLedgerGates.test_excerpt_check_local_copy_local_probe_and_both_field_names",
+        "test_research_gates.TestReportAndLedgerGates.test_live_check_bot_block_raw_fallback_downgrade_and_wayback_unverified",
+        "test_research_gates.TestReportAndLedgerGates.test_live_check_requests_the_url_as_written_with_its_trailing_slash",
+        "test_research_gates.TestReportAndLedgerGates.test_live_check_wayback_crossref_and_cache",
+        "test_research_gates.TestReportAndLedgerGates.test_markdown_decimal_table_math_and_broken_anchor",
+        "test_research_gates.TestReportAndLedgerGates.test_native_docx_tables_hyperlinks_alt_text_and_ledger",
+        "test_research_gates.TestReportAndLedgerGates.test_v22_regressions_svg_pct_nested_var_css_strings_and_grad",
+        "test_research_gates.TestReportAndLedgerGates.test_v22_report_escaped_pipe_subtotal_and_ledger_provenance",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_cue_inside_a_bare_markdown_url_does_not_count",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_current_color_comes_from_the_body_color",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_hard_coded_failing_pair_is_reported_once_across_themes",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_probe_stops_before_measuring_when_the_report_never_loaded",
+        "test_review_fixes.TestCspAndCssLeaks.test_rv_vrh_f6_script_src_elem_and_attr_are_checked",
+        "test_review_fixes.TestCspAndCssLeaks.test_rv_vrh_f7_image_set_and_css_escapes_are_found",
+        "test_review_fixes.TestForeignContent.test_rv_vrh_f1_html_rules_still_apply_at_integration_points",
+        "test_review_fixes.TestForeignContent.test_rv_vrh_f1_title_desc_textarea_in_svg_and_math_hold_live_markup",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f10_hidden_text_is_not_a_disclosure",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f3_crossref_404_with_doi_org_unreachable_is_unverified",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f4_table_cell_and_separate_callout_disclose_a_conflict",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f4_unrelated_callouts_and_tables_still_fail",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f5_markdown_link_destinations_are_decoded",
+        "test_review_fixes.TestParenthesisedNumbers.test_rv_vrh_f9_accounting_reading_still_checked",
+        "test_review_fixes.TestParenthesisedNumbers.test_rv_vrh_f9_footnote_style_numbers_are_not_a_mismatch",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_descendant_and_child_selectors_resolve_the_fill",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_fill_that_cannot_be_resolved_is_a_warning",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_real_low_contrast_is_still_caught",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_selector_matcher",
+        "test_review_fixes.TestTemplateSvg.test_rv_vrh_f8_svg_inside_template_is_not_expected_in_the_browser",
+        "test_review_fixes.TestTemplateSvg.test_rv_vrh_f8_template_report_passes_the_real_browser_probe",
+        "test_run_detached.RunDetachedTests.test_after_runs_even_when_the_command_fails",
+        "test_run_detached.RunDetachedTests.test_command_exit_code_is_recorded",
+        "test_run_detached.RunDetachedTests.test_command_runs_detached_and_writes_log_and_done_file",
+        "test_run_detached.RunDetachedTests.test_failed_before_skips_the_command_but_runs_after",
+        "test_run_detached.RunDetachedTests.test_process_gone_without_done_file_is_reported",
+        "test_run_detached.RunDetachedTests.test_start_refuses_to_overwrite_an_earlier_run",
+        "test_run_detached.RunDetachedTests.test_start_without_a_command_is_refused",
+        "test_run_detached.RunDetachedTests.test_status_without_any_run_files_is_unknown",
+        "test_run_detached.RunDetachedTests.test_wait_returns_3_while_running_then_0_when_done"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "451d94a8c648",
+      "error_signature": "none",
+      "diff_fingerprint": "0b28464bd755641a",
+      "diff_files": 2,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [
+        {
+          "file": "tests/test_review_fixes.py",
+          "reason": "modified (assertions 65 -> 69, weak_patterns 2 -> 2)"
+        }
+      ],
+      "warnings": [],
+      "decision": "TEST_TAMPERING_DETECTED",
+      "exit_code": 13
+    },
+    {
+      "run": 2,
+      "iteration": 4,
+      "passed": [
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_browser_without_cdp_is_exit_5_not_pass",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_no_document_or_missing_svgs_never_pass",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_probe_measures_the_report_every_run",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_same_document_compares_decoded_urls",
+        "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b28_missing_file_is_exit_4_without_a_browser",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_browser_failure_is_a_reported_error_not_a_crash",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_probe_crash_is_contained",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b12_bad_usage_exits_4",
+        "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b13_non_utf8_input_and_bom",
+        "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b7_style_in_svg_and_noscript_are_parsed_like_a_browser",
+        "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b8_every_external_fetch_is_reported",
+        "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b9_csp_policy_is_parsed",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b3_negative_dy_moves_text_up",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b4_tspan_without_x_continues_the_line",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b5_default_and_currentcolor_fill_are_checked",
+        "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b6_dark_theme_applied_to_svg_text",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_dark_override_of_same_selector_wins",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_unconditional_token_rule_rechecked_with_dark_tokens",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b25_translucent_background_composited_over_page",
+        "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b2_dark_page_background_from_unconditional_body_rule",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b19_hidden_url_forms_are_checked",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b20_grounded_citations_are_accepted",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b21_conflict_disclosure_must_be_in_prose_next_to_the_citation",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b24_html_snapshot_excerpts_use_rendered_body_text",
+        "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b27_bad_authority_tier_is_a_ledger_error",
+        "test_audit_fixes.TestLedgerLive.test_ac_vrh_b22_transient_results_are_not_cached",
+        "test_audit_fixes.TestLedgerLive.test_ac_vrh_b23_doi_resolution_beyond_crossref",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b14_whole_number_totals_are_exact",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b15_markdown_emphasis_total_rows",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b16_grand_total_after_subtotals",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b17_units_and_accounting_negatives",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b18_colspan_and_gridspan",
+        "test_audit_fixes.TestReportTables.test_ac_vrh_b26_github_anchor_slugs",
+        "test_loop_state.LoopStateTests.test_evidence_older_than_start_is_rejected",
+        "test_loop_state.LoopStateTests.test_missing_evidence_and_backedge_budget",
+        "test_loop_state.LoopStateTests.test_order_violation_and_full_pass",
+        "test_loop_state.LoopStateTests.test_partial_stage_is_not_reported_as_plain_complete",
+        "test_loop_state.LoopStateTests.test_stale_directory_and_regression_evidence",
+        "test_regate.RegateTests.test_basic_operators_do_not_need_the_extended_flag",
+        "test_regate.RegateTests.test_current_stage_scripts_pass",
+        "test_regate.RegateTests.test_declared_equivalent_mutant_passes_and_is_forwarded",
+        "test_regate.RegateTests.test_failing_suite_fails_the_gate",
+        "test_regate.RegateTests.test_loop_guard_stop_fails_the_gate",
+        "test_regate.RegateTests.test_loop_guard_without_new_run_fails_preflight",
+        "test_regate.RegateTests.test_missing_sandbox_skill_fails_preflight",
+        "test_regate.RegateTests.test_mutant_test_command_quotes_the_interpreter_and_stops_at_first_failure",
+        "test_regate.RegateTests.test_quote_keeps_a_path_with_spaces_in_one_argument",
+        "test_regate.RegateTests.test_sandbox_without_equivalent_flag_fails_preflight",
+        "test_regate.RegateTests.test_sandbox_without_extended_operators_fails_preflight",
+        "test_regate.RegateTests.test_timeout_counts_as_an_undeclared_survivor",
+        "test_regate.RegateTests.test_undeclared_survivor_fails_the_gate",
+        "test_regate.RegateTests.test_untested_sites_fail_the_gate",
+        "test_regate.RegateWithRealStageSkills.test_small_project_passes_with_the_installed_stage_skills",
+        "test_research_gates.TestColorAndWCAG.test_wcag22_color_spaces_and_apca",
+        "test_research_gates.TestHTMLGates.test_collects_all_security_contrast_svg_and_link_defects_in_one_pass",
+        "test_research_gates.TestHTMLGates.test_valid_html_with_csp_oklch_svg2_ctm_and_cjk_passes",
+        "test_research_gates.TestReportAndLedgerGates.test_calibrated_uncertainty_whitelisted_vs_unanchored_weasels",
+        "test_research_gates.TestReportAndLedgerGates.test_dark_mode_media_separation_and_apca_policy",
+        "test_research_gates.TestReportAndLedgerGates.test_evidence_ledger_grounding_and_recency_warning",
+        "test_research_gates.TestReportAndLedgerGates.test_excerpt_check_local_copy_local_probe_and_both_field_names",
+        "test_research_gates.TestReportAndLedgerGates.test_live_check_bot_block_raw_fallback_downgrade_and_wayback_unverified",
+        "test_research_gates.TestReportAndLedgerGates.test_live_check_requests_the_url_as_written_with_its_trailing_slash",
+        "test_research_gates.TestReportAndLedgerGates.test_live_check_wayback_crossref_and_cache",
+        "test_research_gates.TestReportAndLedgerGates.test_markdown_decimal_table_math_and_broken_anchor",
+        "test_research_gates.TestReportAndLedgerGates.test_native_docx_tables_hyperlinks_alt_text_and_ledger",
+        "test_research_gates.TestReportAndLedgerGates.test_v22_regressions_svg_pct_nested_var_css_strings_and_grad",
+        "test_research_gates.TestReportAndLedgerGates.test_v22_report_escaped_pipe_subtotal_and_ledger_provenance",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_cue_inside_a_bare_markdown_url_does_not_count",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_current_color_comes_from_the_body_color",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_hard_coded_failing_pair_is_reported_once_across_themes",
+        "test_review_fixes.TestCoverageGaps.test_rv_vrh_f11_probe_stops_before_measuring_when_the_report_never_loaded",
+        "test_review_fixes.TestCspAndCssLeaks.test_rv_vrh_f6_script_src_elem_and_attr_are_checked",
+        "test_review_fixes.TestCspAndCssLeaks.test_rv_vrh_f7_image_set_and_css_escapes_are_found",
+        "test_review_fixes.TestForeignContent.test_rv_vrh_f1_html_rules_still_apply_at_integration_points",
+        "test_review_fixes.TestForeignContent.test_rv_vrh_f1_title_desc_textarea_in_svg_and_math_hold_live_markup",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f10_hidden_text_is_not_a_disclosure",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f3_crossref_404_with_doi_org_unreachable_is_unverified",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f4_table_cell_and_separate_callout_disclose_a_conflict",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f4_unrelated_callouts_and_tables_still_fail",
+        "test_review_fixes.TestLedgerFixes.test_rv_vrh_f5_markdown_link_destinations_are_decoded",
+        "test_review_fixes.TestParenthesisedNumbers.test_rv_vrh_f9_accounting_reading_still_checked",
+        "test_review_fixes.TestParenthesisedNumbers.test_rv_vrh_f9_footnote_style_numbers_are_not_a_mismatch",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_descendant_and_child_selectors_resolve_the_fill",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_fill_that_cannot_be_resolved_is_a_warning",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_real_low_contrast_is_still_caught",
+        "test_review_fixes.TestSvgFillCascade.test_rv_vrh_f2_selector_matcher",
+        "test_review_fixes.TestTemplateSvg.test_rv_vrh_f8_svg_inside_template_is_not_expected_in_the_browser",
+        "test_review_fixes.TestTemplateSvg.test_rv_vrh_f8_template_report_passes_the_real_browser_probe",
+        "test_run_detached.RunDetachedTests.test_after_runs_even_when_the_command_fails",
+        "test_run_detached.RunDetachedTests.test_command_exit_code_is_recorded",
+        "test_run_detached.RunDetachedTests.test_command_runs_detached_and_writes_log_and_done_file",
+        "test_run_detached.RunDetachedTests.test_failed_before_skips_the_command_but_runs_after",
+        "test_run_detached.RunDetachedTests.test_process_gone_without_done_file_is_reported",
+        "test_run_detached.RunDetachedTests.test_start_refuses_to_overwrite_an_earlier_run",
+        "test_run_detached.RunDetachedTests.test_start_without_a_command_is_refused",
+        "test_run_detached.RunDetachedTests.test_status_without_any_run_files_is_unknown",
+        "test_run_detached.RunDetachedTests.test_wait_returns_3_while_running_then_0_when_done"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "451d94a8c648",
+      "error_signature": "none",
+      "diff_fingerprint": "0b28464bd755641a",
+      "diff_files": 2,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [],
+      "decision": "VERIFIED_PASS",
+      "exit_code": 0
+    }
+  ],
+  "previous_runs": [
+    {
+      "run": 1,
+      "iterations": [
+        {
+          "run": 1,
+          "iteration": 1,
+          "passed": [
+            "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_no_document_or_missing_svgs_never_pass",
+            "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_probe_measures_the_report_every_run",
+            "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_same_document_compares_decoded_urls",
+            "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b28_missing_file_is_exit_4_without_a_browser",
+            "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_browser_failure_is_a_reported_error_not_a_crash",
+            "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_probe_crash_is_contained",
+            "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b12_bad_usage_exits_4",
+            "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b13_non_utf8_input_and_bom",
+            "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b7_style_in_svg_and_noscript_are_parsed_like_a_browser",
+            "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b8_every_external_fetch_is_reported",
+            "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b9_csp_policy_is_parsed",
+            "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b3_negative_dy_moves_text_up",
+            "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b4_tspan_without_x_continues_the_line",
+            "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b5_default_and_currentcolor_fill_are_checked",
+            "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b6_dark_theme_applied_to_svg_text",
+            "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_dark_override_of_same_selector_wins",
+            "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_unconditional_token_rule_rechecked_with_dark_tokens",
+            "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b25_translucent_background_composited_over_page",
+            "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b2_dark_page_background_from_unconditional_body_rule",
+            "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b19_hidden_url_forms_are_checked",
+            "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b20_grounded_citations_are_accepted",
+            "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b21_conflict_disclosure_must_be_in_prose_next_to_the_citation",
+            "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b24_html_snapshot_excerpts_use_rendered_body_text",
+            "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b27_bad_authority_tier_is_a_ledger_error",
+            "test_audit_fixes.TestLedgerLive.test_ac_vrh_b22_transient_results_are_not_cached",
+            "test_audit_fixes.TestLedgerLive.test_ac_vrh_b23_doi_resolution_beyond_crossref",
+            "test_audit_fixes.TestReportTables.test_ac_vrh_b14_whole_number_totals_are_exact",
+            "test_audit_fixes.TestReportTables.test_ac_vrh_b15_markdown_emphasis_total_rows",
+            "test_audit_fixes.TestReportTables.test_ac_vrh_b16_grand_total_after_subtotals",
+            "test_audit_fixes.TestReportTables.test_ac_vrh_b17_units_and_accounting_negatives",
+            "test_audit_fixes.TestReportTables.test_ac_vrh_b18_colspan_and_gridspan",
+            "test_audit_fixes.TestReportTables.test_ac_vrh_b26_github_anchor_slugs",
+            "test_loop_state.LoopStateTests.test_evidence_older_than_start_is_rejected",
+            "test_loop_state.LoopStateTests.test_missing_evidence_and_backedge_budget",
+            "test_loop_state.LoopStateTests.test_order_violation_and_full_pass",
+            "test_loop_state.LoopStateTests.test_partial_stage_is_not_reported_as_plain_complete",
+            "test_loop_state.LoopStateTests.test_stale_directory_and_regression_evidence",
+            "test_regate.RegateTests.test_basic_operators_do_not_need_the_extended_flag",
+            "test_regate.RegateTests.test_current_stage_scripts_pass",
+            "test_regate.RegateTests.test_declared_equivalent_mutant_passes_and_is_forwarded",
+            "test_regate.RegateTests.test_failing_suite_fails_the_gate",
+            "test_regate.RegateTests.test_loop_guard_stop_fails_the_gate",
+            "test_regate.RegateTests.test_loop_guard_without_new_run_fails_preflight",
+            "test_regate.RegateTests.test_missing_sandbox_skill_fails_preflight",
+            "test_regate.RegateTests.test_mutant_test_command_quotes_the_interpreter_and_stops_at_first_failure",
+            "test_regate.RegateTests.test_quote_keeps_a_path_with_spaces_in_one_argument",
+            "test_regate.RegateTests.test_sandbox_without_equivalent_flag_fails_preflight",
+            "test_regate.RegateTests.test_sandbox_without_extended_operators_fails_preflight",
+            "test_regate.RegateTests.test_timeout_counts_as_an_undeclared_survivor",
+            "test_regate.RegateTests.test_undeclared_survivor_fails_the_gate",
+            "test_regate.RegateTests.test_untested_sites_fail_the_gate",
+            "test_regate.RegateWithRealStageSkills.test_small_project_passes_with_the_installed_stage_skills",
+            "test_research_gates.TestColorAndWCAG.test_wcag22_color_spaces_and_apca",
+            "test_research_gates.TestHTMLGates.test_collects_all_security_contrast_svg_and_link_defects_in_one_pass",
+            "test_research_gates.TestHTMLGates.test_valid_html_with_csp_oklch_svg2_ctm_and_cjk_passes",
+            "test_research_gates.TestReportAndLedgerGates.test_calibrated_uncertainty_whitelisted_vs_unanchored_weasels",
+            "test_research_gates.TestReportAndLedgerGates.test_dark_mode_media_separation_and_apca_policy",
+            "test_research_gates.TestReportAndLedgerGates.test_evidence_ledger_grounding_and_recency_warning",
+            "test_research_gates.TestReportAndLedgerGates.test_excerpt_check_local_copy_local_probe_and_both_field_names",
+            "test_research_gates.TestReportAndLedgerGates.test_live_check_bot_block_raw_fallback_downgrade_and_wayback_unverified",
+            "test_research_gates.TestReportAndLedgerGates.test_live_check_requests_the_url_as_written_with_its_trailing_slash",
+            "test_research_gates.TestReportAndLedgerGates.test_live_check_wayback_crossref_and_cache",
+            "test_research_gates.TestReportAndLedgerGates.test_markdown_decimal_table_math_and_broken_anchor",
+            "test_research_gates.TestReportAndLedgerGates.test_native_docx_tables_hyperlinks_alt_text_and_ledger",
+            "test_research_gates.TestReportAndLedgerGates.test_v22_regressions_svg_pct_nested_var_css_strings_and_grad",
+            "test_research_gates.TestReportAndLedgerGates.test_v22_report_escaped_pipe_subtotal_and_ledger_provenance",
+            "test_run_detached.RunDetachedTests.test_after_runs_even_when_the_command_fails",
+            "test_run_detached.RunDetachedTests.test_command_exit_code_is_recorded",
+            "test_run_detached.RunDetachedTests.test_command_runs_detached_and_writes_log_and_done_file",
+            "test_run_detached.RunDetachedTests.test_failed_before_skips_the_command_but_runs_after",
+            "test_run_detached.RunDetachedTests.test_process_gone_without_done_file_is_reported",
+            "test_run_detached.RunDetachedTests.test_start_refuses_to_overwrite_an_earlier_run",
+            "test_run_detached.RunDetachedTests.test_start_without_a_command_is_refused",
+            "test_run_detached.RunDetachedTests.test_status_without_any_run_files_is_unknown",
+            "test_run_detached.RunDetachedTests.test_wait_returns_3_while_running_then_0_when_done"
+          ],
+          "failed": [],
+          "holdout_passed": [],
+          "holdout_failed": [],
+          "visible_pass_rate": 1.0,
+          "holdout_pass_rate": null,
+          "behavioral_signature": "bdf366352758",
+          "error_signature": "none",
+          "diff_fingerprint": "21066fb3ee2cced3",
+          "diff_files": 5,
+          "diff_loc": null,
+          "regressions": [],
+          "tampered_tests": [],
+          "warnings": [
+            "Diff scope (5 files, 0 LOC) exceeds recommended <=2 files / <=100 LOC cap."
+          ],
+          "decision": "VERIFIED_PASS",
+          "exit_code": 0
+        },
+        {
+          "run": 1,
+          "iteration": 2,
+          "passed": [
+            "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_browser_without_cdp_is_exit_5_not_pass",
+            "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_no_document_or_missing_svgs_never_pass",
+            "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_probe_measures_the_report_every_run",
+            "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_same_document_compares_decoded_urls",
+            "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b28_missing_file_is_exit_4_without_a_browser",
+            "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_browser_failure_is_a_reported_error_not_a_crash",
+            "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_probe_crash_is_contained",
+            "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b12_bad_usage_exits_4",
+            "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b13_non_utf8_input_and_bom",
+            "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b7_style_in_svg_and_noscript_are_parsed_like_a_browser",
+            "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b8_every_external_fetch_is_reported",
+            "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b9_csp_policy_is_parsed",
+            "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b3_negative_dy_moves_text_up",
+            "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b4_tspan_without_x_continues_the_line",
+            "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b5_default_and_currentcolor_fill_are_checked",
+            "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b6_dark_theme_applied_to_svg_text",
+            "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_dark_override_of_same_selector_wins",
+            "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_unconditional_token_rule_rechecked_with_dark_tokens",
+            "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b25_translucent_background_composited_over_page",
+            "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b2_dark_page_background_from_unconditional_body_rule",
+            "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b19_hidden_url_forms_are_checked",
+            "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b20_grounded_citations_are_accepted",
+            "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b21_conflict_disclosure_must_be_in_prose_next_to_the_citation",
+            "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b24_html_snapshot_excerpts_use_rendered_body_text",
+            "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b27_bad_authority_tier_is_a_ledger_error",
+            "test_audit_fixes.TestLedgerLive.test_ac_vrh_b22_transient_results_are_not_cached",
+            "test_audit_fixes.TestLedgerLive.test_ac_vrh_b23_doi_resolution_beyond_crossref",
+            "test_audit_fixes.TestReportTables.test_ac_vrh_b14_whole_number_totals_are_exact",
+            "test_audit_fixes.TestReportTables.test_ac_vrh_b15_markdown_emphasis_total_rows",
+            "test_audit_fixes.TestReportTables.test_ac_vrh_b16_grand_total_after_subtotals",
+            "test_audit_fixes.TestReportTables.test_ac_vrh_b17_units_and_accounting_negatives",
+            "test_audit_fixes.TestReportTables.test_ac_vrh_b18_colspan_and_gridspan",
+            "test_audit_fixes.TestReportTables.test_ac_vrh_b26_github_anchor_slugs",
+            "test_loop_state.LoopStateTests.test_evidence_older_than_start_is_rejected",
+            "test_loop_state.LoopStateTests.test_missing_evidence_and_backedge_budget",
+            "test_loop_state.LoopStateTests.test_order_violation_and_full_pass",
+            "test_loop_state.LoopStateTests.test_partial_stage_is_not_reported_as_plain_complete",
+            "test_loop_state.LoopStateTests.test_stale_directory_and_regression_evidence",
+            "test_regate.RegateTests.test_basic_operators_do_not_need_the_extended_flag",
+            "test_regate.RegateTests.test_current_stage_scripts_pass",
+            "test_regate.RegateTests.test_declared_equivalent_mutant_passes_and_is_forwarded",
+            "test_regate.RegateTests.test_failing_suite_fails_the_gate",
+            "test_regate.RegateTests.test_loop_guard_stop_fails_the_gate",
+            "test_regate.RegateTests.test_loop_guard_without_new_run_fails_preflight",
+            "test_regate.RegateTests.test_missing_sandbox_skill_fails_preflight",
+            "test_regate.RegateTests.test_mutant_test_command_quotes_the_interpreter_and_stops_at_first_failure",
+            "test_regate.RegateTests.test_quote_keeps_a_path_with_spaces_in_one_argument",
+            "test_regate.RegateTests.test_sandbox_without_equivalent_flag_fails_preflight",
+            "test_regate.RegateTests.test_sandbox_without_extended_operators_fails_preflight",
+            "test_regate.RegateTests.test_timeout_counts_as_an_undeclared_survivor",
+            "test_regate.RegateTests.test_undeclared_survivor_fails_the_gate",
+            "test_regate.RegateTests.test_untested_sites_fail_the_gate",
+            "test_regate.RegateWithRealStageSkills.test_small_project_passes_with_the_installed_stage_skills",
+            "test_research_gates.TestColorAndWCAG.test_wcag22_color_spaces_and_apca",
+            "test_research_gates.TestHTMLGates.test_collects_all_security_contrast_svg_and_link_defects_in_one_pass",
+            "test_research_gates.TestHTMLGates.test_valid_html_with_csp_oklch_svg2_ctm_and_cjk_passes",
+            "test_research_gates.TestReportAndLedgerGates.test_calibrated_uncertainty_whitelisted_vs_unanchored_weasels",
+            "test_research_gates.TestReportAndLedgerGates.test_dark_mode_media_separation_and_apca_policy",
+            "test_research_gates.TestReportAndLedgerGates.test_evidence_ledger_grounding_and_recency_warning",
+            "test_research_gates.TestReportAndLedgerGates.test_excerpt_check_local_copy_local_probe_and_both_field_names",
+            "test_research_gates.TestReportAndLedgerGates.test_live_check_bot_block_raw_fallback_downgrade_and_wayback_unverified",
+            "test_research_gates.TestReportAndLedgerGates.test_live_check_requests_the_url_as_written_with_its_trailing_slash",
+            "test_research_gates.TestReportAndLedgerGates.test_live_check_wayback_crossref_and_cache",
+            "test_research_gates.TestReportAndLedgerGates.test_markdown_decimal_table_math_and_broken_anchor",
+            "test_research_gates.TestReportAndLedgerGates.test_native_docx_tables_hyperlinks_alt_text_and_ledger",
+            "test_research_gates.TestReportAndLedgerGates.test_v22_regressions_svg_pct_nested_var_css_strings_and_grad",
+            "test_research_gates.TestReportAndLedgerGates.test_v22_report_escaped_pipe_subtotal_and_ledger_provenance",
+            "test_run_detached.RunDetachedTests.test_after_runs_even_when_the_command_fails",
+            "test_run_detached.RunDetachedTests.test_command_exit_code_is_recorded",
+            "test_run_detached.RunDetachedTests.test_command_runs_detached_and_writes_log_and_done_file",
+            "test_run_detached.RunDetachedTests.test_failed_before_skips_the_command_but_runs_after",
+            "test_run_detached.RunDetachedTests.test_process_gone_without_done_file_is_reported",
+            "test_run_detached.RunDetachedTests.test_start_refuses_to_overwrite_an_earlier_run",
+            "test_run_detached.RunDetachedTests.test_start_without_a_command_is_refused",
+            "test_run_detached.RunDetachedTests.test_status_without_any_run_files_is_unknown",
+            "test_run_detached.RunDetachedTests.test_wait_returns_3_while_running_then_0_when_done"
+          ],
+          "failed": [],
+          "holdout_passed": [],
+          "holdout_failed": [],
+          "visible_pass_rate": 1.0,
+          "holdout_pass_rate": null,
+          "behavioral_signature": "12f41c9d07df",
+          "error_signature": "none",
+          "diff_fingerprint": "6b8928eaa7f855d2",
+          "diff_files": 5,
+          "diff_loc": null,
+          "regressions": [],
+          "tampered_tests": [],
+          "warnings": [
+            "Diff scope (5 files, 0 LOC) exceeds recommended <=2 files / <=100 LOC cap."
+          ],
+          "decision": "VERIFIED_PASS",
+          "exit_code": 0
+        }
+      ],
+      "last_decision": "VERIFIED_PASS",
+      "next_run_reason": "loop/02-build/cleanroom_run1/triage_vrh.md"
+    }
+  ],
+  "run": 2,
+  "carried_passed": [
+    "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_browser_without_cdp_is_exit_5_not_pass",
+    "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_no_document_or_missing_svgs_never_pass",
+    "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_probe_measures_the_report_every_run",
+    "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b10_same_document_compares_decoded_urls",
+    "test_audit_fixes.TestBrowserProbe.test_ac_vrh_b28_missing_file_is_exit_4_without_a_browser",
+    "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_browser_failure_is_a_reported_error_not_a_crash",
+    "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b11_probe_crash_is_contained",
+    "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b12_bad_usage_exits_4",
+    "test_audit_fixes.TestHtmlInputAndCli.test_ac_vrh_b13_non_utf8_input_and_bom",
+    "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b7_style_in_svg_and_noscript_are_parsed_like_a_browser",
+    "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b8_every_external_fetch_is_reported",
+    "test_audit_fixes.TestHtmlSecurity.test_ac_vrh_b9_csp_policy_is_parsed",
+    "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b3_negative_dy_moves_text_up",
+    "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b4_tspan_without_x_continues_the_line",
+    "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b5_default_and_currentcolor_fill_are_checked",
+    "test_audit_fixes.TestHtmlSvg.test_ac_vrh_b6_dark_theme_applied_to_svg_text",
+    "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_dark_override_of_same_selector_wins",
+    "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b1_unconditional_token_rule_rechecked_with_dark_tokens",
+    "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b25_translucent_background_composited_over_page",
+    "test_audit_fixes.TestHtmlThemes.test_ac_vrh_b2_dark_page_background_from_unconditional_body_rule",
+    "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b19_hidden_url_forms_are_checked",
+    "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b20_grounded_citations_are_accepted",
+    "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b21_conflict_disclosure_must_be_in_prose_next_to_the_citation",
+    "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b24_html_snapshot_excerpts_use_rendered_body_text",
+    "test_audit_fixes.TestLedgerGrounding.test_ac_vrh_b27_bad_authority_tier_is_a_ledger_error",
+    "test_audit_fixes.TestLedgerLive.test_ac_vrh_b22_transient_results_are_not_cached",
+    "test_audit_fixes.TestLedgerLive.test_ac_vrh_b23_doi_resolution_beyond_crossref",
+    "test_audit_fixes.TestReportTables.test_ac_vrh_b14_whole_number_totals_are_exact",
+    "test_audit_fixes.TestReportTables.test_ac_vrh_b15_markdown_emphasis_total_rows",
+    "test_audit_fixes.TestReportTables.test_ac_vrh_b16_grand_total_after_subtotals",
+    "test_audit_fixes.TestReportTables.test_ac_vrh_b17_units_and_accounting_negatives",
+    "test_audit_fixes.TestReportTables.test_ac_vrh_b18_colspan_and_gridspan",
+    "test_audit_fixes.TestReportTables.test_ac_vrh_b26_github_anchor_slugs",
+    "test_loop_state.LoopStateTests.test_evidence_older_than_start_is_rejected",
+    "test_loop_state.LoopStateTests.test_missing_evidence_and_backedge_budget",
+    "test_loop_state.LoopStateTests.test_order_violation_and_full_pass",
+    "test_loop_state.LoopStateTests.test_partial_stage_is_not_reported_as_plain_complete",
+    "test_loop_state.LoopStateTests.test_stale_directory_and_regression_evidence",
+    "test_regate.RegateTests.test_basic_operators_do_not_need_the_extended_flag",
+    "test_regate.RegateTests.test_current_stage_scripts_pass",
+    "test_regate.RegateTests.test_declared_equivalent_mutant_passes_and_is_forwarded",
+    "test_regate.RegateTests.test_failing_suite_fails_the_gate",
+    "test_regate.RegateTests.test_loop_guard_stop_fails_the_gate",
+    "test_regate.RegateTests.test_loop_guard_without_new_run_fails_preflight",
+    "test_regate.RegateTests.test_missing_sandbox_skill_fails_preflight",
+    "test_regate.RegateTests.test_mutant_test_command_quotes_the_interpreter_and_stops_at_first_failure",
+    "test_regate.RegateTests.test_quote_keeps_a_path_with_spaces_in_one_argument",
+    "test_regate.RegateTests.test_sandbox_without_equivalent_flag_fails_preflight",
+    "test_regate.RegateTests.test_sandbox_without_extended_operators_fails_preflight",
+    "test_regate.RegateTests.test_timeout_counts_as_an_undeclared_survivor",
+    "test_regate.RegateTests.test_undeclared_survivor_fails_the_gate",
+    "test_regate.RegateTests.test_untested_sites_fail_the_gate",
+    "test_regate.RegateWithRealStageSkills.test_small_project_passes_with_the_installed_stage_skills",
+    "test_research_gates.TestColorAndWCAG.test_wcag22_color_spaces_and_apca",
+    "test_research_gates.TestHTMLGates.test_collects_all_security_contrast_svg_and_link_defects_in_one_pass",
+    "test_research_gates.TestHTMLGates.test_valid_html_with_csp_oklch_svg2_ctm_and_cjk_passes",
+    "test_research_gates.TestReportAndLedgerGates.test_calibrated_uncertainty_whitelisted_vs_unanchored_weasels",
+    "test_research_gates.TestReportAndLedgerGates.test_dark_mode_media_separation_and_apca_policy",
+    "test_research_gates.TestReportAndLedgerGates.test_evidence_ledger_grounding_and_recency_warning",
+    "test_research_gates.TestReportAndLedgerGates.test_excerpt_check_local_copy_local_probe_and_both_field_names",
+    "test_research_gates.TestReportAndLedgerGates.test_live_check_bot_block_raw_fallback_downgrade_and_wayback_unverified",
+    "test_research_gates.TestReportAndLedgerGates.test_live_check_requests_the_url_as_written_with_its_trailing_slash",
+    "test_research_gates.TestReportAndLedgerGates.test_live_check_wayback_crossref_and_cache",
+    "test_research_gates.TestReportAndLedgerGates.test_markdown_decimal_table_math_and_broken_anchor",
+    "test_research_gates.TestReportAndLedgerGates.test_native_docx_tables_hyperlinks_alt_text_and_ledger",
+    "test_research_gates.TestReportAndLedgerGates.test_v22_regressions_svg_pct_nested_var_css_strings_and_grad",
+    "test_research_gates.TestReportAndLedgerGates.test_v22_report_escaped_pipe_subtotal_and_ledger_provenance",
+    "test_run_detached.RunDetachedTests.test_after_runs_even_when_the_command_fails",
+    "test_run_detached.RunDetachedTests.test_command_exit_code_is_recorded",
+    "test_run_detached.RunDetachedTests.test_command_runs_detached_and_writes_log_and_done_file",
+    "test_run_detached.RunDetachedTests.test_failed_before_skips_the_command_but_runs_after",
+    "test_run_detached.RunDetachedTests.test_process_gone_without_done_file_is_reported",
+    "test_run_detached.RunDetachedTests.test_start_refuses_to_overwrite_an_earlier_run",
+    "test_run_detached.RunDetachedTests.test_start_without_a_command_is_refused",
+    "test_run_detached.RunDetachedTests.test_status_without_any_run_files_is_unknown",
+    "test_run_detached.RunDetachedTests.test_wait_returns_3_while_running_then_0_when_done"
+  ]
+}

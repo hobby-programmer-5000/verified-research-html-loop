@@ -1,0 +1,644 @@
+[
+ {
+  "claim_id": "P-1",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 11,
+  "text": "Standard optimization prompts over-edit already-optimal code `100%` of the time (`55.6%` even with penalties, `44.4%` correct abstention)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2609.14839"
+  ]
+ },
+ {
+  "claim_id": "P-2",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 11,
+  "text": "CBMC shows `33.8%` false acceptance",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2608.14953"
+  ]
+ },
+ {
+  "claim_id": "P-3",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 11,
+  "text": "Verified speedups drop sharply under strict functional/precision checks (`KernelBench` `1.43x -> 0.88x`",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2607.16241"
+  ]
+ },
+ {
+  "claim_id": "P-4",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 11,
+  "text": "`robust-kbench` `3.13x -> 1.49x`",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2509.14279"
+  ]
+ },
+ {
+  "claim_id": "P-5",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 11,
+  "text": "`EvoEngineer` `1.13x -> 0.82x` with passing tasks `63 -> 22`",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2510.03760"
+  ]
+ },
+ {
+  "claim_id": "P-6",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 12,
+  "text": "Baseline precision mismatches (e.g., FP32 vs TF32) invalidate `21.2%` of 250 KernelBench problems, and hidden input distributions skew `11.6%`.",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2607.16241"
+  ]
+ },
+ {
+  "claim_id": "P-7",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 13,
+  "text": "Pure `ddmin` achieves only `1.9%` Top-1 localization",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2603.29109"
+  ]
+ },
+ {
+  "claim_id": "P-8",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 13,
+  "text": "running DD too early masks root causes",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2607.04092"
+  ]
+ },
+ {
+  "claim_id": "P-9",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 13,
+  "text": "stripping test outcomes drops LLM Top-1 from `62.7% -> 47.7%`",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2509.25676"
+  ]
+ },
+ {
+  "claim_id": "P-10",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 13,
+  "text": "heavy reasoning mode cuts repair attempts per dollar from `1,565.56 -> 119.10` (`~13x` cost)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2608.14065"
+  ]
+ },
+ {
+  "claim_id": "P-11",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 14,
+  "text": "`KVzip 4x` fails coding after ~200 lines; `VeriCache` achieves up to `4x` lossless throughput",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2605.17613"
+  ]
+ },
+ {
+  "claim_id": "P-12",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 14,
+  "text": "custom kernels like `MiniKV` slow prefill (`0.118 -> 0.622 ms`)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2411.18077"
+  ]
+ },
+ {
+  "claim_id": "P-13",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 14,
+  "text": "PCIe offloading exceeds recomputation latency under constrained bandwidth (`KVPR`)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2411.17089"
+  ]
+ },
+ {
+  "claim_id": "P-14",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 14,
+  "text": "remote offloading at `32 Gbps` only beats vLLM prefill above `256K` tokens (`LMCache`)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2510.09665"
+  ]
+ },
+ {
+  "claim_id": "P-15",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 15,
+  "text": "Reported speedups frequently conflate prompt tuning, benchmark contamination, weak baselines, and measurement noise with true model capability.",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2606.08590",
+   "arXiv:2509.14279",
+   "arXiv:2607.16241",
+   "arXiv:2510.03760"
+  ]
+ },
+ {
+  "claim_id": "P-16",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 21,
+  "text": "Measurement (`M`): Fix dtype/TF32 flags before benchmarking; separate cold import/compile and CPU launch overhead from device kernel time; require spread/variance bounds rather than single-run minimums ([arXiv:2510.03760])",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2510.03760"
+  ]
+ },
+ {
+  "claim_id": "P-17",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 22,
+  "text": "Verification (`V`): Pair every optimization pass with functional differential testing (`FP32`/`FP16` tolerance + boundary shapes) ([arXiv:2608.14953], [arXiv:2605.17613])",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2608.14953",
+   "arXiv:2605.17613"
+  ]
+ },
+ {
+  "claim_id": "P-18",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 23,
+  "text": "Cost (`C`): Track attempts-per-dollar and latency-per-fix ([arXiv:2608.14065])",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2608.14065"
+  ]
+ },
+ {
+  "claim_id": "P-19",
+  "file": "skills/perf-debug-engineering/references/literature_frontiers_2026.md",
+  "line": 24,
+  "text": "Feed explicit test failure outputs into fault localization (`62.7%` vs `47.7%` without test outcomes in [arXiv:2509.25676])",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2509.25676"
+  ]
+ },
+ {
+  "claim_id": "P-20",
+  "file": "skills/perf-debug-engineering/references/03-systems-cpu-native.md",
+  "line": 61,
+  "text": "BOLT ... delivering up to `+8%` over FDO+LTO on large datacenter services, `+20.4%` on GCC/Clang over FDO+LTO, and `+52.1%` over non-FDO/LTO builds.",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-21",
+  "file": "skills/perf-debug-engineering/references/05-ai-ml-agentic.md",
+  "line": 16,
+  "text": "FlashAttention-3 ... (`1.5x–2.0x` over FA2; up to `740 TFLOPs/s` FP16 / `1.2–1.3 PFLOPs/s` FP8)",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-22",
+  "file": "skills/perf-debug-engineering/references/05-ai-ml-agentic.md",
+  "line": 24,
+  "text": "AWQ protects ~1% salient channels",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-23",
+  "file": "skills/perf-debug-engineering/references/05-ai-ml-agentic.md",
+  "line": 24,
+  "text": "AWQ ... `1.45x` faster than GPTQ, `1.85x` over FP16 cuBLAS",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-24",
+  "file": "skills/perf-debug-engineering/references/05-ai-ml-agentic.md",
+  "line": 25,
+  "text": "SmoothQuant INT8 (migrates 10x–100x activation outliers into weights, up to `1.56x`)",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-25",
+  "file": "skills/perf-debug-engineering/references/05-ai-ml-agentic.md",
+  "line": 27,
+  "text": "Continuous (Iteration-Level) Batching (Orca): Rebuilds batch every decode step (`up to 36.9x` vs static batching).",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-26",
+  "file": "skills/perf-debug-engineering/references/05-ai-ml-agentic.md",
+  "line": 28,
+  "text": "PagedAttention (vLLM): Non-contiguous virtual-memory KV blocks cut KV waste from `60–80%` to `< 4%` (`2x–4x` throughput).",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-27",
+  "file": "skills/perf-debug-engineering/references/05-ai-ml-agentic.md",
+  "line": 29,
+  "text": "RadixAttention (SGLang) ... (`up to 6.4x` throughput)",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-28",
+  "file": "skills/perf-debug-engineering/references/05-ai-ml-agentic.md",
+  "line": 30,
+  "text": "Speculative Decoding: ... (lossless `2x–3x` decode speedup)",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-29",
+  "file": "skills/perf-debug-engineering/references/05-ai-ml-agentic.md",
+  "line": 56,
+  "text": "suffer **14 documented MAST failure modes**",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-30",
+  "file": "skills/perf-debug-engineering/references/05-ai-ml-agentic.md",
+  "line": 56,
+  "text": "multi-agent runs multiply token usage (`~4x` vs single agent, up to `~15x` vs single chat)",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-31",
+  "file": "skills/perf-debug-engineering/references/01-systematic-debugging.md",
+  "line": 65,
+  "text": "ASan ... `~2x` (`+73%` avg in ATC '12) ... `~3.4x` (shadow memory + redzones)",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-32",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 66,
+  "text": "If a leaf service has 1% probability of slowness (`p99`), fanning out to `N = 100` parallel servers yields: `1 - (1 - 0.01)^100 = 63.4%`",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "P-33",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 68,
+  "text": "Hedged Requests ... (cut Bigtable p99.9 from `1,800 ms -> 74 ms` for only `+2%` load)",
+  "kind": "paper",
+  "cited": []
+ },
+ {
+  "claim_id": "S-1",
+  "file": "skills/perf-debug-engineering/references/01-systematic-debugging.md",
+  "line": 65,
+  "text": "ASan (`-fsanitize=address`) ... Typical CPU Overhead `~2x`",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-2",
+  "file": "skills/perf-debug-engineering/references/01-systematic-debugging.md",
+  "line": 66,
+  "text": "TSan ... `5x–15x` ... `5x–10x` shadow words",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-3",
+  "file": "skills/perf-debug-engineering/references/01-systematic-debugging.md",
+  "line": 67,
+  "text": "MSan ... `~3x` (`+1.5–2x` w/ origin tracking)",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-4",
+  "file": "skills/perf-debug-engineering/references/02-graphics-3d-gpu.md",
+  "line": 11,
+  "text": "`> 80%` SOL ... `60% – 80%` SOL: Hybrid regime ... `< 60%` SOL: Unit is starved or stalled",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-5",
+  "file": "skills/perf-debug-engineering/references/02-graphics-3d-gpu.md",
+  "line": 41,
+  "text": "cap meshlets at 64 vertices and 126 primitives (`3 * 126 + 4 = 382 B <= 384 B`, aligning cleanly to 3 x 128B blocks)",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-6",
+  "file": "skills/perf-debug-engineering/references/02-graphics-3d-gpu.md",
+  "line": 27,
+  "text": "browsers quantize timestamps (~`100 us` or `2^16 ns = 65,536 ns`) for side-channel safety unless `--enable-webgpu-developer-features` is enabled",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-7",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 12,
+  "text": "Core Web Vitals: LCP `<= 2,500 ms` / `> 4,000 ms`; INP `<= 200 ms` / `> 500 ms`; CLS `<= 0.10` / `> 0.25` (p75)",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-8",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 13,
+  "text": "INP ... (replaced FID in Mar 2024; ignores 1 worst per 50 interactions)",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-9",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 17,
+  "text": "Long Animation Frames (LoAF) API ... to catch rendering delays `> 50 ms`",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-10",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 19,
+  "text": "naive `setTimeout(fn, 0)` loops ... clamp to `~5 ms` after 5 nested rounds",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-11",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 44,
+  "text": "Multicolumn B-Tree (Leftmost Prefix): Up to 32 columns.",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-12",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 45,
+  "text": "Index-Only Scans consult the Visibility Map (`~10,000x` smaller than the heap)",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-13",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 47,
+  "text": "BRIN Indexes ... (`pages_per_range = 128` -> `1 MiB` per summary entry)",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-14",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 48,
+  "text": "Watch `gin_pending_list_limit` (default `4 MB`)",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-15",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 52,
+  "text": "PostgreSQL default `autovacuum_vacuum_scale_factor = 0.2` (20%) ... `autovacuum_vacuum_cost_limit` is shared across all active workers ... `autovacuum_max_workers` (default `3`) ... `autovacuum_freeze_max_age` (`200M` XIDs)",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-16",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 53,
+  "text": "raise `max_wal_size` (default `1 GB`) and keep `checkpoint_completion_target = 0.9`",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-17",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 54,
+  "text": "Vectorized engines process fixed 2,048-tuple vectors ... DuckDB default `122,880` rows = `60 x 2,048`",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-18",
+  "file": "skills/perf-debug-engineering/references/04-web-db-distributed.md",
+  "line": 74,
+  "text": "Size DB pools near `(core_count * 2) + effective_spindle_count` (HikariCP formula)",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-19",
+  "file": "skills/perf-debug-engineering/references/05-ai-ml-agentic.md",
+  "line": 10,
+  "text": "Modern GPUs have massive L2 caches (e.g., 72 MB on Ada Lovelace).",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-20",
+  "file": "skills/perf-debug-engineering/SKILL.md",
+  "line": 80,
+  "text": "Flush GPU L2 (`>= 256 MB` dummy buffer) between memory-bound kernel iterations",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-21",
+  "file": "skills/perf-debug-engineering/SKILL.md",
+  "line": 85,
+  "text": "Isolate `90s+` builds/renders/training externally to avoid 2–5 min prefix cache TTL expiry.",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-22",
+  "file": "skills/perf-debug-engineering/references/06-video-audio-dsp.md",
+  "line": 38,
+  "text": "Broadcast (EBU R128): `-23 LUFS`, True Peak `-1.0 dBTP`.",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-23",
+  "file": "skills/perf-debug-engineering/references/01-systematic-debugging.md",
+  "line": 46,
+  "text": "Isolates the exact culprit commit in $O(\\log N)$ runs (e.g., 1,024 commits in <= 10 tests).",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-24",
+  "file": "skills/perf-debug-engineering/references/02-graphics-3d-gpu.md",
+  "line": 47,
+  "text": "Uncompressed `RGBA8` is `32 bpp` (`21.33 MiB` for 2048x2048 w/ mips); UASTC `5.33 MiB` (-75.0%); ETC1S `2.67 MiB` (-87.5%)",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-25",
+  "file": "skills/perf-debug-engineering/references/02-graphics-3d-gpu.md",
+  "line": 38,
+  "text": "upload a compact single-channel `R16F` ... instead of full `vec3` position+normal buffers (`-93.75%` PCIe bandwidth)",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-26",
+  "file": "skills/perf-debug-engineering/references/03-systems-cpu-native.md",
+  "line": 21,
+  "text": "`200K x 768` embeddings = `~600 MB`",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "S-27",
+  "file": "skills/perf-debug-engineering/references/06-video-audio-dsp.md",
+  "line": 58,
+  "text": "256 samples @ 48 kHz = `5.33 ms`",
+  "kind": "standard",
+  "cited": []
+ },
+ {
+  "claim_id": "C-1",
+  "file": "README.md",
+  "line": 6,
+  "text": "perf-debug-bench badge: 6 Domains | 28 Checks",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-2",
+  "file": "README.md",
+  "line": 22,
+  "text": "SKILL.md # Core router, 5-stage protocol & 11 hard guardrails (also SKILL.md:76 '11 Hard Anti-Pattern Guardrails')",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-3",
+  "file": "README.md",
+  "line": 81,
+  "text": "6 Progressive-Disclosure Domain Packs",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-4",
+  "file": "README.md",
+  "line": 152,
+  "text": "references/literature_frontiers_2026.md (59 full-text cs.SE/cs.LG/cs.DC arXiv papers) [also literature_frontiers_2026.md:3: '59 full-text ... (60 listed in INDEX.md; arXiv:2602.24286 omitted from packed XML)']",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-5",
+  "file": "perf-debug-bench/README.md",
+  "line": 25,
+  "text": "Task matrix thresholds: T3 `<=500 ms` / `<=55 ms`; T4 `<=4` recalcs/50 rows, `<=5` listeners across 10x re-renders, `<=120 ms`, p99 `<=150 ms`, `<=5%` extra load; T5 `<=60 ms`",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-6",
+  "file": "README.md",
+  "line": 153,
+  "text": "cross-platform GitHub Actions workflow (Ubuntu/Windows/macOS x Python 3.10/3.12)",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-7",
+  "file": "perf-debug-bench/README.md",
+  "line": 11,
+  "text": "Probe Discovery order: PERF_DEBUG_SKILL_DIR, ../skills/perf-debug-engineering/scripts or ../perf-debug-engineering/scripts, ./scripts, ~/.gemini/config/skills/..., ~/.agents/skills/..., ~/.claude/skills/...",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-8",
+  "file": "README.md",
+  "line": 141,
+  "text": "On small (~60–110 line) self-contained synthetic tasks where assertions live inside the same file (T1, T2, T5, T6)",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "M-1",
+  "file": "README.md",
+  "line": 121,
+  "text": "Confirm clean baseline fails cleanly across all 6 domains (0/6 tasks, 3/28 checks)",
+  "kind": "internal_measure",
+  "cited": []
+ },
+ {
+  "claim_id": "M-2",
+  "file": "perf-debug-bench/README.md",
+  "line": 36,
+  "text": "Verify clean baseline fails across all 6 tasks (`0/6`)",
+  "kind": "internal_measure",
+  "cited": []
+ },
+ {
+  "claim_id": "M-3",
+  "file": "README.md",
+  "line": 138,
+  "text": "Blind Routing Accuracy: `24/24 (100%)` across Balanced and Frontier capability tiers with zero collision against existing skills.",
+  "kind": "internal_measure",
+  "cited": []
+ },
+ {
+  "claim_id": "M-4",
+  "file": "README.md",
+  "line": 139,
+  "text": "Full 6-Domain Skill Validation (`Arm B`): 6/6 tasks (28/28 checks) PASS across T1-T6",
+  "kind": "internal_measure",
+  "cited": []
+ },
+ {
+  "claim_id": "M-5",
+  "file": "README.md",
+  "line": 139,
+  "text": "`T3` 64.9x Top-K / 23.4x log-parser in-process speedups",
+  "kind": "internal_measure",
+  "cited": []
+ },
+ {
+  "claim_id": "M-6",
+  "file": "README.md",
+  "line": 139,
+  "text": "`T4` ... 548x SQL speedup / p99 `845.8 ms -> 40.1 ms` at `+2.05%` extra load",
+  "kind": "internal_measure",
+  "cited": []
+ },
+ {
+  "claim_id": "M-7",
+  "file": "README.md",
+  "line": 139,
+  "text": "`T4` 2 batched layout passes / 5 bounded listeners across 10x re-renders",
+  "kind": "internal_measure",
+  "cited": []
+ }
+]

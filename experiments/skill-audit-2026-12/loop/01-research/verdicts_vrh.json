@@ -1,0 +1,654 @@
+[
+ {
+  "claim_id": "P-1",
+  "label": "UNSUPPORTED",
+  "source_ids": [
+   "vrh-src-6",
+   "vrh-src-2",
+   "vrh-src-4"
+  ],
+  "evidence": "As a result, existing models prioritize EP recall and are not directly comparable to MEG identification models.",
+  "note": "None of the four cited papers states that atomic-fact decomposition raises recall. 2404.15588 mentions recall only about evidence-piece retrieval models; 2406.19415 and 2402.18045 study multilingual FActScore error sources.",
+  "suggested_fix": "remove, or cite a source that measures recall gains from atomic decomposition"
+ },
+ {
+  "claim_id": "P-2",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "vrh-src-6"
+  ],
+  "evidence": "However, GPT4 and GPT3.5 ’s performances deteriorate rapidly with low-resource language (approximately double the average error rate in Bengali, compared to Spanish and Arabic).",
+  "note": "The 'double' is for the fact-extraction error rate of GPT-4/GPT-3.5 extractors in Bengali vs Spanish/Arabic; the same paper says fine-tuned Gemma shows no reduction in low-resource languages, and for grounding errors it reports 'a large number' in Arabic/Bengali, not a doubling.",
+  "suggested_fix": "With GPT-4/GPT-3.5 as extractors, fact-extraction error rates roughly double in Bengali vs Spanish/Arabic, and grounding errors appear in medium/low-resource languages (arXiv:2406.19415)"
+ },
+ {
+  "claim_id": "P-3",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-2"
+  ],
+  "evidence": "It is also worth noting that FActScore and Multi-FAct both do not differentiate between the informational value of facts.",
+  "note": "Stated as a limitation in 2402.18045.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-4",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-1"
+  ],
+  "evidence": "We observed that annotating attributability takes 3-5x longer than annotating informativeness since annotators should carefully read all cited quotes to arrive at a decision.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-5",
+  "label": "UNSUPPORTED",
+  "source_ids": [
+   "vrh-src-4",
+   "vrh-src-5"
+  ],
+  "evidence": "Sentence-level granularity is not perfect: some claims require multi-sentence discourse",
+  "note": "Not stated in the four papers cited in this row. The closest statement is in arXiv:2405.02228 (cited elsewhere in the file, not in this row), and it is about claims needing multi-sentence context, not multi-fact nuance within a sentence.",
+  "suggested_fix": "cite arXiv:2405.02228 and reword: 'some claims need multi-sentence context, so sentence-level labels can miss it'"
+ },
+ {
+  "claim_id": "P-6",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-12"
+  ],
+  "evidence": "Finding 1: On ALCE, the advanced P-Cite achieve 75% coverage with 42% correctness, substantially outperforming the advanced G-Cite which reaches 37% coverage and 21% correctness.",
+  "note": "Advanced-method variants of each paradigm.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-7",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-12"
+  ],
+  "evidence": "averaged over datasets and methods, P-Cite shows higher answer correctness than G-Cite (78% vs. 69%)",
+  "note": "From the paper's human evaluation.",
+  "suggested_fix": "add 'in human evaluation'"
+ },
+ {
+  "claim_id": "P-8",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "vrh-src-12"
+  ],
+  "evidence": "The transition from zero-shot to RAG yields the most substantial and consistent improvements across both paradigms and all datasets.",
+  "note": "The paper shows low zero-shot G-Cite numbers but says retrieval helps both paradigms; it does not single out G-Cite as more retrieval-sensitive than P-Cite.",
+  "suggested_fix": "Both G-Cite and P-Cite depend heavily on retrieval quality"
+ },
+ {
+  "claim_id": "P-9",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-12"
+  ],
+  "evidence": "On FEVER, G-Cite correctness improves by approximately 50 percentage points (from 27% to 77%), while on LongBench-Cite, coverage increases by approximately 47 percentage points (from 11% to 58% for G-Cite).",
+  "note": "Figure is G-Cite correctness, zero-shot to RAG.",
+  "suggested_fix": "'+50pp G-Cite correctness on FEVER (27% -> 77%)'"
+ },
+ {
+  "claim_id": "P-10",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-12"
+  ],
+  "evidence": "On FEVER, G-Cite correctness improves by approximately 50 percentage points (from 27% to 77%), while on LongBench-Cite, coverage increases by approximately 47 percentage points (from 11% to 58% for G-Cite).",
+  "note": "G-Cite coverage, zero-shot to RAG.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-11",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "vrh-src-21"
+  ],
+  "evidence": "The NLI model’s main weakness is “Not Enough Evidence”: it labels 978 of the 1,025 “Not Enough Evidence” claims as 447 “Support” and 531 “Contradict”, with a recall of only 0.05.",
+  "note": "0.3157 is the NLI model's overall Macro-F1 on all 2,035 claims, not an NEI-specific score; NEI recall is 0.05. The paper attributes the failure to scoring each sentence independently and to CliniFact specifically, not to 'multi-sentence NEI' in general.",
+  "suggested_fix": "Standalone NLI (DeBERTa) reaches only 0.3157 overall Macro-F1 and recalls 5% of Not-Enough-Evidence claims (arXiv:2611.03093)"
+ },
+ {
+  "claim_id": "P-12",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-9",
+   "vrh-src-11"
+  ],
+  "evidence": "Yet, zero-shot Moderators are biased toward neutral judgments, and no datasets exist for training them.",
+  "note": "Conformity bias and neutral defaults: arXiv:2507.19090. Order sensitivity comes from arXiv:2508.02584 ('Debate is sensitive to the LLMs’ ordering'), said of the Debate baseline, not of zero-shot moderators specifically.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-13",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-9"
+  ],
+  "evidence": "accuracy decreases from 83.4% to 76.4% with Golden evidence, from 72.8% to 63.0% under Retrieved (H),",
+  "note": "'retrieved' is the Retrieved (H) setting; Retrieved (I) drops 73.6% to 68.2%.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-14",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-21"
+  ],
+  "evidence": "Fusion lowers Macro-F1 by 5.4 points for Qwen3, 4.7 for Llama 3.1, and 4.0 for Mistral",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-15",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-21"
+  ],
+  "evidence": "When they disagree, the LLM is correct in 76% to 78% of cases and the NLI model in 12% to 14%.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-16",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-3"
+  ],
+  "evidence": "Our analysis reveals that by rejecting the 5% most uncertain samples on TriviaQA based on semantic entropy, we can boost the accuracy of the RLHF finetuned model from 84.4% to 86.0%.",
+  "note": "TriviaQA, RLHF-finetuned model.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-17",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-5"
+  ],
+  "evidence": "Among the 500 pass instances, 271 (54.2%) abstentions were judged appropriate and 229 (45.8%) unnecessary.",
+  "note": "229 of 500 audited abstentions.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-18",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-5"
+  ],
+  "evidence": "Advanced RAG lowers HR relative to Naïve RAG (65.4% vs. 87.6%) but reduces AR from 5.0% to 0%.",
+  "note": "65.4% is Advanced RAG's hallucination rate (lower than Naive RAG's 87.6%).",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-19",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-20",
+   "vrh-src-5",
+   "vrh-src-18"
+  ],
+  "evidence": "We therefore adopt the evaluation protocol of selective prediction (Geifman and El-Yaniv, 2017), which separately tracks coverage, the fraction of questions answered, and risk, the error rate among them.",
+  "note": "2405.02228 also argues for evaluating AR and HR jointly; 2608.10008 reports ECE and Brier.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-20",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-14"
+  ],
+  "evidence": "the LLM judge performs poorly (33% for GPT and 50% for Llama continuations",
+  "note": "The task is authorship attribution (human vs LLM continuation) by a GPT-4o judge, not factual verification.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-21",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "vrh-src-14"
+  ],
+  "evidence": "One possible explanation is that LLM judges (using GPT-4o) may exhibit bias toward or against continuations from models in their own \"family\" or training lineage.",
+  "note": "The paper offers family bias as 'one possible explanation' for a GPT-vs-Llama gap; it does not establish it.",
+  "suggested_fix": "may show self-family bias (offered as a possible explanation in arXiv:2510.13898)"
+ },
+ {
+  "claim_id": "P-22",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-18"
+  ],
+  "evidence": "F1 spans 0.25 across these six while their net bias on Amazon spans 0.95, so F1 cannot carry the selection and bias can.",
+  "note": "The 0.95 is the spread of net bias on Amazon across six membership instruments.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-23",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-10"
+  ],
+  "evidence": "Most models appear to filter their logs for relevant websites visited only -- rather than all sites visited.",
+  "note": "The paper documents vendor-filtered search logs; the field itself is the repo's design.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-24",
+  "label": "UNSUPPORTED",
+  "source_ids": [
+   "vrh-src-5"
+  ],
+  "evidence": "Each instance pairs a citing sentence with verified metadata of the referenced paper",
+  "note": "2405.02228 benchmarks LLM author/title attribution given paper metadata; it does not discuss grading metadata-only citations or requiring body-text excerpts.",
+  "suggested_fix": "drop the citation (keep as the repo's own rule)"
+ },
+ {
+  "claim_id": "P-25",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "vrh-src-17"
+  ],
+  "evidence": "We quantify the level of disagreement among the sources, even when the sources reach the same decision, using confidence scores.",
+  "note": "Source-level disagreement is in the paper; nothing on evidence dates, staleness or claim_date.",
+  "suggested_fix": "cite arXiv:2602.18693 only for source-level disagreement; drop it from the temporal flag"
+ },
+ {
+  "claim_id": "P-26",
+  "label": "UNSUPPORTED",
+  "source_ids": [
+   "vrh-src-13"
+  ],
+  "evidence": "We construct a high-quality dataset from FEVEROUS and EX-FEVER and design a robust reward system that jointly emphasizes multi-level accuracy and precise evidence retrieval and identification.",
+  "note": "Veri-R1 is an RL training method for claim verification; no statement about reporting numerators, denominators or exclusion rules was found.",
+  "suggested_fix": "drop the citation (keep as the repo's own rule)"
+ },
+ {
+  "claim_id": "P-27",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "vrh-src-19"
+  ],
+  "evidence": "The model checks whether the two quantities are approximately equal rather than evaluating the inequality the claim asserts",
+  "note": "Inequality failure is documented; units are not studied (the paper says robustness to unit conversions 'is not guaranteed', i.e. out of scope).",
+  "suggested_fix": "cite arXiv:2610.00689 for inequality direction only"
+ },
+ {
+  "claim_id": "P-28",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-6"
+  ],
+  "evidence": "The translation contributes to the overestimation of FActScore by GPT3.5 and Mistral in medium and low-resource languages.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-29",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-20",
+   "vrh-src-16"
+  ],
+  "evidence": "ECLIPSE achieves ROC AUC of 0.891 and average precision of 0.89.",
+  "note": "2610.16318 uses coverage/risk; 2512.03107 reports ROC AUC (no ECE/Brier there).",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-30",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-4"
+  ],
+  "evidence": "We show that MEG identification can be reduced from Set Cover problem, based on entailment inference of whether a given evidence group provides full/partial support to a claim.",
+  "note": "Paper uses full vs partial support as distinct outcomes.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-31",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-6",
+   "vrh-src-7"
+  ],
+  "evidence": "Table 2: Fact Extraction: Total number of errors by categories (Need Merge (M), Need Split, Not Grounded (G)",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-32",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-19"
+  ],
+  "evidence": "Standard fine-tuning teaches the model to confirm a claim’s surface form rather than verify it against evidence",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-33",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-21"
+  ],
+  "evidence": "Conservative fusion does not perform as intended because every disagreement is mapped to “Not Enough Evidence”.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-34",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "vrh-src-14"
+  ],
+  "evidence": "One possible explanation is that LLM judges (using GPT-4o) may exhibit bias toward or against continuations from models in their own \"family\" or training lineage.",
+  "note": "Same-family bias is a hypothesis in the paper, not a measured effect; the rule is reasonable but the citation overstates the evidence.",
+  "suggested_fix": "say the paper suggests (not shows) family bias"
+ },
+ {
+  "claim_id": "S-1",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "vrh-src-22"
+  ],
+  "evidence": "Introductory material, appendices, sections marked as \"non-normative\", diagrams, examples, and notes are informative (non-normative).",
+  "note": "0.04045 is correct and 0.03928 was the pre-May-2021 value ('Before May 2021 the value of 0.04045 in the definition was different (0.03928).'). But in WCAG 2.2 the sRGB formula sits in Note 1 under 'relative luminance', and notes are informative, so the constant is not normative WCAG text. WCAG also says the change 'has no practical effect'. IEC 61966-2-1 is paywalled and was not checked. Same wording at README.md:23 ('normative 0.04045') and SKILL.md:32.",
+  "suggested_fix": "WCAG 2.2 formula (informative note in the 'relative luminance' definition): linearize sRGB with threshold 0.04045 (pre-May-2021 text used 0.03928; no practical effect)"
+ },
+ {
+  "claim_id": "S-2",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-22"
+  ],
+  "evidence": "For the sRGB colorspace, the relative luminance of a color is defined as L = 0.2126 * R + 0.7152 * G + 0.0722 * B",
+  "note": "Contrast ratio definition '(L1 + 0.05) / (L2 + 0.05), where' also present.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-3",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-22"
+  ],
+  "evidence": "The visual presentation of text and images of text has a contrast ratio of at least 7:1, except for the following:",
+  "note": "Large-scale: 'at least 4.5:1'. Same numbers at README.md:23 and SKILL.md:47.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-4",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-22",
+   "vrh-src-23"
+  ],
+  "evidence": "sizes in points and CSS pixels is 1pt = 1.333px, therefore 14pt and 18pt are equivalent to approximately 18.5px and 24px.",
+  "note": "WCAG defines large scale as 'at least 18 point or 14 point bold'. 18pt = 24px and 14pt = 18.667px by CSS 1pt = 4/3px; 18.66 is that value truncated. The Understanding doc rounds 14pt to 'approximately 18.5px'. WCAG also allows CJK-equivalent sizes, which the doc omits.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-5",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-22"
+  ],
+  "evidence": "Large-scale text and images of large-scale text have a contrast ratio of at least 3:1;",
+  "note": "Normal text: 'at least 4.5:1'.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-6",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-22",
+   "vrh-src-24"
+  ],
+  "evidence": "The visual presentation of the following have a contrast ratio of at least 3:1 against adjacent color(s):",
+  "note": "SC 1.4.11 is Level AA; SKILL.md:47 lists the 3:1 graphics floor among 'WCAG 2.2 AAA color tokens' (no AAA non-text criterion exists, so 3:1 is still the right number).",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-7",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-31"
+  ],
+  "evidence": "oklab() = oklab( [ <percentage> | <number> | none]",
+  "note": "CSS Color 4 defines oklab()/oklch(), 8-digit hex, and gives XYZ_to_OKLab sample matrices (section 19, sample code).",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-8",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-25"
+  ],
+  "evidence": "Note: The Content-Security-Policy-Report-Only header is not supported inside a meta element. Neither are the report-uri, frame-ancestors, and sandbox directives.",
+  "note": "CSP3 is still a W3C Working Draft (8 December 2026).",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-9",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-25"
+  ],
+  "evidence": "Authors are strongly encouraged to place meta elements as early in the document as possible, because policies in meta elements are not applied to content which precedes them.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-10",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-26",
+   "vrh-src-41"
+  ],
+  "evidence": "In fixed-pitch fonts, they take up one Em of space.",
+  "note": "Hangul syllables, Han, Hiragana and Katakana are W (probe, UCD 17.0.0); halfwidth Katakana (U+FF61..FF9F) is H, not W/F. ~0.98 em is the repo's width heuristic; UAX #11 says wide characters take one em in fixed-pitch fonts. Same reference at README.md:24.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-11",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "vrh-src-32",
+   "vrh-src-33"
+  ],
+  "evidence": "Lc 75 • The minimum level for columns of body text with a font no smaller than 24px/300 weight, 18px/400, 16px/500 and 14px/700.",
+  "note": "APCA Bronze keys thresholds to use case, not WCAG normal/large: Lc 75 is the floor for body text only at >= 18px/400 (or 16px/500, 14px/700); Lc 60 is for non-body content text (>= 24px/400 or 16px/700); fluent text above 36px needs Lc 45. Normal-weight text below 18px at Lc 75 does not meet APCA body-text guidance. APCA is a candidate method for WCAG 3, not a W3C standard.",
+  "suggested_fix": "APCA Bronze simple mode: Lc >= 75 for body text (>= 18px/400), Lc >= 60 for other content text (>= 24px/400 or 16px/700)"
+ },
+ {
+  "claim_id": "S-12",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-29"
+  ],
+  "evidence": "numbers <min-x>, <min-y>, <width> and <height>, separated by whitespace and/or a comma",
+  "note": "Negative width/height invalidates viewBox; zero disables rendering. Also README.md:24.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-13",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-30"
+  ],
+  "evidence": "The 2 optional number values represent a horizontal translation value cx followed by a vertical translation value cy.",
+  "note": "skewX()/skewY()/matrix() grammar also present.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-14",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-27"
+  ],
+  "evidence": "A fragmented message consists of a single frame with the FIN bit clear and an opcode other than 0",
+  "note": "Fragmentation exists in RFC 6455 §5.4; the fix itself was not re-tested.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-15",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-22"
+  ],
+  "evidence": "changes made to 2.2 since its original publication on 05 October 2023",
+  "note": "The current dated version is 12 December 2024 ('W3C Recommendation 12 December 2024').",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-16",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "vrh-src-22"
+  ],
+  "evidence": "(L1 + 0.05) / (L2 + 0.05), where",
+  "note": "Formula is right, but the string is shown as a verbatim excerpt and is not verbatim: WCAG has the term 'contrast ratio' as a glossary heading followed by '(L1 + 0.05) / (L2 + 0.05), where'; there is no 'Contrast Ratio:' text. Copying this example into a ledger would fail --check-excerpts against the spec.",
+  "suggested_fix": "\"(L1 + 0.05) / (L2 + 0.05), where\""
+ },
+ {
+  "claim_id": "S-17",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-28"
+  ],
+  "evidence": "A percent-encoding mechanism is used to represent a data octet in a component when that octet's corresponding character is outside the allowed set",
+  "note": "'<' and '>' are in neither the unreserved nor reserved sets; 0x3C and 0x3E are their ASCII codes.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-1",
+  "label": "UNVERIFIED",
+  "source_ids": [
+   "vrh-src-34"
+  ],
+  "evidence": "distinct arXiv IDs in references/literature_frontiers_2026.md: 21",
+  "note": "The literature file cites 21 distinct arXiv IDs (all 21 exist and are listed in cs.CL or cs.AI; primary: cs.CL 18, cs.DL 1, cs.IR 1, cs.LG 1). The 60-paper 'verified-research-papers-4m' corpus is not in the repo, so 60 cannot be checked. Same '60' at README.md:75, literature_frontiers_2026.md:3, CONTRIBUTORS.md:8.",
+  "suggested_fix": "Synthesis citing 21 cs.CL/cs.AI arXiv papers (drawn from a 60-paper corpus not included here)"
+ },
+ {
+  "claim_id": "C-2",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "vrh-src-34"
+  ],
+  "evidence": "verbatim quote markers (lines starting with '>') in literature file: 0",
+  "note": "Every number in the literature file was found in a cited paper (verdicts P-2..P-22), but the file holds no quotes, and 2 qualitative claims are unsupported by their row's citations (P-1, P-5), 2 rule citations are unsupported (P-24, P-26), and several are overstated (P-2, P-8, P-11, P-21, P-25, P-27, P-34).",
+  "suggested_fix": "drop 'verbatim-verified', or add the quotes and fix the claims marked here"
+ },
+ {
+  "claim_id": "C-3",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-36"
+  ],
+  "evidence": "gate ids in verify_evidence_ledger.py after the 'Gate A1–A5' comment (next 4000 chars): invalid_trace_completeness, metadata_only_citation, missing_verbatim_excerpt, translated_evidence_unverified, ungrounded_doi, ungrounded_url, vendor_filtered_trace",
+  "note": "The five named checks exist (evidence_postdates_claim is at verify_evidence_ledger.py:443). The code never labels A2–A4 individually, and literature_frontiers_2026.md:21 shows Gate A as 3 bullets.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-4",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-35"
+  ],
+  "evidence": "debate table rows: 5",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-5",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-37"
+  ],
+  "evidence": "stages: 4",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-6",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-39"
+  ],
+  "evidence": "verify_html_gates.py: imports=__future__,argparse,browser_bbox_probe,html,json,math,pathlib,re,sys,typing,unicodedata non_stdlib_or_local=browser_bbox_probe",
+  "note": "Zero third-party top-level imports; browser_bbox_probe is the repo's own script and pypdf is loaded optionally via importlib. Checked on Python 3.15.0; the 3.10 minimum was not tested.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-7",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "vrh-src-38"
+  ],
+  "evidence": "tests (4): test_loop_state.py, test_regate.py, test_research_gates.py, test_run_detached.py",
+  "note": "scripts/ matches (4 files). tests/ holds 4 files, the tree shows 1; the tree also omits .claude/, .github/ and experiments/.",
+  "suggested_fix": "list all four test files, or mark the tree as partial"
+ },
+ {
+  "claim_id": "C-8",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-40"
+  ],
+  "evidence": "scripts/verify_html_gates.py:446: req_wcag = (4.5 if large else 7.0) if level == \"aaa\" else (3.0 if large else 4.5)",
+  "note": "Large = >= 24px or bold >= 18.66px (verify_html_gates.py:480); APCA floor 75/60 at :450 matches html-svg-multiformat-gates.md:27.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-9",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-40"
+  ],
+  "evidence": "scripts/verify_html_gates.py:555: total += 0.98 * font_size",
+  "note": "0.34 and 0.80 at :559/:561; other ratios 0.56/0.60/0.72 fall inside the range.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-10",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-40"
+  ],
+  "evidence": "scripts/verify_html_gates.py:1044: if ox > 4.0 and oy > 4.0:",
+  "note": "Overlap must exceed 4px on both axes.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-11",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-40"
+  ],
+  "evidence": "scripts/verify_evidence_ledger.py:431: if data_yr and pub_yr and (pub_yr - data_yr) >= 2:",
+  "note": "Year granularity; emitted as a warning.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-12",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-40"
+  ],
+  "evidence": "scripts/verify_report_gates.py:380: if em_per_1k > 10.0:",
+  "note": "Only computed when the text has >= 150 English words (verify_report_gates.py:345).",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-13",
+  "label": "ENTAILED",
+  "source_ids": [
+   "vrh-src-40"
+  ],
+  "evidence": "scripts/verify_report_gates.py:146: tol = max(Decimal(\"0.5\") * Decimal(len(vals)) * (Decimal(\"10\") ** (-dec_places)), Decimal(\"0.01\"))",
+  "note": "Code adds a 0.01 minimum tolerance not stated in the doc.",
+  "suggested_fix": ""
+ }
+]

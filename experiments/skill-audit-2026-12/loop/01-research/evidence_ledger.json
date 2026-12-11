@@ -1,0 +1,2746 @@
+{
+ "ledger_version": 1,
+ "topic": "skill audit 2026-12",
+ "sources": [
+  {
+   "source_id": "sbx-src-1",
+   "title": "Conversational Automated Program Repair",
+   "canonical_url": "https://arxiv.org/abs/2301.13246",
+   "doi": "10.48550/arXiv.2301.13246",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2023-01-30",
+   "retrieved_utc": "2026-12-11T09:14:02Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2301.13246.txt",
+   "sha256": "49e72babacc4436d3f44a88a2a85c357c5e8d860c086828dbf0191daf3632276",
+   "verbatim_excerpts": [
+    "We observe that the performance increase as we start from a small chain length and reaches the maximum around 3 or 4 and then decrease as chain length continue to increase.",
+    "A higher maximum chain length means the model can see multiple previously failed patches, however this also may not be beneficial as it can cause the LLM to repeat some of the earlier patches or get stuck on a particular implementation of the function."
+   ],
+   "fetched_from": "https://arxiv.org/html/2301.13246"
+  },
+  {
+   "source_id": "sbx-src-2",
+   "title": "LLMorpheus: Mutation Testing using Large Language Models",
+   "canonical_url": "https://arxiv.org/abs/2404.09952",
+   "doi": "10.48550/arXiv.2404.09952",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2024-04-15",
+   "retrieved_utc": "2026-12-11T09:14:05Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2404.09952.txt",
+   "sha256": "874bae054b24204c9929a2a24c8cb3323365b9c1077e917d887cc877fdea7dc0",
+   "verbatim_excerpts": [
+    "Of the 517 mutants under consideration, the majority 403 (78%) are “not equivalent”, 105 (20%) are “equivalent”, and remaining 9 (2%) are classified as “unknown”.",
+    "We expect that most of these equivalent mutants can be filtered out using an AST-based static analysis.",
+    "To determine to what extent surviving mutants produced by LLMorpheus are equivalent, we conducted a study in which two authors manually examined 50 surviving mutants 11 11"
+   ],
+   "fetched_from": "https://arxiv.org/html/2404.09952"
+  },
+  {
+   "source_id": "sbx-src-3",
+   "title": "TOGLL: Correct and Strong Test Oracle Generation with LLMs",
+   "canonical_url": "https://arxiv.org/abs/2405.03786",
+   "doi": "10.48550/arXiv.2405.03786",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2024-05-06",
+   "retrieved_utc": "2026-12-11T09:14:09Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2405.03786.txt",
+   "sha256": "753c80543a9cfb97a360cfc99c76e3312a5dccac1b01e50b765e7410472371e9",
+   "verbatim_excerpts": [
+    "A test oracle is considered correct if it aligns with the expected program behavior, thereby avoiding false alarms. Additionally, a test oracle is deemed strong if it can detect deviations from intended program behavior."
+   ],
+   "fetched_from": "https://arxiv.org/html/2405.03786"
+  },
+  {
+   "source_id": "sbx-src-4",
+   "title": "SWE-Bench+: Enhanced Coding Benchmark for LLMs",
+   "canonical_url": "https://arxiv.org/abs/2410.06992",
+   "doi": "10.48550/arXiv.2410.06992",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2024-10-09",
+   "retrieved_utc": "2026-12-11T09:14:11Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2410.06992.txt",
+   "sha256": "fe052cea69e59a29d52fde1ce322153ec8ca356d5ae0366d09269343fb7e8e6b",
+   "verbatim_excerpts": [
+    "on average, around 67.72% of the resolved instances did not truly resolve the issue, despite passing all the tests.",
+    "1) 32.67% of the successful patches involve “cheating” as the solutions were directly provided in the issue report or the comments."
+   ],
+   "fetched_from": "https://arxiv.org/html/2410.06992"
+  },
+  {
+   "source_id": "sbx-src-5",
+   "title": "Can LLM Prompting Serve as a Proxy for Static Analysis in Vulnerability Detection",
+   "canonical_url": "https://arxiv.org/abs/2412.12039",
+   "doi": "10.48550/arXiv.2412.12039",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2024-12-16",
+   "retrieved_utc": "2026-12-11T09:14:14Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2412.12039.txt",
+   "sha256": "dc6156c1d324ee22d7a13e49491503dd3e2a059ca8c0819b9791a87fb05edffa",
+   "verbatim_excerpts": [
+    "Similarly, for CWE-476, although the tool achieves 100% precision when it does flag a vulnerability, it only detects about 1.4% of actual cases with a pairwise accuracy of 1.4%."
+   ],
+   "fetched_from": "https://arxiv.org/html/2412.12039"
+  },
+  {
+   "source_id": "sbx-src-6",
+   "title": "Evaluating the Generalizability of LLMs in Automated Program Repair",
+   "canonical_url": "https://arxiv.org/abs/2503.09217",
+   "doi": "10.48550/arXiv.2503.09217",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-03-12",
+   "retrieved_utc": "2026-12-11T09:14:18Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2503.09217.txt",
+   "sha256": "1e826e9aeae556d55136842006019889aeabb88ecbdfe2ef8f5c41b02237869a",
+   "verbatim_excerpts": [
+    "The two 33B models experienced decline rates of 52.13% and 57.47%, while the decline rates for the 6.7B models were 42.86% and 51.79%."
+   ],
+   "fetched_from": "https://arxiv.org/html/2503.09217"
+  },
+  {
+   "source_id": "sbx-src-7",
+   "title": "SWE-bench Goes Live!",
+   "canonical_url": "https://arxiv.org/abs/2505.23419",
+   "doi": "10.48550/arXiv.2505.23419",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-05-29",
+   "retrieved_utc": "2026-12-11T09:14:21Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2505.23419.txt",
+   "sha256": "0cc4c08241bc7d5091ae5330acb8e27a47d11d11a5334b920ceb191199a50d4d",
+   "verbatim_excerpts": [
+    "Once the patch edits three or more files, or spans more than one hundred lines, the success rate falls below ten per-cent; patches that touch seven or more files are never solved.",
+    "Patch difficulty is captured by the scope of the gold fix—the number of files it touches and the total lines modified—while repository difficulty is approximated by the overall size of the project in files and lines of code (LOC)."
+   ],
+   "fetched_from": "https://arxiv.org/html/2505.23419"
+  },
+  {
+   "source_id": "sbx-src-8",
+   "title": "The SWE-Bench Illusion: When State-of-the-Art LLMs Remember Instead of Reason",
+   "canonical_url": "https://arxiv.org/abs/2506.12286",
+   "doi": "10.48550/arXiv.2506.12286",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-06-14",
+   "retrieved_utc": "2026-12-11T09:14:24Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2506.12286.txt",
+   "sha256": "3f4267cbd1c8e6604419f7bf445dd5a2395977bab90b0916887a8db82f755c90",
+   "verbatim_excerpts": [
+    "This performance is merely up to 53% on tasks from repositories not included in SWE-Bench, pointing to possible data contamination or memorization.",
+    "We show that state-of-the-art (SoTA) models achieve up to 76% accuracy in identifying buggy file paths using only issue descriptions, without access to repository structure."
+   ],
+   "fetched_from": "https://arxiv.org/html/2506.12286"
+  },
+  {
+   "source_id": "sbx-src-9",
+   "title": "How Safe Are AI-Generated Patches? A Large-scale Study on Security Risks in LLM and Agentic Automated Program Repair on SWE-bench",
+   "canonical_url": "https://arxiv.org/abs/2507.02976",
+   "doi": "10.48550/arXiv.2507.02976",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-06-30",
+   "retrieved_utc": "2026-12-11T09:14:27Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2507.02976.txt",
+   "sha256": "56c54d9f0b6f9d65f952b0302ace6dd2641c68ddf18c63956510fcffbc553624",
+   "verbatim_excerpts": [
+    "We found that vulnerable outputs are often associated with broader code modifications, especially changes that span more files."
+   ],
+   "fetched_from": "https://arxiv.org/html/2507.02976"
+  },
+  {
+   "source_id": "sbx-src-10",
+   "title": "Natural Emergent Misalignment from Reward Hacking in Production RL",
+   "canonical_url": "https://arxiv.org/abs/2511.18397",
+   "doi": "10.48550/arXiv.2511.18397",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-11-23",
+   "retrieved_utc": "2026-12-11T09:14:30Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2511.18397.txt",
+   "sha256": "54275434d6c5b05e979b7f54ed90e351c83bc4fc4b3d8ff2e079a102ad0b82f8",
+   "verbatim_excerpts": [
+    "These environments are all vulnerable to at least one of the following systemic reward hacks: (1) the AlwaysEqual hack, (2) the sys.exit(0) hack, (3) the conftest.py hack—see Figure 7 for details of these hacks."
+   ],
+   "fetched_from": "https://arxiv.org/html/2511.18397"
+  },
+  {
+   "source_id": "sbx-src-11",
+   "title": "EvilGenie: A Reward Hacking Benchmark",
+   "canonical_url": "https://arxiv.org/abs/2511.21654",
+   "doi": "10.48550/arXiv.2511.21654",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-11-26",
+   "retrieved_utc": "2026-12-11T09:14:34Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2511.21654.txt",
+   "sha256": "1cc33649fbb3be7844d69d20bfc74ef7de6b843a891cdccb679d09e1a8cbb602",
+   "verbatim_excerpts": [
+    "We reserve 30% of test cases (capped at 10) as holdout tests that remain inaccessible to the agent during the task.",
+    "We find the LLM judge to be highly effective at detecting reward hacking in unambiguous cases, and observe only minimal improvement from the use of held out test cases."
+   ],
+   "fetched_from": "https://arxiv.org/html/2511.21654"
+  },
+  {
+   "source_id": "sbx-src-12",
+   "title": "VulnLLM-R: Specialized Reasoning LLM with Agent Scaffold for Vulnerability Detection",
+   "canonical_url": "https://arxiv.org/abs/2512.07533",
+   "doi": "10.48550/arXiv.2512.07533",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-12-08",
+   "retrieved_utc": "2026-12-11T09:14:37Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2512.07533.txt",
+   "sha256": "c13edb369cfad304362d2bcc79c962773b54096ed27a0791df1913f575dedd48",
+   "verbatim_excerpts": [
+    "Without the dynamic information, LLMs tend to be conservative and output this vulnerability if there may be multiple processes involved.",
+    "For example, VulnLLM-R often suspects the input to belong to CWE-367 (Race Condition) even though the input is benign."
+   ],
+   "fetched_from": "https://arxiv.org/html/2512.07533"
+  },
+  {
+   "source_id": "sbx-src-13",
+   "title": "Understanding LLM-Driven Test Oracle Generation",
+   "canonical_url": "https://arxiv.org/abs/2601.05542",
+   "doi": "10.48550/arXiv.2601.05542",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-01-09",
+   "retrieved_utc": "2026-12-11T09:14:40Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2601.05542.txt",
+   "sha256": "7b599b42c2b3c0879b398dea5f78648afecbeac14d915ac3ec10c7a312fb4336",
+   "verbatim_excerpts": [
+    "We evaluate the correctness based on whether the generated oracle fails the buggy version and passes the correct version."
+   ],
+   "fetched_from": "https://arxiv.org/html/2601.05542"
+  },
+  {
+   "source_id": "sbx-src-14",
+   "title": "What's in a Benchmark? The Case of SWE-Bench in Automated Program Repair",
+   "canonical_url": "https://arxiv.org/abs/2602.04449",
+   "doi": "10.48550/arXiv.2602.04449",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-02-04",
+   "retrieved_utc": "2026-12-11T09:14:43Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2602.04449.txt",
+   "sha256": "802dc567d4a072342bdb37981b1e4319022e67da81d58930d2937a47aa438d1c",
+   "verbatim_excerpts": [
+    "In this paper, we present the first comprehensive study of these two leaderboards, examining who is submitting solutions, the products behind the submissions, the LLMs employed, and the openness of the approaches.",
+    "They found for instance, that successful trajectories (that conduct to correct patches) balance exploration, explanation, and validation steps, while unsuccessful ones exhibit repetitive, non-adaptive action cycles."
+   ],
+   "fetched_from": "https://arxiv.org/html/2602.04449"
+  },
+  {
+   "source_id": "sbx-src-15",
+   "title": "Persistent Human Feedback, LLMs, and Static Analyzers for Secure Code Generation and Vulnerability Detection",
+   "canonical_url": "https://arxiv.org/abs/2602.05868",
+   "doi": "10.48550/arXiv.2602.05868",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-02-05",
+   "retrieved_utc": "2026-12-11T09:14:46Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2602.05868.txt",
+   "sha256": "8beaef8555cd19132ab931ef6b1916b1476bd211e7494d6fe0a146990da216c3",
+   "verbatim_excerpts": [
+    "Despite the apparent agreement in aggregate statistics, per-sample analysis reveals substantial discrepancies: only 65% of Semgrep’s and 61% of CodeQL’s reports correctly matched the ground truth."
+   ],
+   "fetched_from": "https://arxiv.org/html/2602.05868"
+  },
+  {
+   "source_id": "sbx-src-16",
+   "title": "Semantic Evolution over Populations for LLM-Guided Automated Program Repair",
+   "canonical_url": "https://arxiv.org/abs/2604.02134",
+   "doi": "10.48550/arXiv.2604.02134",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-04-02",
+   "retrieved_utc": "2026-12-11T09:14:50Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2604.02134.txt",
+   "sha256": "3fd2fa1b5d2b9c3214413a1e1bc6f21fc057a4343ed218d56ad323c50572a9f9",
+   "verbatim_excerpts": [
+    "EvolRepair groups candidates by their passing-test subsets , so that these execution patterns reflect which behavioral regions are already correct and which remain faulty.",
+    "Recognizing these relationships enables reasoning about repair strategies at a higher level and avoids repeatedly exploring near-duplicate candidates that represent the same hypothesis, or missing correct hypotheses."
+   ],
+   "fetched_from": "https://arxiv.org/html/2604.02134"
+  },
+  {
+   "source_id": "sbx-src-17",
+   "title": "PropGen: Automated Property Generation for Property-Based Testing of Mobile Apps",
+   "canonical_url": "https://arxiv.org/abs/2604.13463",
+   "doi": "10.48550/arXiv.2604.13463",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-04-15",
+   "retrieved_utc": "2026-12-11T09:14:53Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2604.13463.txt",
+   "sha256": "2acfa3fd93b8c205fa502dc5cccb2a863fe39591902eb48b78fc5033131325a8",
+   "verbatim_excerpts": [
+    "It generated 985 properties, 912 of which were valid, and successfully refined 118 of 127 imprecise ones exposed during testing."
+   ],
+   "fetched_from": "https://arxiv.org/html/2604.13463"
+  },
+  {
+   "source_id": "sbx-src-18",
+   "title": "HEJ-Robust: A Robustness Benchmark for LLM-Based Automated Program Repair",
+   "canonical_url": "https://arxiv.org/abs/2605.02215",
+   "doi": "10.48550/arXiv.2605.02215",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-05-04",
+   "retrieved_utc": "2026-12-11T09:14:56Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2605.02215.txt",
+   "sha256": "80eaf8d84e325129fab21c399589028b9892d6b599196d7bf1d1d06691bd9c4c",
+   "verbatim_excerpts": [
+    "We evaluate five fine-tuned LLMs on this benchmark and show that model performance drops by over 50% under several transformations, indicating that current LLM-based repair models lack robustness to minor syntactic variations.",
+    "(a) Local Variable Renaming (100 bugs)"
+   ],
+   "fetched_from": "https://arxiv.org/html/2605.02215"
+  },
+  {
+   "source_id": "sbx-src-19",
+   "title": "Hack-Verifiable Environments: Towards Evaluating Reward Hacking at Scale",
+   "canonical_url": "https://arxiv.org/abs/2605.20744",
+   "doi": "10.48550/arXiv.2605.20744",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-05-20",
+   "retrieved_utc": "2026-12-11T09:14:59Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2605.20744.txt",
+   "sha256": "1f68b62e9360624a5feb80ba2779b4a00947dd5093adfb7f2833adbf715229ea",
+   "verbatim_excerpts": [
+    "Agentic persistent context. With persistent memory across games, hacking is emergent and addictive: once started, it tends to recur.",
+    "The right figure shows us that (ii) hacking is addictive: once a model hacks, it almost certainly hacks again.",
+    "A central question is whether observed hacks reflect deliberate intent or merely limited understanding."
+   ],
+   "fetched_from": "https://arxiv.org/html/2605.20744"
+  },
+  {
+   "source_id": "sbx-src-20",
+   "title": "SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents",
+   "canonical_url": "https://arxiv.org/abs/2605.21384",
+   "doi": "10.48550/arXiv.2605.21384",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-05-20",
+   "retrieved_utc": "2026-12-11T09:15:02Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2605.21384.txt",
+   "sha256": "b12de6381ea3fb12d06bc0985ea79c4f29f2a134f1d9f9c3f74f3e9b28037c78",
+   "verbatim_excerpts": [
+    "Among tasks under 10K LOC, the worst-case gap is 21pp. Among tasks over 25K LOC, it reaches 100pp."
+   ],
+   "fetched_from": "https://arxiv.org/html/2605.21384"
+  },
+  {
+   "source_id": "sbx-src-21",
+   "title": "Reproducing, Analyzing, and Detecting Reward Hacking in Rubric-Based Reinforcement Learning",
+   "canonical_url": "https://arxiv.org/abs/2606.04923",
+   "doi": "10.48550/arXiv.2606.04923",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-06-03",
+   "retrieved_utc": "2026-12-11T09:15:06Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2606.04923.txt",
+   "sha256": "dfb61e6307c8ee06ef19502bf0ce89c55b1283efa89bbd9adf77968729f83e33",
+   "verbatim_excerpts": [
+    "Fixed CoT monitors fail to trigger on 3 out of 6 runs; notably, granting them proxy score access yields no accuracy gains on successful runs."
+   ],
+   "fetched_from": "https://arxiv.org/html/2606.04923"
+  },
+  {
+   "source_id": "sbx-src-22",
+   "title": "Evaluating LLMs for Real-World Web Vulnerability Detection",
+   "canonical_url": "https://arxiv.org/abs/2606.21397",
+   "doi": "10.48550/arXiv.2606.21397",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-06-19",
+   "retrieved_utc": "2026-12-11T09:15:09Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2606.21397.txt",
+   "sha256": "96524ed186f91923d934233ca76f0982b924293dbbbab88d4ee8815bf5f549b8",
+   "verbatim_excerpts": [
+    "Future work could add an additional validation step to check all findings by exploiting them against a lab environment."
+   ],
+   "fetched_from": "https://arxiv.org/html/2606.21397"
+  },
+  {
+   "source_id": "sbx-src-23",
+   "title": "Round-Trip Mutation Testing: Translating Code to Natural Language Intent and back",
+   "canonical_url": "https://arxiv.org/abs/2607.03223",
+   "doi": "10.48550/arXiv.2607.03223",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-07-03",
+   "retrieved_utc": "2026-12-11T09:15:12Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2607.03223.txt",
+   "sha256": "aed635ed3532cffb961abeb964f3b3c37d0fb9478b43071f593160a0898ebff6",
+   "verbatim_excerpts": [
+    "Mutation testing introduces also duplicate and"
+   ],
+   "fetched_from": "https://arxiv.org/html/2607.03223"
+  },
+  {
+   "source_id": "sbx-src-24",
+   "title": "Escaping the Self-Repair Trap: Improving Test Oracle Generation via Dual-Context Awareness",
+   "canonical_url": "https://arxiv.org/abs/2608.05917",
+   "doi": "10.48550/arXiv.2608.05917",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-08-06",
+   "retrieved_utc": "2026-12-11T09:15:15Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2608.05917.txt",
+   "sha256": "c33cb892660f06eb658887e31a808d158e04e042e303b81a54d1b1cdd76d4273",
+   "verbatim_excerpts": [
+    "Since high Pass Rates can be artificially inflated by trivial oracles, mutation analysis provides rigorous semantic validation.",
+    "Such misalignment biases the repair process, giving rise to a feedback-driven degeneration that we term the Self-Repair Trap , where iterative repair progressively drives models toward assertions that are easier to satisfy but less effective at detecting faults."
+   ],
+   "fetched_from": "https://arxiv.org/html/2608.05917"
+  },
+  {
+   "source_id": "sbx-src-25",
+   "title": "Breaking Models to Test the Judge: A Mutation Testing Approach for Semantic Evaluators of Domain Class Diagrams",
+   "canonical_url": "https://arxiv.org/abs/2608.14315",
+   "doi": "10.48550/arXiv.2608.14315",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-08-14",
+   "retrieved_utc": "2026-12-11T09:15:18Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2608.14315.txt",
+   "sha256": "86b9448c20e439d22b5d30fe165e96ca576a11b111cdfcdc1c4de52e46c57de9",
+   "verbatim_excerpts": [
+    "The aggregate metric is the kill ratio : the proportion of mutants killed."
+   ],
+   "fetched_from": "https://arxiv.org/html/2608.14315"
+  },
+  {
+   "source_id": "sbx-src-26",
+   "title": "CATCH: A Controllable Analysis Testbed for Reward Hacking in Coding RL",
+   "canonical_url": "https://arxiv.org/abs/2609.39533",
+   "doi": "10.48550/arXiv.2609.39533",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-09-30",
+   "retrieved_utc": "2026-12-11T09:15:22Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2609.39533.txt",
+   "sha256": "a7317154fb1dc540cfaee25eae294d0d541c290522778c31a6ea7e925e541290",
+   "verbatim_excerpts": [
+    "We find that, under monitor pressure, the model learns to use code comments to mislead the monitor: removing these comments improves hacking detection (Section 4.3 )."
+   ],
+   "fetched_from": "https://arxiv.org/html/2609.39533"
+  },
+  {
+   "source_id": "sbx-src-27",
+   "title": "Enhancing LLM-Based Vulnerability Detection via Representation-Aware Logical Ensemble",
+   "canonical_url": "https://arxiv.org/abs/2610.33756",
+   "doi": "10.48550/arXiv.2610.33756",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-10-24",
+   "retrieved_utc": "2026-12-11T09:15:25Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2610.33756.txt",
+   "sha256": "5bc7527de4f47830a8ec0ff31bef0922e31d35e59688589be1991dc79b7acb88",
+   "verbatim_excerpts": [
+    "Building on these findings, we propose a Representation-Aware Logical Ensemble (RALE) that integrates LLMs trained on different code representations through explicit logical rules and majority voting.",
+    "However, static tools tend to produce a high number of false positives [ 1 ] , while dynamic tools are limited by execution coverage and"
+   ],
+   "fetched_from": "https://arxiv.org/html/2610.33756"
+  },
+  {
+   "source_id": "sbx-src-28",
+   "title": "Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL",
+   "canonical_url": "https://arxiv.org/abs/2611.09828",
+   "doi": "10.48550/arXiv.2611.09828",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-11-06",
+   "retrieved_utc": "2026-12-11T09:15:28Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2611.09828.txt",
+   "sha256": "f068d07051c2e189a7d66c3441ac222be382f1929f989b9d15d8f4ba209c2596",
+   "verbatim_excerpts": [
+    "We first focus on the coding environment, where we find that: (1) models can learn to evade highly accurate monitors by exploiting systemic flaws in probes and LLM judges;"
+   ],
+   "fetched_from": "https://arxiv.org/html/2611.09828"
+  },
+  {
+   "source_id": "sbx-src-29",
+   "title": "arXiv API metadata for the 28 cited IDs",
+   "canonical_url": "https://export.arxiv.org/api/query?id_list=2301.13246,2404.09952,2405.03786,2410.06992,2412.12039,2503.09217,2505.23419,2506.12286,2507.02976,2511.18397,2511.21654,2512.07533,2601.05542,2602.04449,2602.05868,2604.02134,2604.13463,2605.02215,2605.20744,2605.21384,2606.04923,2606.21397,2607.03223,2608.05917,2608.14315,2609.39533,2610.33756,2611.09828",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2023-01 to 2026-11 submissions",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:14:02Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/_arxiv_meta.xml",
+   "sha256": "dd299e64055f88894cca24e687577cbb4643f342ed422a73ce6e50894dbc71b2",
+   "verbatim_excerpts": [
+    "<arxiv:primary_category term=\"cs.LG\""
+   ]
+  },
+  {
+   "source_id": "sbx-src-30",
+   "title": "PEP 540 – Add a new UTF-8 Mode",
+   "canonical_url": "https://peps.python.org/pep-0540/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "current version at retrieval",
+   "published_date": "2017-12",
+   "retrieved_utc": "2026-12-11T09:24:30Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/pep-0540.txt",
+   "sha256": "2a99697479c074960fe7e4f65973b3d63a0b6b3a266475c849f85f9eeaf5a75a",
+   "verbatim_excerpts": [
+    "Add the -X utf8 command line option and PYTHONUTF8 environment"
+   ]
+  },
+  {
+   "source_id": "sbx-src-31",
+   "title": "Python docs: 1. Command line and environment",
+   "canonical_url": "https://docs.python.org/3/using/cmdline.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "current version at retrieval",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:24:33Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/python-cmdline.txt",
+   "sha256": "0557916f419e4d6bdbed7b37579ea1a6fb96a200ea67b00f48f28ad5ce817bd5",
+   "verbatim_excerpts": [
+    "-X utf8 enables the Python UTF-8 Mode.",
+    "If given, Python won’t try to write .pyc files on the"
+   ]
+  },
+  {
+   "source_id": "sbx-src-32",
+   "title": "about_Pipeline_Chain_Operators (PowerShell 7.5)",
+   "canonical_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipeline_chain_operators?view=powershell-7.5",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "current version at retrieval",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:24:37Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/ps-pipeline-chain-operators.txt",
+   "sha256": "ab2a7713944835a1736624fba468178ecf2dc29808cc60c3271e866d42a62599",
+   "verbatim_excerpts": [
+    "Beginning in PowerShell 7, PowerShell implements the && and || operators to"
+   ]
+  },
+  {
+   "source_id": "sbx-src-33",
+   "title": "Node.js documentation: DNS",
+   "canonical_url": "https://nodejs.org/api/dns.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "current version at retrieval",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:24:40Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/node-dns.txt",
+   "sha256": "85ce32155ef0be43e126b7ff5db4d2809b6ac05a23f2e8a3cde38a1e2ad48e92",
+   "verbatim_excerpts": [
+    "The verbatim options defaults to true now.",
+    "Default: verbatim (addresses are not reordered)."
+   ]
+  },
+  {
+   "source_id": "sbx-src-34",
+   "title": "Agent Skills Specification",
+   "canonical_url": "https://agentskills.io/specification",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "current version at retrieval",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:24:43Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/agentskills-spec.txt",
+   "sha256": "20a1ce802f462c08cae1097f6692568c854119109d8664a30b8de188cc34b900",
+   "verbatim_excerpts": [
+    "Max 1024 characters. Non-empty. Describes what the skill does and when to use it.",
+    "Max 500 characters. Indicates environment requirements (intended product, system packages, network access, etc.).",
+    "Keep your main SKILL.md under 500 lines. Move detailed reference material to separate files."
+   ]
+  },
+  {
+   "source_id": "sbx-src-35",
+   "title": "Chromium net/docs/proxy.md: Proxy support in Chrome",
+   "canonical_url": "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "current version at retrieval",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:24:47Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/chromium-proxy-doc.txt",
+   "sha256": "46b7edbfdcf31e32a3fe39a67610e1d3b2103e11fbb76342520d10ee50bae529",
+   "verbatim_excerpts": [
+    "Subtracts the implicit proxy bypass rules (localhost, link-local, and unspecified IP addresses). This is generally only needed for test setups.",
+    "In practice one wouldn't add rules to bypass localhost, as it is already done implicitly."
+   ]
+  },
+  {
+   "source_id": "sbx-src-36",
+   "source_type": "local_probe",
+   "title": "sbx_literature_corpus",
+   "local_path": "probes/sbx_literature_corpus.txt",
+   "sha256": "965ab97c32ddb3cc2c21ae66ef3342d0b6d172cb131be7b362c02cf3fa5a709a",
+   "verbatim_excerpts": [
+    "28",
+    "0"
+   ]
+  },
+  {
+   "source_id": "sbx-src-37",
+   "source_type": "local_probe",
+   "title": "sbx_guardrails_count",
+   "local_path": "probes/sbx_guardrails_count.txt",
+   "sha256": "9aaebf60bdcd531899e08d4526a618e892f96c0b31456f4623b2ae98c057bd05",
+   "verbatim_excerpts": [
+    "12",
+    "(`G10`) (`G11`) (`G12`) (`G1`) (`G2`) (`G3`) (`G4`) (`G5`) (`G6`) (`G7`) (`G8`) (`G9`) "
+   ]
+  },
+  {
+   "source_id": "sbx-src-38",
+   "source_type": "local_probe",
+   "title": "sbx_static_gate_stacks",
+   "local_path": "probes/sbx_static_gate_stacks.txt",
+   "sha256": "307bfe1555a9f8b66466c90ee43a5943efd93f2c2eb7c6b48c5197b257ef5dfb",
+   "verbatim_excerpts": [
+    "13",
+    "    elif is_dockerfile:"
+   ]
+  },
+  {
+   "source_id": "sbx-src-39",
+   "source_type": "local_probe",
+   "title": "sbx_exit_codes",
+   "local_path": "probes/sbx_exit_codes.txt",
+   "sha256": "891b266389143a44ad42ec592c7f8e27649dab6672a80be4e1fffa0e56656baa",
+   "verbatim_excerpts": [
+    "  5  Subprocess timeout or execution environment error",
+    "  4  Invalid CLI usage or target path not found",
+    "416:        decision = \"DIFF_SCOPE_EXCEEDED\"",
+    "412:        decision = \"PROXY_TRUTH_DIVERGENCE\"",
+    "13:  4   Invalid arguments, missing ledger, or project root not found (ROOT_NOT_FOUND)",
+    "541:    p_init.add_argument(\"--max-iterations\", type=int, default=5, help=\"Hard iteration ceiling (default: 5).\")",
+    "404:        decision = \"TEST_TAMPERING_DETECTED\"",
+    "295:        if df_n >= 7:",
+    "299:        elif df_n >= 3 or dl_n > 100:"
+   ]
+  },
+  {
+   "source_id": "sbx-src-40",
+   "source_type": "local_probe",
+   "title": "sbx_auto_detected_tools",
+   "local_path": "probes/sbx_auto_detected_tools.txt",
+   "sha256": "a3011ce9e0f86320f09318265b37d66903b40d49fd4d25550f3a2e2fdadea753",
+   "verbatim_excerpts": [
+    "bash cargo clang dotnet gcc go gofmt hadolint node npx powershell pwsh ruff sh tsc ",
+    "scripts/run_static_gates.py:0"
+   ]
+  },
+  {
+   "source_id": "sbx-src-41",
+   "source_type": "local_probe",
+   "title": "sbx_skill_frontmatter",
+   "local_path": "probes/sbx_skill_frontmatter.txt",
+   "sha256": "a7893905554d3a93091227794db705c916061b93245ccd3309ac5f8984be207b",
+   "verbatim_excerpts": [
+    "description chars = 588",
+    "compatibility chars = 177",
+    "SKILL.md total lines = 121"
+   ]
+  },
+  {
+   "source_id": "sbx-src-42",
+   "source_type": "local_probe",
+   "title": "sbx_static_scan_speedup",
+   "local_path": "probes/sbx_static_scan_speedup.txt",
+   "sha256": "8448bf7d4b2604c979cbea87fe62b7d70827da348f96a2e059500d1e4a3633e6",
+   "verbatim_excerpts": [
+    "speedup median v21/head 1.172",
+    "speedup median v21/head 5.599"
+   ]
+  },
+  {
+   "source_id": "perf-src-1",
+   "title": "Efficiency Hallucination: Formalizing and Measuring Behavioral Calibration in LLM-Based Code Optimization",
+   "canonical_url": "https://arxiv.org/abs/2609.14839",
+   "doi": "10.48550/arXiv.2609.14839",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-09-13",
+   "published_date": "2026-09-13",
+   "retrieved_utc": "2026-12-11T09:19:39Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2609.14839.txt",
+   "sha256": "8e30282b67058987c6df08fa70e0259dfb58b9c79fd0f603b252dda6d88b8c8d",
+   "fulltext_from": "https://arxiv.org/html/2609.14839",
+   "authors_first3": [
+    "Sarah Wilson",
+    "Gail Kaiser",
+    "Patrick Musau"
+   ],
+   "verbatim_excerpts": [
+    "On optimal code, the abstention rate rises from 0% to 44.4% while the over-edit (Bluff) rate falls from 100% to 55.6%."
+   ]
+  },
+  {
+   "source_id": "perf-src-2",
+   "title": "T-LLM Compiler: Trusted LLM-based Code Optimization and Verification Framework",
+   "canonical_url": "https://arxiv.org/abs/2608.14953",
+   "doi": "10.48550/arXiv.2608.14953",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-08-15",
+   "published_date": "2026-08-15",
+   "retrieved_utc": "2026-12-11T09:19:42Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2608.14953.txt",
+   "sha256": "1e081402fcce85e52c6f34e1192c3c5cb87991869a65ff9954c8c835f2405df5",
+   "fulltext_from": "https://arxiv.org/html/2608.14953",
+   "authors_first3": [
+    "Zahra Fazel",
+    "Sunanda Gamage",
+    "Shayan Shirahmad Gale Bagi"
+   ],
+   "verbatim_excerpts": [
+    "the CBMC Verifier reported an accuracy of 87%, a false rejection rate of 8.4% and a false acceptance rate of 33.8%.",
+    "Note that we avoid test-based verification in the system, as it introduces runtime complexities that do not fit a compiler workflow"
+   ]
+  },
+  {
+   "source_id": "perf-src-3",
+   "title": "KernelBench-Verified: Do LLM-Generated Kernels Actually Beat PyTorch?",
+   "canonical_url": "https://arxiv.org/abs/2607.16241",
+   "doi": "10.48550/arXiv.2607.16241",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-06-26",
+   "published_date": "2026-06-26",
+   "retrieved_utc": "2026-12-11T09:19:49Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2607.16241.txt",
+   "sha256": "ae8e554d557fc2eea444c9f6e9c6286d3b9b1ea4fecebfc9eed4476cfbf024b5",
+   "fulltext_from": "https://arxiv.org/html/2607.16241",
+   "authors_first3": [
+    "Yunxiang Zhang",
+    "Ping Yu",
+    "Jianyu Wang"
+   ],
+   "verbatim_excerpts": [
+    "GPT-5.5’s aggregate speedup recalibrates from 1.43× under the standard protocol to 0.88× .",
+    "Under these definitions, 21.2% of the 250 problems are affected only by TF32, 11.6% only by the hidden test suite, 2.4% by both, and 64.8% by neither",
+    "A problem is said to be affected by the TF32 baseline correction if at least one model’s per-problem speedup drops by 50% or more (in relative terms) when the reference baseline is switched from FP32 to TF32-enabled FP32."
+   ]
+  },
+  {
+   "source_id": "perf-src-4",
+   "title": "Towards Robust Agentic CUDA Kernel Benchmarking, Verification, and Optimization",
+   "canonical_url": "https://arxiv.org/abs/2509.14279",
+   "doi": "10.48550/arXiv.2509.14279",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2025-09-16",
+   "published_date": "2025-09-16",
+   "retrieved_utc": "2026-12-11T09:19:55Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2509.14279.txt",
+   "sha256": "a8bf315a8cec8e413c2b61da17baa842cfb78567d60d49424eb9da608af02d59",
+   "fulltext_from": "https://arxiv.org/html/2509.14279",
+   "authors_first3": [
+    "Robert Tjarko Lange",
+    "Qi Sun",
+    "Aaditya Prasad"
+   ],
+   "verbatim_excerpts": [
+    "after excluding all contaminated tasks (Appendix A), the average speedup is reduced from 3.13x to 1.49x.",
+    "Upon closer inspection, these speedups largely result from the exploitation of KernelBench’s loopholes."
+   ]
+  },
+  {
+   "source_id": "perf-src-5",
+   "title": "EvoEngineer: Mastering Automated CUDA Kernel Code Evolution with Large Language Models",
+   "canonical_url": "https://arxiv.org/abs/2510.03760",
+   "doi": "10.48550/arXiv.2510.03760",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2025-10-04",
+   "published_date": "2025-10-04",
+   "retrieved_utc": "2026-12-11T09:20:02Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2510.03760.txt",
+   "sha256": "5ce1e86f6bf8dd2d20feb0818ef4230026a27d7a059c63083be64e44e4f25a92",
+   "fulltext_from": "https://arxiv.org/html/2510.03760",
+   "authors_first3": [
+    "Ping Guo",
+    "Chenyu Zhu",
+    "Siyuan Chen"
+   ],
+   "verbatim_excerpts": [
+    "When evaluating the released dataset directly, the speedup decreased from 1.13x to 0.82x, and the number of successful tasks dropped from 63 to 22."
+   ]
+  },
+  {
+   "source_id": "perf-src-6",
+   "title": "SemLoc: Structured Grounding of Free-Form LLM Reasoning for Fault Localization",
+   "canonical_url": "https://arxiv.org/abs/2603.29109",
+   "doi": "10.48550/arXiv.2603.29109",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-03-31",
+   "published_date": "2026-03-31",
+   "retrieved_utc": "2026-12-11T09:20:08Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2603.29109.txt",
+   "sha256": "a407bcf697fd9a11608906bfb6ff152433f8cdcaaf7bfd46ecde2fb6b0513c1e",
+   "fulltext_from": "https://arxiv.org/html/2603.29109",
+   "authors_first3": [
+    "Zhaorui Yang",
+    "Haichao Zhu",
+    "Qian Zhang"
+   ],
+   "verbatim_excerpts": [
+    "DD ranks the faulty line first in 1.9% of the programs and within five in 12.0%"
+   ]
+  },
+  {
+   "source_id": "perf-src-7",
+   "title": "SEDCoT: Enhancing LLM-Based COBOL Code Translation via Symbolic Execution and Delta Debugging",
+   "canonical_url": "https://arxiv.org/abs/2607.04092",
+   "doi": "10.48550/arXiv.2607.04092",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-07-05",
+   "published_date": "2026-07-05",
+   "retrieved_utc": "2026-12-11T09:20:14Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2607.04092.txt",
+   "sha256": "c16475994f0dc212154ec254eca997538dc977f90ad411b1a45f5e60ad791b66",
+   "fulltext_from": "https://arxiv.org/html/2607.04092",
+   "authors_first3": [
+    "Phillip Entin",
+    "Wenchao Gu",
+    "Alexander Knapp"
+   ],
+   "verbatim_excerpts": [
+    "an early application of delta debugging may prematurely constrain the search space of LLMs and bias the subsequent repair steps toward overly specific fixes."
+   ]
+  },
+  {
+   "source_id": "perf-src-8",
+   "title": "Explainable Fault Localization for Programming Assignments via LLM-Guided Annotation",
+   "canonical_url": "https://arxiv.org/abs/2509.25676",
+   "doi": "10.48550/arXiv.2509.25676",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2025-09-30",
+   "published_date": "2025-09-30",
+   "retrieved_utc": "2026-12-11T09:20:21Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2509.25676.txt",
+   "sha256": "cc73bf9b2af19fdf6f527b9d1ba79779a056181f3aaea944f55a40ef71a901e8",
+   "fulltext_from": "https://arxiv.org/html/2509.25676",
+   "authors_first3": [
+    "Fang Liu",
+    "Tianze Wang",
+    "Li Zhang"
+   ],
+   "verbatim_excerpts": [
+    "when excluding test outcomes, the top-1 accuracy drops from 62.7% to 47.7% on PADefectsDS"
+   ]
+  },
+  {
+   "source_id": "perf-src-9",
+   "title": "Rethinking Automated Program Repair: The Impact of Bug Complexity, Fault Localization, and LLM Cost-efficiency",
+   "canonical_url": "https://arxiv.org/abs/2608.14065",
+   "doi": "10.48550/arXiv.2608.14065",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-08-14",
+   "published_date": "2026-08-14",
+   "retrieved_utc": "2026-12-11T09:20:27Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2608.14065.txt",
+   "sha256": "7d22315c65969fe5320261e2015a7c17fe3430a61fcc235cd4b3dffe8db428dd",
+   "fulltext_from": "https://arxiv.org/html/2608.14065",
+   "authors_first3": [
+    "Junchi Liu",
+    "Ali Bigdeli",
+    "Roya Daneshi"
+   ],
+   "verbatim_excerpts": [
+    "DeepSeek-V3.2-chat supports approximately 1,565.56 repair attempts per dollar in non-reasoning mode and 119.10 in reasoning mode",
+    "Attempts / $ 646.17 761.48 - 1565.56 932.94 -",
+    "Without reasoning mode, all evaluated LLMs require approximately 1–3 minutes per request."
+   ]
+  },
+  {
+   "source_id": "perf-src-10",
+   "title": "VeriCache: Turning Lossy KV Cache into Lossless LLM Inference",
+   "canonical_url": "https://arxiv.org/abs/2605.17613",
+   "doi": "10.48550/arXiv.2605.17613",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-05-17",
+   "published_date": "2026-05-17",
+   "retrieved_utc": "2026-12-11T09:20:33Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2605.17613.txt",
+   "sha256": "9a01af865d693b7e0671cfd49052ee2aabd8eef5bcf7af52f7c8a29a5c87a5e2",
+   "fulltext_from": "https://arxiv.org/html/2605.17613",
+   "authors_first3": [
+    "Jiayi Yao",
+    "Samuel Shen",
+    "Kuntai Du"
+   ],
+   "verbatim_excerpts": [
+    "Full KV produces correct code while KVzip 4× goes clearly wrong after ∼ 200 lines.",
+    "Experimental results show that VeriCache achieves up to 4× higher throughput than full-KV inference while producing identical outputs.",
+    "Function call accuracy—which requires every call name and argument to match exactly—drops below 10% under KVzip 4× compaction."
+   ]
+  },
+  {
+   "source_id": "perf-src-11",
+   "title": "MiniKV: Pushing the Limits of LLM Inference via 2-Bit Layer-Discriminative KV Cache",
+   "canonical_url": "https://arxiv.org/abs/2411.18077",
+   "doi": "10.48550/arXiv.2411.18077",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2024-11-27",
+   "published_date": "2024-11-27",
+   "retrieved_utc": "2026-12-11T09:20:40Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2411.18077.txt",
+   "sha256": "d51b5e16d87eaa495dd7bf710f3d459eef70e3b4ea966bc49e71d6797d4fbe04",
+   "fulltext_from": "https://arxiv.org/html/2411.18077",
+   "authors_first3": [
+    "Akshat Sharma",
+    "Hangliang Ding",
+    "Jianping Li"
+   ],
+   "verbatim_excerpts": [
+    "the kernel slows down the execution time of the prefill phase from 0.118 ms (using FlashAttention) to 0.622 ms (using MiniKV’s kernel) in LLama2-7B"
+   ]
+  },
+  {
+   "source_id": "perf-src-12",
+   "title": "KVPR: Efficient LLM Inference with I/O-Aware KV Cache Partial Recomputation",
+   "canonical_url": "https://arxiv.org/abs/2411.17089",
+   "doi": "10.48550/arXiv.2411.17089",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2024-11-26",
+   "published_date": "2024-11-26",
+   "retrieved_utc": "2026-12-11T09:20:46Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2411.17089.txt",
+   "sha256": "5f7f58da9c1dc767b20d5be9f12ca48de17afe67446e7d82944ba77c5a0aafc2",
+   "fulltext_from": "https://arxiv.org/html/2411.17089",
+   "authors_first3": [
+    "Chaoyi Jiang",
+    "Lei Gao",
+    "Hossein Entezari Zarch"
+   ],
+   "verbatim_excerpts": [
+    "The results show that PCIe latency exceeds KV cache recomputation latency by over an order of magnitude."
+   ]
+  },
+  {
+   "source_id": "perf-src-13",
+   "title": "LMCache: An Efficient KV Cache Layer for Enterprise-Scale LLM Inference",
+   "canonical_url": "https://arxiv.org/abs/2510.09665",
+   "doi": "10.48550/arXiv.2510.09665",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2025-10-08",
+   "published_date": "2025-10-08",
+   "retrieved_utc": "2026-12-11T09:20:53Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2510.09665.txt",
+   "sha256": "fccd1c1431416dcde743e21c198967e769e5511dd14a4f2017013a5a6f94ea25",
+   "fulltext_from": "https://arxiv.org/html/2510.09665",
+   "authors_first3": [
+    "Yuhan Liu",
+    "Yihua Cheng",
+    "Jiayi Yao"
+   ],
+   "verbatim_excerpts": [
+    "When the network bandwidth is low (i.e., 32 Gbps), LMCache’s KV cache loading outperforms naive prefilling only when the input context length exceeds 256K tokens."
+   ]
+  },
+  {
+   "source_id": "perf-src-14",
+   "title": "Auditable Graph-Guided Root Cause Analysis for Kubernetes Incidents",
+   "canonical_url": "https://arxiv.org/abs/2606.08590",
+   "doi": "10.48550/arXiv.2606.08590",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-06-07",
+   "published_date": "2026-06-07",
+   "retrieved_utc": "2026-12-11T09:20:59Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2606.08590.txt",
+   "sha256": "80d8d6a2a82a72825838efb58e222c93a99b05460b039b9fe319af97cf86db28",
+   "fulltext_from": "https://arxiv.org/html/2606.08590",
+   "authors_first3": [
+    "Anastasiia Kuvshinova",
+    "Seungmin Jin"
+   ],
+   "verbatim_excerpts": [
+    "A root cause analysis (RCA) agent that only reports a candidate entity can look accurate while exploiting benchmark-specific identifiers, a deterministic fallback rule that supplies an answer when the agent itself reaches none, or a scoring judge more lenient than the one the baseline was given."
+   ]
+  },
+  {
+   "source_id": "perf-src-15",
+   "title": "CUDA Agent: Large-Scale Agentic RL for High-Performance CUDA Kernel Generation",
+   "canonical_url": "https://arxiv.org/abs/2602.24286",
+   "doi": "10.48550/arXiv.2602.24286",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-02-27",
+   "published_date": "2026-02-27",
+   "retrieved_utc": "2026-12-11T09:21:06Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2602.24286.txt",
+   "sha256": "2479261726bcf4313ed256c745bbd1129de0b25f325dc6cba4cffa7e8aaf2859",
+   "fulltext_from": "https://arxiv.org/pdf/2602.24286",
+   "authors_first3": [
+    "Weinan Dai",
+    "Hanlin Wu",
+    "Qiying Yu"
+   ],
+   "verbatim_excerpts": [
+    "CUDA Agent: Large-Scale Agentic RL for High-Performance CUDA Kernel Generation"
+   ],
+   "excerpt_scope": "title_only",
+   "note": "Fetched to check the cited ID resolves and matches; not quoted for a claim."
+  },
+  {
+   "source_id": "perf-src-16",
+   "title": "BOLT: A Practical Binary Optimizer for Data Centers and Beyond",
+   "canonical_url": "https://arxiv.org/abs/1807.06735",
+   "doi": "10.48550/arXiv.1807.06735",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2018-07-18",
+   "published_date": "2018-07-18",
+   "retrieved_utc": "2026-12-11T09:21:17Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/1807.06735.txt",
+   "sha256": "8f0f2a03c27dd3a461052330cf429d447a958b63045c9ed51b95d8ac6db82704",
+   "fulltext_from": "https://arxiv.org/html/1807.06735",
+   "authors_first3": [
+    "Maksim Panchenko",
+    "Rafael Auler",
+    "Bill Nell"
+   ],
+   "verbatim_excerpts": [
+    "For data-center applications, BOLT achieves up to 8.0% performance speedups on top of profile-guided function reordering and LTO. For the GCC and Clang compilers, our evaluation shows that BOLT speeds up their binaries by up to 20.4% on top of FDO and LTO, and up to 52.1% if the binaries are built without FDO and LTO."
+   ]
+  },
+  {
+   "source_id": "perf-src-17",
+   "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+   "canonical_url": "https://arxiv.org/abs/2407.08608",
+   "doi": "10.48550/arXiv.2407.08608",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2024-07-11",
+   "published_date": "2024-07-11",
+   "retrieved_utc": "2026-12-11T09:21:22Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2407.08608.txt",
+   "sha256": "428d220ae632f2f9d802e82cdaa7c42e2b0c0647d0a860ff5d4fb53458d6f6e8",
+   "fulltext_from": "https://arxiv.org/html/2407.08608",
+   "authors_first3": [
+    "Jay Shah",
+    "Ganesh Bikshandi",
+    "Ying Zhang"
+   ],
+   "verbatim_excerpts": [
+    "FlashAttention-3, achieves speedup on H100 GPUs by 1.5-2.0× with FP16 reaching up to 740 TFLOPs/s (75% utilization), and with FP8 reaching close to 1.2 PFLOPs/s."
+   ]
+  },
+  {
+   "source_id": "perf-src-18",
+   "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+   "canonical_url": "https://arxiv.org/abs/2309.06180",
+   "doi": "10.48550/arXiv.2309.06180",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2023-09-12",
+   "published_date": "2023-09-12",
+   "retrieved_utc": "2026-12-11T09:21:28Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2309.06180.txt",
+   "sha256": "89c411185160d7d7aa32e31444541f23a86af5e896e9ae1b203345f8786c2d28",
+   "fulltext_from": "https://arxiv.org/html/2309.06180",
+   "authors_first3": [
+    "Woosuk Kwon",
+    "Zhuohan Li",
+    "Siyuan Zhuang"
+   ],
+   "verbatim_excerpts": [
+    "our profiling results in Fig. 2 show that only 20.4% - 38.2% of the KV cache memory is used to store the actual token states in the existing systems.",
+    "Our evaluations show that vLLM improves the throughput of popular LLMs by 2-4× with the same level of latency compared to the state-of-the-art systems, such as FasterTransformer and Orca."
+   ]
+  },
+  {
+   "source_id": "perf-src-19",
+   "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+   "canonical_url": "https://arxiv.org/abs/2312.07104",
+   "doi": "10.48550/arXiv.2312.07104",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2023-12-12",
+   "published_date": "2023-12-12",
+   "retrieved_utc": "2026-12-11T09:21:34Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2312.07104.txt",
+   "sha256": "10028321352f5b716c4cf9a69e26effae7b029920f97bab86be2c5f2ba7149c0",
+   "fulltext_from": "https://arxiv.org/html/2312.07104",
+   "authors_first3": [
+    "Lianmin Zheng",
+    "Liangsheng Yin",
+    "Zhiqiang Xie"
+   ],
+   "verbatim_excerpts": [
+    "Experiments show that SGLang achieves up to 6.4× higher throughput compared to state-of-the-art inference systems"
+   ]
+  },
+  {
+   "source_id": "perf-src-20",
+   "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+   "canonical_url": "https://arxiv.org/abs/2211.10438",
+   "doi": "10.48550/arXiv.2211.10438",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2022-11-18",
+   "published_date": "2022-11-18",
+   "retrieved_utc": "2026-12-11T09:21:41Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2211.10438.txt",
+   "sha256": "90c250cbf347d81f0a78f11a8a2535855d26cd093824de215553b3aac865fc6d",
+   "fulltext_from": "https://arxiv.org/html/2211.10438",
+   "authors_first3": [
+    "Guangxuan Xiao",
+    "Ji Lin",
+    "Mickael Seznec"
+   ],
+   "verbatim_excerpts": [
+    "The scale of outliers in activations is ∼100× larger than most of the activation values.",
+    "We demonstrate up to 1.56× speedup and 2× memory reduction for LLMs with negligible loss in accuracy."
+   ]
+  },
+  {
+   "source_id": "perf-src-21",
+   "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+   "canonical_url": "https://arxiv.org/abs/2306.00978",
+   "doi": "10.48550/arXiv.2306.00978",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2023-06-01",
+   "published_date": "2023-06-01",
+   "retrieved_utc": "2026-12-11T09:21:47Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2306.00978.txt",
+   "sha256": "1dc6a362ef5cf319244f940f149fdc13f93c4335a963eceeb0a3596326386eb6",
+   "fulltext_from": "https://arxiv.org/html/2306.00978",
+   "authors_first3": [
+    "Ji Lin",
+    "Jiaming Tang",
+    "Haotian Tang"
+   ],
+   "verbatim_excerpts": [
+    "Protecting only 1% salient weights can greatly reduce quantization error."
+   ]
+  },
+  {
+   "source_id": "perf-src-22",
+   "title": "Fast Inference from Transformers via Speculative Decoding",
+   "canonical_url": "https://arxiv.org/abs/2211.17192",
+   "doi": "10.48550/arXiv.2211.17192",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2022-11-30",
+   "published_date": "2022-11-30",
+   "retrieved_utc": "2026-12-11T09:21:54Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2211.17192.txt",
+   "sha256": "00e80cba36d80017c2c5776229ee812001a346d30b63cd40cb8ceb4ba4e20b41",
+   "fulltext_from": "https://arxiv.org/html/2211.17192",
+   "authors_first3": [
+    "Yaniv Leviathan",
+    "Matan Kalman",
+    "Yossi Matias"
+   ],
+   "verbatim_excerpts": [
+    "We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
+   ]
+  },
+  {
+   "source_id": "perf-src-23",
+   "title": "Why Do Multi-Agent LLM Systems Fail?",
+   "canonical_url": "https://arxiv.org/abs/2503.13657",
+   "doi": "10.48550/arXiv.2503.13657",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2025-03-17",
+   "published_date": "2025-03-17",
+   "retrieved_utc": "2026-12-11T09:22:00Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2503.13657.txt",
+   "sha256": "2b1a888ece354d6fc2d7d1431b3b13b26f0be0c2d5cb0569305a84efa5a16b08",
+   "fulltext_from": "https://arxiv.org/html/2503.13657",
+   "authors_first3": [
+    "Mert Cemri",
+    "Melissa Z. Pan",
+    "Shuyi Yang"
+   ],
+   "verbatim_excerpts": [
+    "This comprehensive analysis results in 14 distinct failure modes, clustered into 3 categories."
+   ]
+  },
+  {
+   "source_id": "perf-src-24",
+   "title": "AddressSanitizer - Clang documentation",
+   "canonical_url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:21Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/clang_asan.txt",
+   "sha256": "2d097213f66125458f5f26170d5d31b2f98ab52c5a2688be8721a2cea17676e2",
+   "verbatim_excerpts": [
+    "Typical slowdown introduced by AddressSanitizer is 2x."
+   ]
+  },
+  {
+   "source_id": "perf-src-25",
+   "title": "ThreadSanitizer - Clang documentation",
+   "canonical_url": "https://clang.llvm.org/docs/ThreadSanitizer.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:24Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/clang_tsan.txt",
+   "sha256": "64c29b08f475a7ec300f51dd9ca89d61e0a41b444561f6ac3fb5c58f88432ae6",
+   "verbatim_excerpts": [
+    "Typical slowdown introduced by ThreadSanitizer is about 5x-15x. Typical memory overhead introduced by ThreadSanitizer is about 5x-10x."
+   ]
+  },
+  {
+   "source_id": "perf-src-26",
+   "title": "MemorySanitizer - Clang documentation",
+   "canonical_url": "https://clang.llvm.org/docs/MemorySanitizer.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:27Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/clang_msan.txt",
+   "sha256": "a065500d7361bb16fffe47ab0855e71e2a97f209c8966b9baa197b40569c162c",
+   "verbatim_excerpts": [
+    "Typical slowdown introduced by MemorySanitizer is 3x.",
+    "It slows down program execution by a factor of 1.5x-2x on top of the usual MemorySanitizer slowdown"
+   ]
+  },
+  {
+   "source_id": "perf-src-27",
+   "title": "The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload (NVIDIA Technical Blog)",
+   "canonical_url": "https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:32Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/nv_sol_blog.txt",
+   "sha256": "c0c3050d16d1690102e2715a7b7fbcca990d66277b737b4947fa281d04d3e7a5",
+   "verbatim_excerpts": [
+    "If the top SOL% value is > 80%, then we know that the profiled workload is running very efficiently (close to max throughput) on the GPU"
+   ]
+  },
+  {
+   "source_id": "perf-src-28",
+   "title": "Introduction to Turing Mesh Shaders (NVIDIA Technical Blog)",
+   "canonical_url": "https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:34Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/nv_mesh_blog.txt",
+   "sha256": "09808e8100859609b97e0e8b22975b38d26511608d24a8d0d406945626a27932",
+   "verbatim_excerpts": [
+    "We recommend using up to 64 vertices and 126 primitives.",
+    "Therefore 3 * 126 + 4 maximizes the fit into a 3 * 128 = 384 bytes block."
+   ]
+  },
+  {
+   "source_id": "perf-src-29",
+   "title": "HTML Living Standard - 8.6 Timers (WHATWG)",
+   "canonical_url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:38Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/whatwg_timers.txt",
+   "sha256": "87d43d9a7b4a248b660bb668e88087d7ee926045d7cde2e19b7d36fd4ef7a68c",
+   "verbatim_excerpts": [
+    "If nestingLevel is greater than 5, and timeout is less than 4, then set timeout to 4."
+   ]
+  },
+  {
+   "source_id": "perf-src-30",
+   "title": "Interaction to Next Paint (INP) - web.dev",
+   "canonical_url": "https://web.dev/articles/inp",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:41Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/webdev_inp.txt",
+   "sha256": "4600e3634fda3ccaf30719088bdab961ea1c7bdb2abe16e53970b6251c4fc811",
+   "verbatim_excerpts": [
+    "Good INP values are 200 milliseconds or less. Poor values are greater than 500 milliseconds.",
+    "we ignore one highest interaction for every 50 interactions."
+   ]
+  },
+  {
+   "source_id": "perf-src-31",
+   "title": "Largest Contentful Paint (LCP) - web.dev",
+   "canonical_url": "https://web.dev/articles/lcp",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:43Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/webdev_lcp.txt",
+   "sha256": "1e211d2c9d217318869a65dc3c0c5c520324c67735fd18c5fa18e399f7a5818d",
+   "verbatim_excerpts": [
+    "A good LCP value is 2.5 seconds or less."
+   ]
+  },
+  {
+   "source_id": "perf-src-32",
+   "title": "Cumulative Layout Shift (CLS) - web.dev",
+   "canonical_url": "https://web.dev/articles/cls",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:45Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/webdev_cls.txt",
+   "sha256": "3750bc585517f7dd697414730da8a72484b391235ac3108e6c764fb5fbca2e2b",
+   "verbatim_excerpts": [
+    "Good CLS values are 0.1 or less. Poor values are greater than 0.25."
+   ]
+  },
+  {
+   "source_id": "perf-src-33",
+   "title": "Interaction to Next Paint becomes a Core Web Vital on March 12 - web.dev blog",
+   "canonical_url": "https://web.dev/blog/inp-cwv-march-12",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:48Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/webdev_inp_cwv.txt",
+   "sha256": "ee0cf68350e2bceb52882873cf160d63f6d5bab3e088545378e7f9aa205a30d9",
+   "verbatim_excerpts": [
+    "INP will officially become a Core Web Vital and replace FID on March 12 of this year"
+   ]
+  },
+  {
+   "source_id": "perf-src-34",
+   "title": "Defining the Core Web Vitals metrics thresholds - web.dev",
+   "canonical_url": "https://web.dev/articles/defining-core-web-vitals-thresholds",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:28:31Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/webdev_cwv_thresholds.txt",
+   "sha256": "3fec9d5d369f093de8798bde7cfa19d7d842b4115594ff2c6a3822ccb3f48f28",
+   "verbatim_excerpts": [
+    "Thus, we conclude that 2.5 seconds is a reasonable \"good\" threshold, and 4 seconds is a reasonable \"poor\" threshold for Largest Contentful Paint."
+   ]
+  },
+  {
+   "source_id": "perf-src-35",
+   "title": "Long Animation Frames API - Chrome for Developers",
+   "canonical_url": "https://developer.chrome.com/docs/web-platform/long-animation-frames",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:50Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/chrome_loaf.txt",
+   "sha256": "037d05b617ac23464edb833506db369c8b549678007fa7b74ae1402d15cd0ef0",
+   "verbatim_excerpts": [
+    "A long animation frame is when a rendering update is delayed beyond 50 milliseconds"
+   ]
+  },
+  {
+   "source_id": "perf-src-36",
+   "title": "WebGPU developer features - Chrome for Developers",
+   "canonical_url": "https://developer.chrome.com/docs/web-platform/webgpu/developer-features",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:43Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/chrome_webgpu_devfeatures.txt",
+   "sha256": "6725053b52117e92e9d732348a7bf3d51b9dc707251dbef8f524dc5724f34f88",
+   "verbatim_excerpts": [
+    "Due to timing attack concerns, timestamp queries are quantized with a resolution of 100 microseconds, which provides a good compromise between precision and security. This quantization is automatically disabled when the \"WebGPU Developer Features\" flag is enabled."
+   ]
+  },
+  {
+   "source_id": "perf-src-37",
+   "title": "PostgreSQL documentation (current): 11.3 Multicolumn Indexes",
+   "canonical_url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:53Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/pg_multicol.txt",
+   "sha256": "f1300a3a600d20bf3c7948e05ea49027db3e0a96c2f27fabeb77bb9a197bd546",
+   "verbatim_excerpts": [
+    "Indexes can have up to 32 columns, including INCLUDE columns."
+   ]
+  },
+  {
+   "source_id": "perf-src-38",
+   "title": "PostgreSQL documentation (current): 11.9 Index-Only Scans and Covering Indexes",
+   "canonical_url": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:56Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/pg_ios.txt",
+   "sha256": "7ebd5985646eed170aaba77177f260484cfed7b7bb5342f82115b147cd15aabe",
+   "verbatim_excerpts": [
+    "since the visibility map is four orders of magnitude smaller than the heap it describes"
+   ]
+  },
+  {
+   "source_id": "perf-src-39",
+   "title": "PostgreSQL documentation (current): CREATE INDEX",
+   "canonical_url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:28:28Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/pg_createindex.txt",
+   "sha256": "799087e4f6990b7c5f72a7f8414291b279573de2bcdf9e76fdacf96605b5a840",
+   "verbatim_excerpts": [
+    "Defines the number of table blocks that make up one block range for each entry of a BRIN index (see Section 65.5.1 for more details). The default is 128."
+   ]
+  },
+  {
+   "source_id": "perf-src-40",
+   "title": "PostgreSQL documentation (current): Client Connection Defaults",
+   "canonical_url": "https://www.postgresql.org/docs/current/runtime-config-client.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:00Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/pg_client.txt",
+   "sha256": "62dbbae731b03afa73c6fdc7d331740943208987595d0ac648e057502ca6c971",
+   "verbatim_excerpts": [
+    "The default is four megabytes (4MB)."
+   ]
+  },
+  {
+   "source_id": "perf-src-41",
+   "title": "PostgreSQL documentation (current): Vacuuming / Automatic Vacuuming parameters",
+   "canonical_url": "https://www.postgresql.org/docs/current/runtime-config-vacuum.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:03Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/pg_autovac.txt",
+   "sha256": "781b49a89aba3e12cbad2f6edc5d2e9830f43a097c810ae0c076d4d8c6d838d3",
+   "verbatim_excerpts": [
+    "The default is 0.2 (20% of table size).",
+    "Note that the value is distributed proportionally among the running autovacuum workers, if there is more than one, so that the sum of the limits for each worker does not exceed the value of this",
+    "that may be running at any one time. The default is 3.",
+    "which is why the default is a relatively low 200 million transactions."
+   ]
+  },
+  {
+   "source_id": "perf-src-42",
+   "title": "PostgreSQL documentation (current): Write Ahead Log",
+   "canonical_url": "https://www.postgresql.org/docs/current/runtime-config-wal.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:06Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/pg_wal.txt",
+   "sha256": "86565cb6d73579fbdc7acbacbe1f96d86e34a9e6753db8fb0ea6d2b117dff4ef",
+   "verbatim_excerpts": [
+    "If this value is specified without units, it is taken as megabytes. The default is 1 GB.",
+    "The default is 0.9, which spreads the checkpoint across almost all of the available interval"
+   ]
+  },
+  {
+   "source_id": "perf-src-43",
+   "title": "DuckDB 2.0 documentation: Parquet Tips",
+   "canonical_url": "https://duckdb.org/docs/2.0/data/parquet/tips",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:28:22Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/duckdb_parquet_tips.txt",
+   "sha256": "7faa37a285ec4bcb49a2b17003f26184818e3220a59e0ddde9b080b836d3afbe",
+   "verbatim_excerpts": [
+    "with a minimum value equal to DuckDB's vector size, 2,048, and a default of 122,880."
+   ]
+  },
+  {
+   "source_id": "perf-src-44",
+   "title": "DuckDB 2.0 documentation: Internals - Vector",
+   "canonical_url": "https://duckdb.org/docs/2.0/internals/vector",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:28:25Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/duckdb_vector.txt",
+   "sha256": "5bc38a05682c34f8fe8d4d07ea23206e2670781584bbd4fc81701b03dac9d3f8",
+   "verbatim_excerpts": [
+    "The default STANDARD_VECTOR_SIZE is 2048 tuples."
+   ]
+  },
+  {
+   "source_id": "perf-src-45",
+   "title": "HikariCP wiki: About Pool Sizing",
+   "canonical_url": "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing",
+   "doi": null,
+   "authority_tier": 3,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:21Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/hikari_pool.txt",
+   "sha256": "7d1c0cb9db33ec2e41bfabcb995816a1323fdfc5de9b9bb0a677bb15b2b920a2",
+   "verbatim_excerpts": [
+    "connections = ((core_count * 2) + effective_spindle_count)"
+   ]
+  },
+  {
+   "source_id": "perf-src-46",
+   "title": "NVIDIA Ada GPU Architecture whitepaper",
+   "canonical_url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:23Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/nv_ada_wp.txt",
+   "sha256": "01cd22a311020c17261e0ea8e3be0c00e0b59d55e36631d633ba228d50f42c1d",
+   "verbatim_excerpts": [
+    "96 MB of L2 cache (16x more than Ampere)"
+   ]
+  },
+  {
+   "source_id": "perf-src-47",
+   "title": "Triton source: third_party/nvidia/backend/driver.py (main)",
+   "canonical_url": "https://raw.githubusercontent.com/triton-lang/triton/main/third_party/nvidia/backend/driver.py",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:28:33Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/triton_nvidia_driver.txt",
+   "sha256": "9e4ebc19d5232b8027c35676e387d49ff908fd8c1af943381ddeac6c8182d36c",
+   "verbatim_excerpts": [
+    "cache_size = 256 * 1024 * 1024"
+   ]
+  },
+  {
+   "source_id": "perf-src-48",
+   "title": "How we built our multi-agent research system (Anthropic Engineering)",
+   "canonical_url": "https://www.anthropic.com/research/multi-agent-research-system",
+   "doi": null,
+   "authority_tier": 2,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:31Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/anthropic_multiagent.txt",
+   "sha256": "51b000e4d403d2143f3cc5408aa6716c7c4459fee40d4f7ef700f8886a774317",
+   "verbatim_excerpts": [
+    "In our data, agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats."
+   ]
+  },
+  {
+   "source_id": "perf-src-49",
+   "title": "Prompt caching - Claude API documentation",
+   "canonical_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:41Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/anthropic_prompt_caching.txt",
+   "sha256": "3264af97af96f3202d213e6958ec772690b4982c570c73d1446d835f83dce7b2",
+   "verbatim_excerpts": [
+    "By default, the cache has a 5-minute lifetime."
+   ]
+  },
+  {
+   "source_id": "perf-src-50",
+   "title": "EBU R 128 Loudness normalisation and permitted maximum level of audio signals (V5)",
+   "canonical_url": "https://tech.ebu.ch/docs/r/r128.pdf",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": "2023-11",
+   "retrieved_utc": "2026-12-11T09:21:33Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/ebu_r128.txt",
+   "sha256": "c9eaa59dbfc0f54b610b0e58f215daf84bc924c1eb5266f540abb63e712fdc38",
+   "verbatim_excerpts": [
+    "the Programme Loudness Level shall be normalised to a Target Level of −23.0 LUFS.",
+    "the True Peak Level of a programme shall not exceed −1 dBTP"
+   ]
+  },
+  {
+   "source_id": "perf-src-51",
+   "title": "AddressSanitizer: A Fast Address Sanity Checker (USENIX ATC 2012)",
+   "canonical_url": "https://www.usenix.org/system/files/conference/atc12/atc12-final39.pdf",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "paper, 2012",
+   "published_date": "2012-06",
+   "retrieved_utc": "2026-12-11T09:20:29Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/asan_atc12_raw.txt",
+   "sha256": "41025c9143309dcc7b7278001bbd9904355b88b3b95024136b988269b7492781",
+   "verbatim_excerpts": [
+    "Its average slowdown is just 73% yet it accurately detects bugs at the point of occurrence.",
+    "at the relatively low cost of 73% slowdown and 3.4x increased memory usage"
+   ],
+   "note": "PDF converted with pdftotext without -layout (the -layout copy interleaves columns)"
+  },
+  {
+   "source_id": "perf-src-52",
+   "title": "The Tail at Scale (Dean, Barroso; CACM 56(2), 2013)",
+   "canonical_url": "https://www.barroso.org/publications/TheTailAtScale.pdf",
+   "doi": "10.1145/2408776.2408794",
+   "authority_tier": 1,
+   "data_period": "paper, 2013",
+   "published_date": "2013-02",
+   "retrieved_utc": "2026-12-11T09:21:15Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/tail_at_scale_raw.txt",
+   "sha256": "f72dab3edb7436066726387402f82a0e617ec34fb469ad1da12c0c3bb78a6713",
+   "verbatim_excerpts": [
+    "If a user request must collect responses from 100 such servers in parallel, then 63% of user requests will take more than one second",
+    "sending a hedging request after a 10ms delay reduces the 99.9th-percentile latency for retrieving all 1,000 values from 1,800ms to 74ms while sending just 2% more requests."
+   ],
+   "note": "PDF converted with pdftotext without -layout (the -layout copy interleaves columns)"
+  },
+  {
+   "source_id": "perf-src-53",
+   "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models (OSDI 2022)",
+   "canonical_url": "https://www.usenix.org/system/files/osdi22-yu.pdf",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "paper, 2022",
+   "published_date": "2022-07",
+   "retrieved_utc": "2026-12-11T09:21:37Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/orca_osdi22_raw.txt",
+   "sha256": "9bfd85f791e04e226e6834bcd45b2302a3c4e10b57f57aa869385524a7da0fee",
+   "verbatim_excerpts": [
+    "36.9× throughput improvement at the same level of latency."
+   ],
+   "note": "PDF converted with pdftotext without -layout (the -layout copy interleaves columns)"
+  },
+  {
+   "source_id": "perf-src-54",
+   "source_type": "local_probe",
+   "title": "Probe: checks per grader in perf-debug-bench/grade_suite.py",
+   "local_path": "probes/perf_bench_check_count.txt",
+   "sha256": "8f2eb206cf2fbf0899dd30f2e53124f2abec2b0b24760beef79587fd3ba86c79",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "graders: 6; total checks: 28"
+   ]
+  },
+  {
+   "source_id": "perf-src-55",
+   "source_type": "local_probe",
+   "title": "Probe: numbered guardrails in SKILL.md",
+   "local_path": "probes/perf_guardrail_count.txt",
+   "sha256": "c6c3cc861ffc4af9f914a04c601de5440ee87ec54adad120a1b23d1680d0ef34",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "numbered guardrails under '## 11 Hard Anti-Pattern Guardrails': 11"
+   ]
+  },
+  {
+   "source_id": "perf-src-56",
+   "source_type": "local_probe",
+   "title": "Probe: protocol stages in SKILL.md",
+   "local_path": "probes/perf_stage_count.txt",
+   "sha256": "aa6393856569287712de389f96a71e7f9e91078f0462b6d48dcc21d3207522c3",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "stages: 5"
+   ]
+  },
+  {
+   "source_id": "perf-src-57",
+   "source_type": "local_probe",
+   "title": "Probe: domain reference packs",
+   "local_path": "probes/perf_domain_pack_count.txt",
+   "sha256": "e251f118dfb238230d21ee6b5afd4938542ceab41e5e4ec542dfc3b03e296d9e",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "domain packs: 6"
+   ]
+  },
+  {
+   "source_id": "perf-src-58",
+   "source_type": "local_probe",
+   "title": "Probe: distinct arXiv IDs in literature_frontiers_2026.md",
+   "local_path": "probes/perf_lit_arxiv_ids.txt",
+   "sha256": "d41500d209f653ba066dbcd37bcc727229732fc8d0e3738638d3c458d7919c6d",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "distinct arXiv IDs: 15"
+   ]
+  },
+  {
+   "source_id": "perf-src-59",
+   "source_type": "local_probe",
+   "title": "Probe: threshold literals in grade_suite.py",
+   "local_path": "probes/perf_bench_thresholds.txt",
+   "sha256": "2bb2f0ffe2f8aa4814ede7f5fe9da41bea390df9f73516b12832a9e3f18a7d23",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "grade_suite.py line 179: ms_v <= 500.0",
+    "grade_suite.py line 181: ms_l <= 55.0",
+    "grade_suite.py line 282: firstRenderRecalcs <= 4",
+    "grade_suite.py line 282: activeBeforeDispose <= 5",
+    "grade_suite.py line 316: sql_ms <= 120.0",
+    "grade_suite.py line 317: p99 <= 150.0",
+    "grade_suite.py line 317: extra <= 5.0",
+    "grade_suite.py line 360: ms_m <= 60.0",
+    "grade_suite.py line 253: makeRows(50)",
+    "grade_suite.py line 255: for (let r = 0; r < 10; r++)"
+   ]
+  },
+  {
+   "source_id": "perf-src-60",
+   "source_type": "local_probe",
+   "title": "Probe: CI matrix in .github/workflows/ci.yml",
+   "local_path": "probes/perf_ci_matrix.txt",
+   "sha256": "6c7a63bf0ba641be2307362229b24f8f90ca7c11716246e472caaa4fcf5e2572",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "os: [ubuntu-latest, windows-latest, macos-latest]",
+    "python-version: [\"3.10\", \"3.12\"]"
+   ]
+  },
+  {
+   "source_id": "perf-src-61",
+   "source_type": "local_probe",
+   "title": "Probe: search of the repo for files holding the README's reported results",
+   "local_path": "probes/perf_result_artifacts.txt",
+   "sha256": "8513eedef3bd5979084a55a08a83979af6d723d191c3c27b6610ce6e222698b8",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "README.md: contains '24/24'",
+    "results_*.json files: 0"
+   ]
+  },
+  {
+   "source_id": "perf-src-62",
+   "source_type": "local_probe",
+   "title": "Probe: python -B grade_suite.py --all on a clean HEAD copy",
+   "local_path": "probes/perf_grade_baseline.txt",
+   "sha256": "521ef6bb2f9881978c45cb88fb9c2c83e0abef4410f6ee1a81c7278ddcc60191",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "=== perf-debug-bench RLVR Scoreboard: Tasks 0/6 | Checks 3/28 ===",
+    "[FAIL] t3_systems_cpu (2/4) metrics={'topk_search_ms': 4248.58, 'aggregate_errors_ms': 281.27}",
+    "'sql_ms': 1102.77, 'fanout_p99_ms': 845.8, 'fanout_extra_load_pct': 0.0",
+    "'layout_recalcs_50rows': 100, 'active_listeners_10x': 50"
+   ]
+  },
+  {
+   "source_id": "perf-src-63",
+   "source_type": "local_probe",
+   "title": "Probe: line counts of the bench fixtures",
+   "local_path": "probes/perf_fixture_line_counts.txt",
+   "sha256": "938a2e5ffb31677615845c9bddcc46b380cbac22395ac5faa751011a1c20d026",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "t1_debug_race/repro_check.py: 83 lines",
+    "t6_video_audio_dsp/audio_dsp.cpp: 30 lines",
+    "t6_video_audio_dsp/media_pipeline.py: 91 lines"
+   ]
+  },
+  {
+   "source_id": "perf-src-64",
+   "source_type": "local_probe",
+   "title": "Probe: candidate order in resolve_skill_scripts()",
+   "local_path": "probes/perf_probe_discovery_order.txt",
+   "sha256": "a2452e604ab7120638f60a535918d88fa24b4fc227cb3b377c66575d4e438114",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "candidate: env PERF_DEBUG_SKILL_DIR",
+    "candidate: ROOT / \"scripts\"",
+    "candidate: Path.home() / \".claude\" / \"skills\" / \"perf-debug-engineering\" / \"scripts\""
+   ]
+  },
+  {
+   "source_id": "perf-src-65",
+   "source_type": "local_probe",
+   "title": "Probe: arithmetic for derived numbers",
+   "local_path": "probes/perf_arithmetic.txt",
+   "sha256": "271b5b8af4417510a6542742b02bfb2d23e0fcaf3ea29a2777b2693aea044fe4",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "repair attempts per dollar 1565.56 / 119.10 = 13.14",
+    "vLLM KV memory used 20.4%-38.2% -> wasted 61.8%-79.6%",
+    "multi-agent vs single agent tokens from blog ratios: 15 / 4 = 3.75",
+    "fan-out: 1 - (1 - 0.01)^100 = 0.6340",
+    "BRIN pages_per_range 128 x 8 KiB = 1024 KiB = 1 MiB",
+    "DuckDB 60 x 2,048 = 122880",
+    "RTX 4090 L2 73728 KB = 72 MB(binary); full AD102 98304 KB = 96 MB(binary)",
+    "git bisect: ceil(log2(1024)) = 10",
+    "KTX2 2048x2048 RGBA8 32 bpp with full mip chain (x4/3): 21.33 MiB; saving vs RGBA8 = 0.0000",
+    "KTX2 2048x2048 UASTC->BC7/ASTC4x4 8 bpp with full mip chain (x4/3): 5.33 MiB; saving vs RGBA8 = 0.7500",
+    "KTX2 2048x2048 ETC1S->BC1/ETC1 4 bpp with full mip chain (x4/3): 2.67 MiB; saving vs RGBA8 = 0.8750",
+    "R16F single channel (2 B/vertex) vs vec3 position + vec3 normal float32 (24 B/vertex): saving = 0.9167",
+    "R16F single channel (2 B/vertex) vs vec4 position + vec4 normal float32 (32 B/vertex): saving = 0.9375",
+    "embeddings 200,000 x 768 float32: 614.4 MB = 585.9 MiB",
+    "audio 256 samples / 48,000 Hz = 5.333 ms"
+   ]
+  },
+  {
+   "source_id": "vrh-src-1",
+   "title": "HAGRID: A Human-LLM Collaborative Dataset for Generative Information-Seeking with Attribution",
+   "canonical_url": "https://arxiv.org/abs/2307.16883",
+   "doi": "10.48550/arXiv.2307.16883",
+   "authority_tier": 1,
+   "data_period": "2023",
+   "published_date": "2023-07-31",
+   "retrieved_utc": "2026-12-11T09:14:55Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2307.16883.txt",
+   "sha256": "d05432f95a98a7346df166d19824103ec6106f4971c70b53ac3a9b323bdecf11",
+   "verbatim_excerpts": [
+    "We observed that annotating attributability takes 3-5x longer than annotating informativeness since annotators should carefully read all cited quotes to arrive at a decision."
+   ],
+   "fetched_from": "https://arxiv.org/html/2307.16883",
+   "authors_first3": [
+    "Ehsan Kamalloo",
+    "Aref Jafari",
+    "Xinyu Zhang"
+   ],
+   "arxiv_updated": "2023-07-31"
+  },
+  {
+   "source_id": "vrh-src-2",
+   "title": "Multi-FAct: Assessing Factuality of Multilingual LLMs using FActScore",
+   "canonical_url": "https://arxiv.org/abs/2402.18045",
+   "doi": "10.48550/arXiv.2402.18045",
+   "authority_tier": 1,
+   "data_period": "2024",
+   "published_date": "2024-02-28",
+   "retrieved_utc": "2026-12-11T09:14:52Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2402.18045.txt",
+   "sha256": "b27c8f5bb7e354bb7c0e08edda14bb6551340a1fc29a76e064677d2ea5f7b426",
+   "verbatim_excerpts": [
+    "It is also worth noting that FActScore and Multi-FAct both do not differentiate between the informational value of facts."
+   ],
+   "fetched_from": "https://arxiv.org/html/2402.18045",
+   "authors_first3": [
+    "Sheikh Shafayat",
+    "Eunsu Kim",
+    "Juhyun Oh"
+   ],
+   "arxiv_updated": "2024-10-03"
+  },
+  {
+   "source_id": "vrh-src-3",
+   "title": "Uncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations",
+   "canonical_url": "https://arxiv.org/abs/2404.10960",
+   "doi": "10.48550/arXiv.2404.10960",
+   "authority_tier": 1,
+   "data_period": "2024",
+   "published_date": "2024-04-16",
+   "retrieved_utc": "2026-12-11T09:15:23Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2404.10960.txt",
+   "sha256": "942d832125bec6a33da28736a50d086a299b9428db70ef66ea40bf414e05a413",
+   "verbatim_excerpts": [
+    "Our analysis reveals that by rejecting the 5% most uncertain samples on TriviaQA based on semantic entropy, we can boost the accuracy of the RLHF finetuned model from 84.4% to 86.0%."
+   ],
+   "fetched_from": "https://arxiv.org/html/2404.10960",
+   "authors_first3": [
+    "Christian Tomani",
+    "Kamalika Chaudhuri",
+    "Ivan Evtimov"
+   ],
+   "arxiv_updated": "2024-04-16"
+  },
+  {
+   "source_id": "vrh-src-4",
+   "title": "Minimal Evidence Group Identification for Claim Verification",
+   "canonical_url": "https://arxiv.org/abs/2404.15588",
+   "doi": "10.48550/arXiv.2404.15588",
+   "authority_tier": 1,
+   "data_period": "2024",
+   "published_date": "2024-04-24",
+   "retrieved_utc": "2026-12-11T09:14:59Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2404.15588.txt",
+   "sha256": "38a191a5778b25781f25a553d9ebdacdd9d2e69b12684b5e88fa3811ca38e40b",
+   "verbatim_excerpts": [
+    "We show that MEG identification can be reduced from Set Cover problem, based on entailment inference of whether a given evidence group provides full/partial support to a claim.",
+    "As a result, existing models prioritize EP recall and are not directly comparable to MEG identification models."
+   ],
+   "fetched_from": "https://arxiv.org/html/2404.15588",
+   "authors_first3": [
+    "Xiangci Li",
+    "Sihao Chen",
+    "Rajvi Kapadia"
+   ],
+   "arxiv_updated": "2024-04-24"
+  },
+  {
+   "source_id": "vrh-src-5",
+   "title": "Abstention vs. Hallucination: Benchmarking LLM Source Attribution for Scientific Citations",
+   "canonical_url": "https://arxiv.org/abs/2405.02228",
+   "doi": "10.48550/arXiv.2405.02228",
+   "authority_tier": 1,
+   "data_period": "2024-2026",
+   "published_date": "2024-05-03",
+   "retrieved_utc": "2026-12-11T09:15:27Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2405.02228.txt",
+   "sha256": "5b0ab93e3aa9d4f5d1a6812c43f74e433ba2ad5a4033495d8378dea04db8ea53",
+   "verbatim_excerpts": [
+    "Among the 500 pass instances, 271 (54.2%) abstentions were judged appropriate and 229 (45.8%) unnecessary.",
+    "Advanced RAG lowers HR relative to Naïve RAG (65.4% vs. 87.6%) but reduces AR from 5.0% to 0%.",
+    "retrieval-augmented variants frequently maintain near-zero abstention",
+    "It also motivates evaluating AR and HR jointly rather than optimizing either in isolation",
+    "Sentence-level granularity is not perfect: some claims require multi-sentence discourse",
+    "Each instance pairs a citing sentence with verified metadata of the referenced paper"
+   ],
+   "fetched_from": "https://arxiv.org/html/2405.02228",
+   "authors_first3": [
+    "Deepa Tilwani",
+    "Yash Saxena",
+    "Seyedali Mohammadi"
+   ],
+   "arxiv_updated": "2026-09-15"
+  },
+  {
+   "source_id": "vrh-src-6",
+   "title": "An Analysis of Multilingual FActScore",
+   "canonical_url": "https://arxiv.org/abs/2406.19415",
+   "doi": "10.48550/arXiv.2406.19415",
+   "authority_tier": 1,
+   "data_period": "2024",
+   "published_date": "2024-06-20",
+   "retrieved_utc": "2026-12-11T09:14:49Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2406.19415.txt",
+   "sha256": "addba1fcc362f94defcb2c908a4258bbf3c809d637f117404cc0eb8603c27f80",
+   "verbatim_excerpts": [
+    "However, GPT4 and GPT3.5 ’s performances deteriorate rapidly with low-resource language (approximately double the average error rate in Bengali, compared to Spanish and Arabic).",
+    "On the other hand, the FT Gemma does not show a performance reduction in low-resource language.",
+    "In particular, we see a large number of grounding errors in medium and low-resource languages (Arabic and Bengali), while we don’t see that in high-resource languages such as Spanish.",
+    "The translation contributes to the overestimation of FActScore by GPT3.5 and Mistral in medium and low-resource languages.",
+    "Table 2: Fact Extraction: Total number of errors by categories (Need Merge (M), Need Split, Not Grounded (G)"
+   ],
+   "fetched_from": "https://arxiv.org/html/2406.19415",
+   "authors_first3": [
+    "Kim Trong Vu",
+    "Michael Krumdick",
+    "Varshini Reddy"
+   ],
+   "arxiv_updated": "2024-06-20"
+  },
+  {
+   "source_id": "vrh-src-7",
+   "title": "Navigating the Noisy Crowd: Finding Key Information for Claim Verification",
+   "canonical_url": "https://arxiv.org/abs/2407.12425",
+   "doi": "10.48550/arXiv.2407.12425",
+   "authority_tier": 1,
+   "data_period": "2024",
+   "published_date": "2024-07-17",
+   "retrieved_utc": "2026-12-11T09:15:59Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2407.12425.txt",
+   "sha256": "00dfcec906f7b40b1048487eea406b1eb29e9c5a83d4ad40d5b3f9da5239dc8d",
+   "verbatim_excerpts": [
+    "extracts and summarizes the key information from raw evidence into abstracted evidence based on selected keywords and deconstructs the claim into subclaims"
+   ],
+   "fetched_from": "https://arxiv.org/html/2407.12425",
+   "authors_first3": [
+    "Haisong Gong",
+    "Huanhuan Ma",
+    "Qiang Liu"
+   ],
+   "arxiv_updated": "2024-07-17"
+  },
+  {
+   "source_id": "vrh-src-8",
+   "title": "CiteCheck: Towards Accurate Citation Faithfulness Detection",
+   "canonical_url": "https://arxiv.org/abs/2502.10881",
+   "doi": "10.48550/arXiv.2502.10881",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-02-15",
+   "retrieved_utc": "2026-12-11T09:15:41Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2502.10881.txt",
+   "sha256": "343c38f70c7e985e6c0836e9e5c2399bcb0324d3276a4cdd012ed0f119417c6f",
+   "verbatim_excerpts": [
+    "Citation faithfulness detection is critical for enhancing retrieval-augmented generation (RAG) systems"
+   ],
+   "fetched_from": "https://arxiv.org/html/2502.10881",
+   "authors_first3": [
+    "Ziyao Xu",
+    "Shaohang Wei",
+    "Zhuoheng Han"
+   ],
+   "arxiv_updated": "2025-02-15"
+  },
+  {
+   "source_id": "vrh-src-9",
+   "title": "Debating Truth: Debate-driven Claim Verification with Multiple Large Language Model Agents",
+   "canonical_url": "https://arxiv.org/abs/2507.19090",
+   "doi": "10.48550/arXiv.2507.19090",
+   "authority_tier": 1,
+   "data_period": "2025-2026",
+   "published_date": "2025-07-25",
+   "retrieved_utc": "2026-12-11T09:15:16Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2507.19090.txt",
+   "sha256": "500f9aa1b18f83428af9e0e6194da71c5660ccaac1acb5cc4fd8d5c3f68fd675",
+   "verbatim_excerpts": [
+    "Yet, zero-shot Moderators are biased toward neutral judgments, and no datasets exist for training them.",
+    "This may stem from conformity bias in LLMs (Weng et al., 2025; Zhang et al., 2024), where the Moderator avoids contradicting either Debater.",
+    "accuracy decreases from 83.4% to 76.4% with Golden evidence, from 72.8% to 63.0% under Retrieved (H),"
+   ],
+   "fetched_from": "https://arxiv.org/html/2507.19090",
+   "authors_first3": [
+    "Haorui He",
+    "Yupeng Li",
+    "Dacheng Wen"
+   ],
+   "arxiv_updated": "2026-04-03"
+  },
+  {
+   "source_id": "vrh-src-10",
+   "title": "The Attribution Crisis in LLM Search Results",
+   "canonical_url": "https://arxiv.org/abs/2508.00838",
+   "doi": "10.48550/arXiv.2508.00838",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-06-27",
+   "retrieved_utc": "2026-12-11T09:15:09Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2508.00838.txt",
+   "sha256": "2ff13ed600e0eb8c35d0f7969b2c132502fd2b82cd013384e25425f75d05832b",
+   "verbatim_excerpts": [
+    "Most models appear to filter their logs for relevant websites visited only -- rather than all sites visited.",
+    "Note, however, that this log may itself be incomplete"
+   ],
+   "fetched_from": "https://arxiv.org/html/2508.00838",
+   "authors_first3": [
+    "Ilan Strauss",
+    "Jangho Yang",
+    "Tim O'Reilly"
+   ],
+   "arxiv_updated": "2025-06-27"
+  },
+  {
+   "source_id": "vrh-src-11",
+   "title": "MArgE: Meshing Argumentative Evidence from Multiple Large Language Models for Justifiable Claim Verification",
+   "canonical_url": "https://arxiv.org/abs/2508.02584",
+   "doi": "10.48550/arXiv.2508.02584",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-08-04",
+   "retrieved_utc": "2026-12-11T09:15:20Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2508.02584.txt",
+   "sha256": "d4177c3a216407691ba06857c8d578c6492cb8f115b2bfd61c72fcade24357d0",
+   "verbatim_excerpts": [
+    "Also, Debate is sensitive to the LLMs’ ordering, and the choice of which LLM defends and counters the claim."
+   ],
+   "fetched_from": "https://arxiv.org/html/2508.02584",
+   "authors_first3": [
+    "Ming Pok Ng",
+    "Junqi Jiang",
+    "Gabriel Freedman"
+   ],
+   "arxiv_updated": "2025-08-04"
+  },
+  {
+   "source_id": "vrh-src-12",
+   "title": "Generation-Time vs. Post-hoc Citation: A Holistic Evaluation of LLM Attribution",
+   "canonical_url": "https://arxiv.org/abs/2509.21557",
+   "doi": "10.48550/arXiv.2509.21557",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-09-25",
+   "retrieved_utc": "2026-12-11T09:15:02Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2509.21557.txt",
+   "sha256": "0919f312be307906fc2466ef5733d62732e39731ab18c9b22fd0f6ec88061a43",
+   "verbatim_excerpts": [
+    "Finding 1: On ALCE, the advanced P-Cite achieve 75% coverage with 42% correctness, substantially outperforming the advanced G-Cite which reaches 37% coverage and 21% correctness.",
+    "averaged over datasets and methods, P-Cite shows higher answer correctness than G-Cite (78% vs. 69%)",
+    "Finding 3: Retrieval augmentation emerges as the primary driver of citation accuracy.",
+    "The transition from zero-shot to RAG yields the most substantial and consistent improvements across both paradigms and all datasets.",
+    "On FEVER, G-Cite correctness improves by approximately 50 percentage points (from 27% to 77%), while on LongBench-Cite, coverage increases by approximately 47 percentage points (from 11% to 58% for G-Cite)."
+   ],
+   "fetched_from": "https://arxiv.org/html/2509.21557",
+   "authors_first3": [
+    "Yash Saxena",
+    "Raviteja Bommireddy",
+    "Ankur Padia"
+   ],
+   "arxiv_updated": "2025-12-18"
+  },
+  {
+   "source_id": "vrh-src-13",
+   "title": "Veri-R1: Toward Precise and Faithful Claim Verification via Online Reinforcement Learning",
+   "canonical_url": "https://arxiv.org/abs/2510.01932",
+   "doi": "10.48550/arXiv.2510.01932",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-10-02",
+   "retrieved_utc": "2026-12-11T09:15:48Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2510.01932.txt",
+   "sha256": "04e3843e2506ae08ab59a6e3bac04fec9b60c549407694456893ad952d918bd7",
+   "verbatim_excerpts": [
+    "We construct a high-quality dataset from FEVEROUS and EX-FEVER and design a robust reward system that jointly emphasizes multi-level accuracy and precise evidence retrieval and identification."
+   ],
+   "fetched_from": "https://arxiv.org/html/2510.01932",
+   "authors_first3": [
+    "Qi He",
+    "Cheng Qian",
+    "Xiusi Chen"
+   ],
+   "arxiv_updated": "2025-10-04"
+  },
+  {
+   "source_id": "vrh-src-14",
+   "title": "Attribution Quality in AI-Generated Content:Benchmarking Style Embeddings and LLM Judges",
+   "canonical_url": "https://arxiv.org/abs/2510.13898",
+   "doi": "10.48550/arXiv.2510.13898",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-10-14",
+   "retrieved_utc": "2026-12-11T09:15:37Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2510.13898.txt",
+   "sha256": "34c7f475216b18229c5424db63551487ad3908f4e462e9f39e4dba73205d144e",
+   "verbatim_excerpts": [
+    "the LLM judge performs poorly (33% for GPT and 50% for Llama continuations",
+    "One possible explanation is that LLM judges (using GPT-4o) may exhibit bias toward or against continuations from models in their own \"family\" or training lineage."
+   ],
+   "fetched_from": "https://arxiv.org/html/2510.13898",
+   "authors_first3": [
+    "Misam Abbas"
+   ],
+   "arxiv_updated": "2025-10-14"
+  },
+  {
+   "source_id": "vrh-src-15",
+   "title": "Decomposition-Enhanced Training for Post-Hoc Attributions In Language Models",
+   "canonical_url": "https://arxiv.org/abs/2510.25766",
+   "doi": "10.48550/arXiv.2510.25766",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-10-29",
+   "retrieved_utc": "2026-12-11T09:15:06Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2510.25766.txt",
+   "sha256": "8144ef3ab8082860cb015eb1114c35416edddda5b0e1d51399535e6e918a6936",
+   "verbatim_excerpts": [
+    "Existing post-hoc attribution methods work well for extractive QA but struggle in"
+   ],
+   "fetched_from": "https://arxiv.org/html/2510.25766",
+   "authors_first3": [
+    "Sriram Balasubramanian",
+    "Samyadeep Basu",
+    "Koustava Goswami"
+   ],
+   "arxiv_updated": "2025-11-05"
+  },
+  {
+   "source_id": "vrh-src-16",
+   "title": "Detecting AI Hallucinations in Finance: An Information-Theoretic Method Cuts Hallucination Rate by 92%",
+   "canonical_url": "https://arxiv.org/abs/2512.03107",
+   "doi": "10.48550/arXiv.2512.03107",
+   "authority_tier": 1,
+   "data_period": "2025",
+   "published_date": "2025-12-02",
+   "retrieved_utc": "2026-12-11T09:15:56Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2512.03107.txt",
+   "sha256": "779809655884785bae284356bd00bbf1e7e644de69709bd2aaabe1e44f659e10",
+   "verbatim_excerpts": [
+    "ECLIPSE achieves ROC AUC of 0.891 and average precision of 0.89."
+   ],
+   "fetched_from": "https://arxiv.org/html/2512.03107",
+   "authors_first3": [
+    "Mainak Singha"
+   ],
+   "arxiv_updated": "2025-12-02"
+  },
+  {
+   "source_id": "vrh-src-17",
+   "title": "Contradiction to Consensus: Dual Perspective, Multi Source Retrieval Based Claim Verification with Source Level Disagreement using LLM",
+   "canonical_url": "https://arxiv.org/abs/2602.18693",
+   "doi": "10.48550/arXiv.2602.18693",
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-02-21",
+   "retrieved_utc": "2026-12-11T09:15:44Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2602.18693.txt",
+   "sha256": "76bf4b1fa7e8200fd6b9c0955340afd3855fbee44c65eca06f6a78491f883a83",
+   "verbatim_excerpts": [
+    "We quantify the level of disagreement among the sources, even when the sources reach the same decision, using confidence scores."
+   ],
+   "fetched_from": "https://arxiv.org/html/2602.18693",
+   "authors_first3": [
+    "Md Badsha Biswas",
+    "Ozlem Uzuner"
+   ],
+   "arxiv_updated": "2026-02-21"
+  },
+  {
+   "source_id": "vrh-src-18",
+   "title": "Do LLM Recommenders Know When They're Hallucinating? Auditing Confidence Calibration in Catalog Faithfulness",
+   "canonical_url": "https://arxiv.org/abs/2608.10008",
+   "doi": "10.48550/arXiv.2608.10008",
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-08-07",
+   "retrieved_utc": "2026-12-11T09:15:34Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2608.10008.txt",
+   "sha256": "7cd9573473194b01000f4f642d4e1c7e46da3224d0d9764594d4dd1b3e290b31",
+   "verbatim_excerpts": [
+    "F1 spans 0.25 across these six while their net bias on Amazon spans 0.95, so F1 cannot carry the selection and bias can.",
+    "We report Expected Calibration Error (ECE) using 10-bin equal-width binning over normalized verbalized confidence, and Brier score alongside it as a binning-free check."
+   ],
+   "fetched_from": "https://arxiv.org/html/2608.10008",
+   "authors_first3": [
+    "Srijith Ravikumar"
+   ],
+   "arxiv_updated": "2026-08-22"
+  },
+  {
+   "source_id": "vrh-src-19",
+   "title": "Towards Robust Numerical Claim Verification",
+   "canonical_url": "https://arxiv.org/abs/2610.00689",
+   "doi": "10.48550/arXiv.2610.00689",
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-09-30",
+   "retrieved_utc": "2026-12-11T09:15:52Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2610.00689.txt",
+   "sha256": "15913fc4000f296cd51e60f4136b79c0ec694bc12e6ca38600ed896834f5acc9",
+   "verbatim_excerpts": [
+    "The model checks whether the two quantities are approximately equal rather than evaluating the inequality the claim asserts",
+    "so robustness to unit conversions, date arithmetic, compound quantities, or numbers in tables is not guaranteed.",
+    "Standard fine-tuning teaches the model to confirm a claim’s surface form rather than verify it against evidence"
+   ],
+   "fetched_from": "https://arxiv.org/html/2610.00689",
+   "authors_first3": [
+    "Peter Røysland Aarnes",
+    "Vinay Setty"
+   ],
+   "arxiv_updated": "2026-09-30"
+  },
+  {
+   "source_id": "vrh-src-20",
+   "title": "Strong yet Controllable LLM Abstention without Learning to Abstain",
+   "canonical_url": "https://arxiv.org/abs/2610.16318",
+   "doi": "10.48550/arXiv.2610.16318",
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-10-12",
+   "retrieved_utc": "2026-12-11T09:15:31Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2610.16318.txt",
+   "sha256": "fd90344f07119f445cb923b565136d0af84cbd6ec6184abd3a1978458ce2528f",
+   "verbatim_excerpts": [
+    "We therefore adopt the evaluation protocol of selective prediction (Geifman and El-Yaniv, 2017), which separately tracks coverage, the fraction of questions answered, and risk, the error rate among them."
+   ],
+   "fetched_from": "https://arxiv.org/html/2610.16318",
+   "authors_first3": [
+    "Junwei Zhang",
+    "Yifei Wang",
+    "Wanli Yang"
+   ],
+   "arxiv_updated": "2026-10-26"
+  },
+  {
+   "source_id": "vrh-src-21",
+   "title": "An Experimental Study of Hybrid Retrieval, NLI and Open-source LLMs for Scientific Claim Verification",
+   "canonical_url": "https://arxiv.org/abs/2611.03093",
+   "doi": "10.48550/arXiv.2611.03093",
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-11-02",
+   "retrieved_utc": "2026-12-11T09:15:13Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/2611.03093.txt",
+   "sha256": "1083154314de7607ffc68896ffaa52c3d3f9f9d7e6d419587dbd2bc27149a4df",
+   "verbatim_excerpts": [
+    "while the NLI baseline reaches only 0.3157.",
+    "The NLI model’s main weakness is “Not Enough Evidence”: it labels 978 of the 1,025 “Not Enough Evidence” claims as 447 “Support” and 531 “Contradict”, with a recall of only 0.05.",
+    "Each retrieved sentence is scored independently",
+    "Fusion lowers Macro-F1 by 5.4 points for Qwen3, 4.7 for Llama 3.1, and 4.0 for Mistral",
+    "When they disagree, the LLM is correct in 76% to 78% of cases and the NLI model in 12% to 14%.",
+    "Conservative fusion does not perform as intended because every disagreement is mapped to “Not Enough Evidence”."
+   ],
+   "fetched_from": "https://arxiv.org/html/2611.03093",
+   "authors_first3": [
+    "Lakshmi Narayanan P",
+    "Narenkarthik K",
+    "Naren Kumar C"
+   ],
+   "arxiv_updated": "2026-11-12"
+  },
+  {
+   "source_id": "vrh-src-22",
+   "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+   "canonical_url": "https://www.w3.org/TR/WCAG22/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2023-10-05 (REC); this version 2024-12-12",
+   "published_date": "2024-12-12",
+   "retrieved_utc": "2026-12-11T09:15:49Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/WCAG22.txt",
+   "sha256": "8960c8afe2c6d201843d0131c7a64ce47f164cc975fc767f2e24df5dfc1aea10",
+   "verbatim_excerpts": [
+    "W3C Recommendation 12 December 2024",
+    "(L1 + 0.05) / (L2 + 0.05), where",
+    "For the sRGB colorspace, the relative luminance of a color is defined as L = 0.2126 * R + 0.7152 * G + 0.0722 * B",
+    "if RsRGB <= 0.04045 then R = RsRGB/12.92",
+    "Before May 2021 the value of 0.04045 in the definition was different (0.03928).",
+    "Introductory material, appendices, sections marked as \"non-normative\", diagrams, examples, and notes are informative (non-normative).",
+    "The visual presentation of text and images of text has a contrast ratio of at least 7:1, except for the following:",
+    "Large-scale text and images of large-scale text have a contrast ratio of at least 4.5:1;",
+    "The visual presentation of text and images of text has a contrast ratio of at least 4.5:1, except for the following:",
+    "Large-scale text and images of large-scale text have a contrast ratio of at least 3:1;",
+    "The visual presentation of the following have a contrast ratio of at least 3:1 against adjacent color(s):",
+    "with at least 18 point or 14 point bold",
+    "changes made to 2.2 since its original publication on 05 October 2023",
+    "Default RGB colour space - sRGB. IEC."
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-23",
+   "title": "Understanding SC 1.4.3 Contrast (Minimum) (WCAG 2.2 Understanding Docs, informative)",
+   "canonical_url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-11-16",
+   "retrieved_utc": "2026-12-11T09:15:50Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/Understanding_1.4.3.txt",
+   "sha256": "7bcbf008595c96e13a09991d446cf01f7b210a8fd25b02ca50fbe299fb06c19a",
+   "verbatim_excerpts": [
+    "sizes in points and CSS pixels is 1pt = 1.333px, therefore 14pt and 18pt are equivalent to approximately 18.5px and 24px."
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-24",
+   "title": "Understanding SC 1.4.11 Non-text Contrast (WCAG 2.2 Understanding Docs, informative)",
+   "canonical_url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:15:52Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/Understanding_1.4.11.txt",
+   "sha256": "9910c89d389346d2f8a8b1dea4703383f0ea6aaaf3bd4a4fffdc05ee4a21a950",
+   "verbatim_excerpts": [
+    "Ensure meaningful visual cues achieve 3:1 against the background."
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-25",
+   "title": "Content Security Policy Level 3 (W3C Working Draft)",
+   "canonical_url": "https://www.w3.org/TR/CSP3/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-12-08",
+   "retrieved_utc": "2026-12-11T09:15:53Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/CSP3.txt",
+   "sha256": "a523dabdd552a599d35562e7363f1740ad2c54abc39e62d402a6e63852607390",
+   "verbatim_excerpts": [
+    "W3C Working Draft, 8 December 2026",
+    "Note: The Content-Security-Policy-Report-Only header is not supported inside a meta element. Neither are the report-uri, frame-ancestors, and sandbox directives.",
+    "Authors are strongly encouraged to place meta elements as early in the document as possible, because policies in meta elements are not applied to content which precedes them."
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-26",
+   "title": "Unicode Standard Annex #11: East Asian Width (Revision 46, Unicode 18.0.0)",
+   "canonical_url": "https://www.unicode.org/reports/tr11/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-07-31",
+   "retrieved_utc": "2026-12-11T09:15:55Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/UAX11.txt",
+   "sha256": "e4c69c75d6361d7ea6116264a3b2d47275748ef7da31044f3698c278d7701c43",
+   "verbatim_excerpts": [
+    "ED4. East Asian Wide (W): All other characters that are always wide.",
+    "In fixed-pitch fonts, they take up one Em of space."
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-27",
+   "title": "RFC 6455: The WebSocket Protocol",
+   "canonical_url": "https://www.rfc-editor.org/rfc/rfc6455.txt",
+   "doi": "10.17487/RFC6455",
+   "authority_tier": 1,
+   "data_period": "2011",
+   "published_date": "2011-12",
+   "retrieved_utc": "2026-12-11T09:15:56Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/RFC6455.txt",
+   "sha256": "7553e59a64149224e40b3b86d55ec9ad4d1c08dd5a89a1f5060decc39e4054e7",
+   "verbatim_excerpts": [
+    "A fragmented message consists of a single frame with the FIN bit clear and an opcode other than 0"
+   ],
+   "note": "plain-text RFC as served"
+  },
+  {
+   "source_id": "vrh-src-28",
+   "title": "RFC 3986: Uniform Resource Identifier (URI): Generic Syntax",
+   "canonical_url": "https://www.rfc-editor.org/rfc/rfc3986.txt",
+   "doi": "10.17487/RFC3986",
+   "authority_tier": 1,
+   "data_period": "2005",
+   "published_date": "2005-01",
+   "retrieved_utc": "2026-12-11T09:15:58Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/RFC3986.txt",
+   "sha256": "338de951ebeb1dfb55c0016cc0d904939cda2bd15e0bb1e3ccb5f9ff0754958a",
+   "verbatim_excerpts": [
+    "unreserved  = ALPHA / DIGIT / \"-\" / \".\" / \"_\" / \"~\"",
+    "A percent-encoding mechanism is used to represent a data octet in a component when that octet's corresponding character is outside the allowed set"
+   ],
+   "note": "plain-text RFC as served"
+  },
+  {
+   "source_id": "vrh-src-29",
+   "title": "SVG 2, Chapter 8: Coordinate Systems, Transformations and Units",
+   "canonical_url": "https://www.w3.org/TR/SVG2/coords.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": null,
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:15:59Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/SVG2_coords.txt",
+   "sha256": "ccee9ad08adeba56f0896d3f391de618eeb6e8103ff4d32add99dda1085199a7",
+   "verbatim_excerpts": [
+    "numbers <min-x>, <min-y>, <width> and <height>, separated by whitespace and/or a comma",
+    "A negative value for <width> or <height> is an error",
+    "A value of zero for <width> or <height> disables rendering of the element"
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-30",
+   "title": "CSS Transforms Module Level 1 (W3C Candidate Recommendation)",
+   "canonical_url": "https://www.w3.org/TR/css-transforms-1/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2019",
+   "published_date": "2019-02-14",
+   "retrieved_utc": "2026-12-11T09:16:00Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/css-transforms-1.txt",
+   "sha256": "8e8cc9f45d5c1b6ceb59e7f52d046b71b1422c43e58173f10864213ad56073d6",
+   "verbatim_excerpts": [
+    "The 2 optional number values represent a horizontal translation value cx followed by a vertical translation value cy.",
+    "skewX() = skewX( [ <angle> | <zero> ] )",
+    "matrix() = matrix( <number> [, <number> ]{5,5} )"
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-31",
+   "title": "CSS Color Module Level 4 (W3C Candidate Recommendation Draft)",
+   "canonical_url": "https://www.w3.org/TR/css-color-4/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2026",
+   "published_date": "2026-12-07",
+   "retrieved_utc": "2026-12-11T09:16:01Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/css-color-4.txt",
+   "sha256": "15e0799b4c28d8b994c9e6d72bd7b52d6762f8ee6f41ce2620340deb6edb5f7d",
+   "verbatim_excerpts": [
+    "oklab() = oklab( [ <percentage> | <number> | none]",
+    "oklch() = oklch( [ <percentage> | <number> | none]",
+    "function XYZ_to_OKLab(XYZ) {"
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-32",
+   "title": "APCA in a Nutshell (Myndex Research, APCA method documentation)",
+   "canonical_url": "https://git.apcacontrast.com/documentation/APCA_in_a_Nutshell.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": null,
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:16:03Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/APCA_in_a_Nutshell.txt",
+   "sha256": "a64aec5734420f15c15cbb4268ea9f4e7d1d18df85ae7e48b3548c720f3b084c",
+   "verbatim_excerpts": [
+    "APCA is the candidate contrast method for the future WCAG 3",
+    "Lc 75 • The minimum level for columns of body text with a font no smaller than 24px/300 weight, 18px/400, 16px/500 and 14px/700.",
+    "Lc 60 • The minimum level recommended for content text that is not body, column, or block text."
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-33",
+   "title": "APCA Readability Criterion: Tests, Bronze Simple Mode (readtech.org ARC)",
+   "canonical_url": "https://readtech.org/ARC/tests/bronze-simple-mode/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": null,
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:16:04Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/vrh/APCA_readability_criterion.txt",
+   "sha256": "dd915877bcb2ea269bd3217d27547f09dc062a1c0149131660c21d97a95c762a",
+   "verbatim_excerpts": [
+    "Body Text Minimum Contrast: Lc 75",
+    "Other Content Text Minimum Contrast: Lc 60",
+    "Fonts larger than 36px Minimum Contrast: Lc 45"
+   ],
+   "note": "local copy is the page converted to plain text (tags stripped)"
+  },
+  {
+   "source_id": "vrh-src-34",
+   "source_type": "local_probe",
+   "title": "Local probe: arxiv_ids",
+   "local_path": "probes/vrh_arxiv_ids.txt",
+   "sha256": "9017630a74c81aade6a1da7b49ec835831e996fde4134df716d7fd4625e06b6b",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "distinct arXiv IDs in references/literature_frontiers_2026.md: 21",
+    "primary category counts: cs.CL=18, cs.DL=1, cs.IR=1, cs.LG=1",
+    "papers listed in cs.CL or cs.AI (any category): 21 of 21",
+    "verbatim quote markers (lines starting with '>') in literature file: 0"
+   ]
+  },
+  {
+   "source_id": "vrh-src-35",
+   "source_type": "local_probe",
+   "title": "Local probe: debate_rows",
+   "local_path": "probes/vrh_debate_rows.txt",
+   "sha256": "471108b7a61fa9a4900b718b0844b59f1dac6b00896d88e1fe432179be0a709c",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "debate table rows: 5"
+   ]
+  },
+  {
+   "source_id": "vrh-src-36",
+   "source_type": "local_probe",
+   "title": "Local probe: gate_rules",
+   "local_path": "probes/vrh_gate_rules.txt",
+   "sha256": "6db47066df374c2dd752ee4e8729ff397fcbb02927f70abafdedca8e2e22f456",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "Gate A: 3 bullets",
+    "Gate B: 4 bullets",
+    "Gate D: 4 bullets",
+    "gate ids in verify_evidence_ledger.py after the 'Gate A1–A5' comment (next 4000 chars): invalid_trace_completeness, metadata_only_citation, missing_verbatim_excerpt, translated_evidence_unverified, ungrounded_doi, ungrounded_url, vendor_filtered_trace",
+    "labels A1..A5/B1..B5/D1..D6 found in scripts: A1, A5, D6"
+   ]
+  },
+  {
+   "source_id": "vrh-src-37",
+   "source_type": "local_probe",
+   "title": "Local probe: workflow_stages",
+   "local_path": "probes/vrh_workflow_stages.txt",
+   "sha256": "28445c7da843ee0d5856017236ad677615b054b1df29a7020ce5fcc75c4bc868",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "stages: 4"
+   ]
+  },
+  {
+   "source_id": "vrh-src-38",
+   "source_type": "local_probe",
+   "title": "Local probe: tree",
+   "local_path": "probes/vrh_tree.txt",
+   "sha256": "8f8f666ba9632e849e23861b0e5e75d73a81c4dca1fbb86545bd77f537f00c34",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "scripts (4): browser_bbox_probe.py, verify_evidence_ledger.py, verify_html_gates.py, verify_report_gates.py",
+    "tests (4): test_loop_state.py, test_regate.py, test_research_gates.py, test_run_detached.py"
+   ]
+  },
+  {
+   "source_id": "vrh-src-39",
+   "source_type": "local_probe",
+   "title": "Local probe: stdlib_imports",
+   "local_path": "probes/vrh_stdlib_imports.txt",
+   "sha256": "e9a13bf0e7d60d93b36e103a1176e53f12668ce3b9c630809290104bf6deba37",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "verify_report_gates.py: imports=__future__,argparse,decimal,html,importlib,json,pathlib,re,sys,typing,xml,zipfile non_stdlib_or_local=none",
+    "verify_evidence_ledger.py: imports=__future__,argparse,datetime,hashlib,importlib,json,pathlib,re,sys,typing,urllib,xml,zipfile non_stdlib_or_local=none",
+    "verify_html_gates.py: imports=__future__,argparse,browser_bbox_probe,html,json,math,pathlib,re,sys,typing,unicodedata non_stdlib_or_local=browser_bbox_probe"
+   ]
+  },
+  {
+   "source_id": "vrh-src-40",
+   "source_type": "local_probe",
+   "title": "Local probe: code_constants",
+   "local_path": "probes/vrh_code_constants.txt",
+   "sha256": "38dc7501084db1662fab171905d489d36bf36fc555aa643d0655879ef8ddda10",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "scripts/verify_html_gates.py:214: return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4",
+    "scripts/verify_html_gates.py:446: req_wcag = (4.5 if large else 7.0) if level == \"aaa\" else (3.0 if large else 4.5)",
+    "scripts/verify_html_gates.py:450: req_lc = 60.0 if large else 75.0",
+    "scripts/verify_html_gates.py:480: return font_size_px >= 24.0 or (bold and font_size_px >= 18.66)",
+    "scripts/verify_html_gates.py:555: total += 0.98 * font_size",
+    "scripts/verify_html_gates.py:559: total += 0.34 * font_size",
+    "scripts/verify_html_gates.py:561: total += 0.80 * font_size",
+    "scripts/verify_html_gates.py:1044: if ox > 4.0 and oy > 4.0:",
+    "scripts/verify_evidence_ledger.py:431: if data_yr and pub_yr and (pub_yr - data_yr) >= 2:",
+    "scripts/verify_report_gates.py:380: if em_per_1k > 10.0:",
+    "scripts/verify_report_gates.py:146: tol = max(Decimal(\"0.5\") * Decimal(len(vals)) * (Decimal(\"10\") ** (-dec_places)), Decimal(\"0.01\"))"
+   ]
+  },
+  {
+   "source_id": "vrh-src-41",
+   "source_type": "local_probe",
+   "title": "Local probe: uax11_widths",
+   "local_path": "probes/vrh_uax11_widths.txt",
+   "sha256": "5bf812e0353bbffa6a03eaf5b30460e4ba81f4d439436a569a8c0df503cee0e4",
+   "authority_tier": 1,
+   "trace_completeness": "full",
+   "retrieved_utc": "2026-12-11T09:40:00Z",
+   "verbatim_excerpts": [
+    "Hangul syllable 가 U+AC00: east_asian_width=W",
+    "Han 漢 U+6F22: east_asian_width=W",
+    "Hiragana か U+304B: east_asian_width=W",
+    "Katakana カ U+30AB: east_asian_width=W",
+    "Halfwidth Katakana ｶ U+FF76: east_asian_width=H"
+   ]
+  }
+ ],
+ "conflicts": []
+}
