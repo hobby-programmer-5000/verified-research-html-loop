@@ -1,0 +1,1190 @@
+{
+ "sources": [
+  {
+   "source_id": "perf-src-1",
+   "title": "Efficiency Hallucination: Formalizing and Measuring Behavioral Calibration in LLM-Based Code Optimization",
+   "canonical_url": "https://arxiv.org/abs/2609.14839",
+   "doi": "10.48550/arXiv.2609.14839",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-09-13",
+   "published_date": "2026-09-13",
+   "retrieved_utc": "2026-12-11T09:19:39Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2609.14839.txt",
+   "sha256": "8e30282b67058987c6df08fa70e0259dfb58b9c79fd0f603b252dda6d88b8c8d",
+   "fulltext_from": "https://arxiv.org/html/2609.14839",
+   "authors_first3": [
+    "Sarah Wilson",
+    "Gail Kaiser",
+    "Patrick Musau"
+   ],
+   "verbatim_excerpts": [
+    "On optimal code, the abstention rate rises from 0% to 44.4% while the over-edit (Bluff) rate falls from 100% to 55.6%."
+   ]
+  },
+  {
+   "source_id": "perf-src-2",
+   "title": "T-LLM Compiler: Trusted LLM-based Code Optimization and Verification Framework",
+   "canonical_url": "https://arxiv.org/abs/2608.14953",
+   "doi": "10.48550/arXiv.2608.14953",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-08-15",
+   "published_date": "2026-08-15",
+   "retrieved_utc": "2026-12-11T09:19:42Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2608.14953.txt",
+   "sha256": "1e081402fcce85e52c6f34e1192c3c5cb87991869a65ff9954c8c835f2405df5",
+   "fulltext_from": "https://arxiv.org/html/2608.14953",
+   "authors_first3": [
+    "Zahra Fazel",
+    "Sunanda Gamage",
+    "Shayan Shirahmad Gale Bagi"
+   ],
+   "verbatim_excerpts": [
+    "the CBMC Verifier reported an accuracy of 87%, a false rejection rate of 8.4% and a false acceptance rate of 33.8%.",
+    "Note that we avoid test-based verification in the system, as it introduces runtime complexities that do not fit a compiler workflow"
+   ]
+  },
+  {
+   "source_id": "perf-src-3",
+   "title": "KernelBench-Verified: Do LLM-Generated Kernels Actually Beat PyTorch?",
+   "canonical_url": "https://arxiv.org/abs/2607.16241",
+   "doi": "10.48550/arXiv.2607.16241",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-06-26",
+   "published_date": "2026-06-26",
+   "retrieved_utc": "2026-12-11T09:19:49Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2607.16241.txt",
+   "sha256": "ae8e554d557fc2eea444c9f6e9c6286d3b9b1ea4fecebfc9eed4476cfbf024b5",
+   "fulltext_from": "https://arxiv.org/html/2607.16241",
+   "authors_first3": [
+    "Yunxiang Zhang",
+    "Ping Yu",
+    "Jianyu Wang"
+   ],
+   "verbatim_excerpts": [
+    "GPT-5.5’s aggregate speedup recalibrates from 1.43× under the standard protocol to 0.88× .",
+    "Under these definitions, 21.2% of the 250 problems are affected only by TF32, 11.6% only by the hidden test suite, 2.4% by both, and 64.8% by neither",
+    "A problem is said to be affected by the TF32 baseline correction if at least one model’s per-problem speedup drops by 50% or more (in relative terms) when the reference baseline is switched from FP32 to TF32-enabled FP32."
+   ]
+  },
+  {
+   "source_id": "perf-src-4",
+   "title": "Towards Robust Agentic CUDA Kernel Benchmarking, Verification, and Optimization",
+   "canonical_url": "https://arxiv.org/abs/2509.14279",
+   "doi": "10.48550/arXiv.2509.14279",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2025-09-16",
+   "published_date": "2025-09-16",
+   "retrieved_utc": "2026-12-11T09:19:55Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2509.14279.txt",
+   "sha256": "a8bf315a8cec8e413c2b61da17baa842cfb78567d60d49424eb9da608af02d59",
+   "fulltext_from": "https://arxiv.org/html/2509.14279",
+   "authors_first3": [
+    "Robert Tjarko Lange",
+    "Qi Sun",
+    "Aaditya Prasad"
+   ],
+   "verbatim_excerpts": [
+    "after excluding all contaminated tasks (Appendix A), the average speedup is reduced from 3.13x to 1.49x.",
+    "Upon closer inspection, these speedups largely result from the exploitation of KernelBench’s loopholes."
+   ]
+  },
+  {
+   "source_id": "perf-src-5",
+   "title": "EvoEngineer: Mastering Automated CUDA Kernel Code Evolution with Large Language Models",
+   "canonical_url": "https://arxiv.org/abs/2510.03760",
+   "doi": "10.48550/arXiv.2510.03760",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2025-10-04",
+   "published_date": "2025-10-04",
+   "retrieved_utc": "2026-12-11T09:20:02Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2510.03760.txt",
+   "sha256": "5ce1e86f6bf8dd2d20feb0818ef4230026a27d7a059c63083be64e44e4f25a92",
+   "fulltext_from": "https://arxiv.org/html/2510.03760",
+   "authors_first3": [
+    "Ping Guo",
+    "Chenyu Zhu",
+    "Siyuan Chen"
+   ],
+   "verbatim_excerpts": [
+    "When evaluating the released dataset directly, the speedup decreased from 1.13x to 0.82x, and the number of successful tasks dropped from 63 to 22."
+   ]
+  },
+  {
+   "source_id": "perf-src-6",
+   "title": "SemLoc: Structured Grounding of Free-Form LLM Reasoning for Fault Localization",
+   "canonical_url": "https://arxiv.org/abs/2603.29109",
+   "doi": "10.48550/arXiv.2603.29109",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-03-31",
+   "published_date": "2026-03-31",
+   "retrieved_utc": "2026-12-11T09:20:08Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2603.29109.txt",
+   "sha256": "a407bcf697fd9a11608906bfb6ff152433f8cdcaaf7bfd46ecde2fb6b0513c1e",
+   "fulltext_from": "https://arxiv.org/html/2603.29109",
+   "authors_first3": [
+    "Zhaorui Yang",
+    "Haichao Zhu",
+    "Qian Zhang"
+   ],
+   "verbatim_excerpts": [
+    "DD ranks the faulty line first in 1.9% of the programs and within five in 12.0%"
+   ]
+  },
+  {
+   "source_id": "perf-src-7",
+   "title": "SEDCoT: Enhancing LLM-Based COBOL Code Translation via Symbolic Execution and Delta Debugging",
+   "canonical_url": "https://arxiv.org/abs/2607.04092",
+   "doi": "10.48550/arXiv.2607.04092",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-07-05",
+   "published_date": "2026-07-05",
+   "retrieved_utc": "2026-12-11T09:20:14Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2607.04092.txt",
+   "sha256": "c16475994f0dc212154ec254eca997538dc977f90ad411b1a45f5e60ad791b66",
+   "fulltext_from": "https://arxiv.org/html/2607.04092",
+   "authors_first3": [
+    "Phillip Entin",
+    "Wenchao Gu",
+    "Alexander Knapp"
+   ],
+   "verbatim_excerpts": [
+    "an early application of delta debugging may prematurely constrain the search space of LLMs and bias the subsequent repair steps toward overly specific fixes."
+   ]
+  },
+  {
+   "source_id": "perf-src-8",
+   "title": "Explainable Fault Localization for Programming Assignments via LLM-Guided Annotation",
+   "canonical_url": "https://arxiv.org/abs/2509.25676",
+   "doi": "10.48550/arXiv.2509.25676",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2025-09-30",
+   "published_date": "2025-09-30",
+   "retrieved_utc": "2026-12-11T09:20:21Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2509.25676.txt",
+   "sha256": "cc73bf9b2af19fdf6f527b9d1ba79779a056181f3aaea944f55a40ef71a901e8",
+   "fulltext_from": "https://arxiv.org/html/2509.25676",
+   "authors_first3": [
+    "Fang Liu",
+    "Tianze Wang",
+    "Li Zhang"
+   ],
+   "verbatim_excerpts": [
+    "when excluding test outcomes, the top-1 accuracy drops from 62.7% to 47.7% on PADefectsDS"
+   ]
+  },
+  {
+   "source_id": "perf-src-9",
+   "title": "Rethinking Automated Program Repair: The Impact of Bug Complexity, Fault Localization, and LLM Cost-efficiency",
+   "canonical_url": "https://arxiv.org/abs/2608.14065",
+   "doi": "10.48550/arXiv.2608.14065",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-08-14",
+   "published_date": "2026-08-14",
+   "retrieved_utc": "2026-12-11T09:20:27Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2608.14065.txt",
+   "sha256": "7d22315c65969fe5320261e2015a7c17fe3430a61fcc235cd4b3dffe8db428dd",
+   "fulltext_from": "https://arxiv.org/html/2608.14065",
+   "authors_first3": [
+    "Junchi Liu",
+    "Ali Bigdeli",
+    "Roya Daneshi"
+   ],
+   "verbatim_excerpts": [
+    "DeepSeek-V3.2-chat supports approximately 1,565.56 repair attempts per dollar in non-reasoning mode and 119.10 in reasoning mode",
+    "Attempts / $ 646.17 761.48 - 1565.56 932.94 -",
+    "Without reasoning mode, all evaluated LLMs require approximately 1–3 minutes per request."
+   ]
+  },
+  {
+   "source_id": "perf-src-10",
+   "title": "VeriCache: Turning Lossy KV Cache into Lossless LLM Inference",
+   "canonical_url": "https://arxiv.org/abs/2605.17613",
+   "doi": "10.48550/arXiv.2605.17613",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-05-17",
+   "published_date": "2026-05-17",
+   "retrieved_utc": "2026-12-11T09:20:33Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2605.17613.txt",
+   "sha256": "9a01af865d693b7e0671cfd49052ee2aabd8eef5bcf7af52f7c8a29a5c87a5e2",
+   "fulltext_from": "https://arxiv.org/html/2605.17613",
+   "authors_first3": [
+    "Jiayi Yao",
+    "Samuel Shen",
+    "Kuntai Du"
+   ],
+   "verbatim_excerpts": [
+    "Full KV produces correct code while KVzip 4× goes clearly wrong after ∼ 200 lines.",
+    "Experimental results show that VeriCache achieves up to 4× higher throughput than full-KV inference while producing identical outputs.",
+    "Function call accuracy—which requires every call name and argument to match exactly—drops below 10% under KVzip 4× compaction."
+   ]
+  },
+  {
+   "source_id": "perf-src-11",
+   "title": "MiniKV: Pushing the Limits of LLM Inference via 2-Bit Layer-Discriminative KV Cache",
+   "canonical_url": "https://arxiv.org/abs/2411.18077",
+   "doi": "10.48550/arXiv.2411.18077",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2024-11-27",
+   "published_date": "2024-11-27",
+   "retrieved_utc": "2026-12-11T09:20:40Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2411.18077.txt",
+   "sha256": "d51b5e16d87eaa495dd7bf710f3d459eef70e3b4ea966bc49e71d6797d4fbe04",
+   "fulltext_from": "https://arxiv.org/html/2411.18077",
+   "authors_first3": [
+    "Akshat Sharma",
+    "Hangliang Ding",
+    "Jianping Li"
+   ],
+   "verbatim_excerpts": [
+    "the kernel slows down the execution time of the prefill phase from 0.118 ms (using FlashAttention) to 0.622 ms (using MiniKV’s kernel) in LLama2-7B"
+   ]
+  },
+  {
+   "source_id": "perf-src-12",
+   "title": "KVPR: Efficient LLM Inference with I/O-Aware KV Cache Partial Recomputation",
+   "canonical_url": "https://arxiv.org/abs/2411.17089",
+   "doi": "10.48550/arXiv.2411.17089",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2024-11-26",
+   "published_date": "2024-11-26",
+   "retrieved_utc": "2026-12-11T09:20:46Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2411.17089.txt",
+   "sha256": "5f7f58da9c1dc767b20d5be9f12ca48de17afe67446e7d82944ba77c5a0aafc2",
+   "fulltext_from": "https://arxiv.org/html/2411.17089",
+   "authors_first3": [
+    "Chaoyi Jiang",
+    "Lei Gao",
+    "Hossein Entezari Zarch"
+   ],
+   "verbatim_excerpts": [
+    "The results show that PCIe latency exceeds KV cache recomputation latency by over an order of magnitude."
+   ]
+  },
+  {
+   "source_id": "perf-src-13",
+   "title": "LMCache: An Efficient KV Cache Layer for Enterprise-Scale LLM Inference",
+   "canonical_url": "https://arxiv.org/abs/2510.09665",
+   "doi": "10.48550/arXiv.2510.09665",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2025-10-08",
+   "published_date": "2025-10-08",
+   "retrieved_utc": "2026-12-11T09:20:53Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2510.09665.txt",
+   "sha256": "fccd1c1431416dcde743e21c198967e769e5511dd14a4f2017013a5a6f94ea25",
+   "fulltext_from": "https://arxiv.org/html/2510.09665",
+   "authors_first3": [
+    "Yuhan Liu",
+    "Yihua Cheng",
+    "Jiayi Yao"
+   ],
+   "verbatim_excerpts": [
+    "When the network bandwidth is low (i.e., 32 Gbps), LMCache’s KV cache loading outperforms naive prefilling only when the input context length exceeds 256K tokens."
+   ]
+  },
+  {
+   "source_id": "perf-src-14",
+   "title": "Auditable Graph-Guided Root Cause Analysis for Kubernetes Incidents",
+   "canonical_url": "https://arxiv.org/abs/2606.08590",
+   "doi": "10.48550/arXiv.2606.08590",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-06-07",
+   "published_date": "2026-06-07",
+   "retrieved_utc": "2026-12-11T09:20:59Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2606.08590.txt",
+   "sha256": "80d8d6a2a82a72825838efb58e222c93a99b05460b039b9fe319af97cf86db28",
+   "fulltext_from": "https://arxiv.org/html/2606.08590",
+   "authors_first3": [
+    "Anastasiia Kuvshinova",
+    "Seungmin Jin"
+   ],
+   "verbatim_excerpts": [
+    "A root cause analysis (RCA) agent that only reports a candidate entity can look accurate while exploiting benchmark-specific identifiers, a deterministic fallback rule that supplies an answer when the agent itself reaches none, or a scoring judge more lenient than the one the baseline was given."
+   ]
+  },
+  {
+   "source_id": "perf-src-15",
+   "title": "CUDA Agent: Large-Scale Agentic RL for High-Performance CUDA Kernel Generation",
+   "canonical_url": "https://arxiv.org/abs/2602.24286",
+   "doi": "10.48550/arXiv.2602.24286",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2026-02-27",
+   "published_date": "2026-02-27",
+   "retrieved_utc": "2026-12-11T09:21:06Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2602.24286.txt",
+   "sha256": "2479261726bcf4313ed256c745bbd1129de0b25f325dc6cba4cffa7e8aaf2859",
+   "fulltext_from": "https://arxiv.org/pdf/2602.24286",
+   "authors_first3": [
+    "Weinan Dai",
+    "Hanlin Wu",
+    "Qiying Yu"
+   ],
+   "verbatim_excerpts": [
+    "CUDA Agent: Large-Scale Agentic RL for High-Performance CUDA Kernel Generation"
+   ],
+   "excerpt_scope": "title_only",
+   "note": "Fetched to check the cited ID resolves and matches; not quoted for a claim."
+  },
+  {
+   "source_id": "perf-src-16",
+   "title": "BOLT: A Practical Binary Optimizer for Data Centers and Beyond",
+   "canonical_url": "https://arxiv.org/abs/1807.06735",
+   "doi": "10.48550/arXiv.1807.06735",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2018-07-18",
+   "published_date": "2018-07-18",
+   "retrieved_utc": "2026-12-11T09:21:17Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/1807.06735.txt",
+   "sha256": "8f0f2a03c27dd3a461052330cf429d447a958b63045c9ed51b95d8ac6db82704",
+   "fulltext_from": "https://arxiv.org/html/1807.06735",
+   "authors_first3": [
+    "Maksim Panchenko",
+    "Rafael Auler",
+    "Bill Nell"
+   ],
+   "verbatim_excerpts": [
+    "For data-center applications, BOLT achieves up to 8.0% performance speedups on top of profile-guided function reordering and LTO. For the GCC and Clang compilers, our evaluation shows that BOLT speeds up their binaries by up to 20.4% on top of FDO and LTO, and up to 52.1% if the binaries are built without FDO and LTO."
+   ]
+  },
+  {
+   "source_id": "perf-src-17",
+   "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+   "canonical_url": "https://arxiv.org/abs/2407.08608",
+   "doi": "10.48550/arXiv.2407.08608",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2024-07-11",
+   "published_date": "2024-07-11",
+   "retrieved_utc": "2026-12-11T09:21:22Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2407.08608.txt",
+   "sha256": "428d220ae632f2f9d802e82cdaa7c42e2b0c0647d0a860ff5d4fb53458d6f6e8",
+   "fulltext_from": "https://arxiv.org/html/2407.08608",
+   "authors_first3": [
+    "Jay Shah",
+    "Ganesh Bikshandi",
+    "Ying Zhang"
+   ],
+   "verbatim_excerpts": [
+    "FlashAttention-3, achieves speedup on H100 GPUs by 1.5-2.0× with FP16 reaching up to 740 TFLOPs/s (75% utilization), and with FP8 reaching close to 1.2 PFLOPs/s."
+   ]
+  },
+  {
+   "source_id": "perf-src-18",
+   "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+   "canonical_url": "https://arxiv.org/abs/2309.06180",
+   "doi": "10.48550/arXiv.2309.06180",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2023-09-12",
+   "published_date": "2023-09-12",
+   "retrieved_utc": "2026-12-11T09:21:28Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2309.06180.txt",
+   "sha256": "89c411185160d7d7aa32e31444541f23a86af5e896e9ae1b203345f8786c2d28",
+   "fulltext_from": "https://arxiv.org/html/2309.06180",
+   "authors_first3": [
+    "Woosuk Kwon",
+    "Zhuohan Li",
+    "Siyuan Zhuang"
+   ],
+   "verbatim_excerpts": [
+    "our profiling results in Fig. 2 show that only 20.4% - 38.2% of the KV cache memory is used to store the actual token states in the existing systems.",
+    "Our evaluations show that vLLM improves the throughput of popular LLMs by 2-4× with the same level of latency compared to the state-of-the-art systems, such as FasterTransformer and Orca."
+   ]
+  },
+  {
+   "source_id": "perf-src-19",
+   "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+   "canonical_url": "https://arxiv.org/abs/2312.07104",
+   "doi": "10.48550/arXiv.2312.07104",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2023-12-12",
+   "published_date": "2023-12-12",
+   "retrieved_utc": "2026-12-11T09:21:34Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2312.07104.txt",
+   "sha256": "10028321352f5b716c4cf9a69e26effae7b029920f97bab86be2c5f2ba7149c0",
+   "fulltext_from": "https://arxiv.org/html/2312.07104",
+   "authors_first3": [
+    "Lianmin Zheng",
+    "Liangsheng Yin",
+    "Zhiqiang Xie"
+   ],
+   "verbatim_excerpts": [
+    "Experiments show that SGLang achieves up to 6.4× higher throughput compared to state-of-the-art inference systems"
+   ]
+  },
+  {
+   "source_id": "perf-src-20",
+   "title": "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models",
+   "canonical_url": "https://arxiv.org/abs/2211.10438",
+   "doi": "10.48550/arXiv.2211.10438",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2022-11-18",
+   "published_date": "2022-11-18",
+   "retrieved_utc": "2026-12-11T09:21:41Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2211.10438.txt",
+   "sha256": "90c250cbf347d81f0a78f11a8a2535855d26cd093824de215553b3aac865fc6d",
+   "fulltext_from": "https://arxiv.org/html/2211.10438",
+   "authors_first3": [
+    "Guangxuan Xiao",
+    "Ji Lin",
+    "Mickael Seznec"
+   ],
+   "verbatim_excerpts": [
+    "The scale of outliers in activations is ∼100× larger than most of the activation values.",
+    "We demonstrate up to 1.56× speedup and 2× memory reduction for LLMs with negligible loss in accuracy."
+   ]
+  },
+  {
+   "source_id": "perf-src-21",
+   "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+   "canonical_url": "https://arxiv.org/abs/2306.00978",
+   "doi": "10.48550/arXiv.2306.00978",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2023-06-01",
+   "published_date": "2023-06-01",
+   "retrieved_utc": "2026-12-11T09:21:47Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2306.00978.txt",
+   "sha256": "1dc6a362ef5cf319244f940f149fdc13f93c4335a963eceeb0a3596326386eb6",
+   "fulltext_from": "https://arxiv.org/html/2306.00978",
+   "authors_first3": [
+    "Ji Lin",
+    "Jiaming Tang",
+    "Haotian Tang"
+   ],
+   "verbatim_excerpts": [
+    "Protecting only 1% salient weights can greatly reduce quantization error."
+   ]
+  },
+  {
+   "source_id": "perf-src-22",
+   "title": "Fast Inference from Transformers via Speculative Decoding",
+   "canonical_url": "https://arxiv.org/abs/2211.17192",
+   "doi": "10.48550/arXiv.2211.17192",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2022-11-30",
+   "published_date": "2022-11-30",
+   "retrieved_utc": "2026-12-11T09:21:54Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2211.17192.txt",
+   "sha256": "00e80cba36d80017c2c5776229ee812001a346d30b63cd40cb8ceb4ba4e20b41",
+   "fulltext_from": "https://arxiv.org/html/2211.17192",
+   "authors_first3": [
+    "Yaniv Leviathan",
+    "Matan Kalman",
+    "Yossi Matias"
+   ],
+   "verbatim_excerpts": [
+    "We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs."
+   ]
+  },
+  {
+   "source_id": "perf-src-23",
+   "title": "Why Do Multi-Agent LLM Systems Fail?",
+   "canonical_url": "https://arxiv.org/abs/2503.13657",
+   "doi": "10.48550/arXiv.2503.13657",
+   "authority_tier": 1,
+   "data_period": "arXiv preprint, first version 2025-03-17",
+   "published_date": "2025-03-17",
+   "retrieved_utc": "2026-12-11T09:22:00Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/2503.13657.txt",
+   "sha256": "2b1a888ece354d6fc2d7d1431b3b13b26f0be0c2d5cb0569305a84efa5a16b08",
+   "fulltext_from": "https://arxiv.org/html/2503.13657",
+   "authors_first3": [
+    "Mert Cemri",
+    "Melissa Z. Pan",
+    "Shuyi Yang"
+   ],
+   "verbatim_excerpts": [
+    "This comprehensive analysis results in 14 distinct failure modes, clustered into 3 categories."
+   ]
+  },
+  {
+   "source_id": "perf-src-24",
+   "title": "AddressSanitizer - Clang documentation",
+   "canonical_url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:21Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/clang_asan.txt",
+   "sha256": "2d097213f66125458f5f26170d5d31b2f98ab52c5a2688be8721a2cea17676e2",
+   "verbatim_excerpts": [
+    "Typical slowdown introduced by AddressSanitizer is 2x."
+   ]
+  },
+  {
+   "source_id": "perf-src-25",
+   "title": "ThreadSanitizer - Clang documentation",
+   "canonical_url": "https://clang.llvm.org/docs/ThreadSanitizer.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:24Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/clang_tsan.txt",
+   "sha256": "64c29b08f475a7ec300f51dd9ca89d61e0a41b444561f6ac3fb5c58f88432ae6",
+   "verbatim_excerpts": [
+    "Typical slowdown introduced by ThreadSanitizer is about 5x-15x. Typical memory overhead introduced by ThreadSanitizer is about 5x-10x."
+   ]
+  },
+  {
+   "source_id": "perf-src-26",
+   "title": "MemorySanitizer - Clang documentation",
+   "canonical_url": "https://clang.llvm.org/docs/MemorySanitizer.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:27Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/clang_msan.txt",
+   "sha256": "a065500d7361bb16fffe47ab0855e71e2a97f209c8966b9baa197b40569c162c",
+   "verbatim_excerpts": [
+    "Typical slowdown introduced by MemorySanitizer is 3x.",
+    "It slows down program execution by a factor of 1.5x-2x on top of the usual MemorySanitizer slowdown"
+   ]
+  },
+  {
+   "source_id": "perf-src-27",
+   "title": "The Peak-Performance-Percentage Analysis Method for Optimizing Any GPU Workload (NVIDIA Technical Blog)",
+   "canonical_url": "https://developer.nvidia.com/blog/the-peak-performance-analysis-method-for-optimizing-any-gpu-workload/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:32Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/nv_sol_blog.txt",
+   "sha256": "c0c3050d16d1690102e2715a7b7fbcca990d66277b737b4947fa281d04d3e7a5",
+   "verbatim_excerpts": [
+    "If the top SOL% value is > 80%, then we know that the profiled workload is running very efficiently (close to max throughput) on the GPU"
+   ]
+  },
+  {
+   "source_id": "perf-src-28",
+   "title": "Introduction to Turing Mesh Shaders (NVIDIA Technical Blog)",
+   "canonical_url": "https://developer.nvidia.com/blog/introduction-turing-mesh-shaders/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:34Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/nv_mesh_blog.txt",
+   "sha256": "09808e8100859609b97e0e8b22975b38d26511608d24a8d0d406945626a27932",
+   "verbatim_excerpts": [
+    "We recommend using up to 64 vertices and 126 primitives.",
+    "Therefore 3 * 126 + 4 maximizes the fit into a 3 * 128 = 384 bytes block."
+   ]
+  },
+  {
+   "source_id": "perf-src-29",
+   "title": "HTML Living Standard - 8.6 Timers (WHATWG)",
+   "canonical_url": "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:38Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/whatwg_timers.txt",
+   "sha256": "87d43d9a7b4a248b660bb668e88087d7ee926045d7cde2e19b7d36fd4ef7a68c",
+   "verbatim_excerpts": [
+    "If nestingLevel is greater than 5, and timeout is less than 4, then set timeout to 4."
+   ]
+  },
+  {
+   "source_id": "perf-src-30",
+   "title": "Interaction to Next Paint (INP) - web.dev",
+   "canonical_url": "https://web.dev/articles/inp",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:41Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/webdev_inp.txt",
+   "sha256": "4600e3634fda3ccaf30719088bdab961ea1c7bdb2abe16e53970b6251c4fc811",
+   "verbatim_excerpts": [
+    "Good INP values are 200 milliseconds or less. Poor values are greater than 500 milliseconds.",
+    "we ignore one highest interaction for every 50 interactions."
+   ]
+  },
+  {
+   "source_id": "perf-src-31",
+   "title": "Largest Contentful Paint (LCP) - web.dev",
+   "canonical_url": "https://web.dev/articles/lcp",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:43Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/webdev_lcp.txt",
+   "sha256": "1e211d2c9d217318869a65dc3c0c5c520324c67735fd18c5fa18e399f7a5818d",
+   "verbatim_excerpts": [
+    "A good LCP value is 2.5 seconds or less."
+   ]
+  },
+  {
+   "source_id": "perf-src-32",
+   "title": "Cumulative Layout Shift (CLS) - web.dev",
+   "canonical_url": "https://web.dev/articles/cls",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:45Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/webdev_cls.txt",
+   "sha256": "3750bc585517f7dd697414730da8a72484b391235ac3108e6c764fb5fbca2e2b",
+   "verbatim_excerpts": [
+    "Good CLS values are 0.1 or less. Poor values are greater than 0.25."
+   ]
+  },
+  {
+   "source_id": "perf-src-33",
+   "title": "Interaction to Next Paint becomes a Core Web Vital on March 12 - web.dev blog",
+   "canonical_url": "https://web.dev/blog/inp-cwv-march-12",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:48Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/webdev_inp_cwv.txt",
+   "sha256": "ee0cf68350e2bceb52882873cf160d63f6d5bab3e088545378e7f9aa205a30d9",
+   "verbatim_excerpts": [
+    "INP will officially become a Core Web Vital and replace FID on March 12 of this year"
+   ]
+  },
+  {
+   "source_id": "perf-src-34",
+   "title": "Defining the Core Web Vitals metrics thresholds - web.dev",
+   "canonical_url": "https://web.dev/articles/defining-core-web-vitals-thresholds",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:28:31Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/webdev_cwv_thresholds.txt",
+   "sha256": "3fec9d5d369f093de8798bde7cfa19d7d842b4115594ff2c6a3822ccb3f48f28",
+   "verbatim_excerpts": [
+    "Thus, we conclude that 2.5 seconds is a reasonable \"good\" threshold, and 4 seconds is a reasonable \"poor\" threshold for Largest Contentful Paint."
+   ]
+  },
+  {
+   "source_id": "perf-src-35",
+   "title": "Long Animation Frames API - Chrome for Developers",
+   "canonical_url": "https://developer.chrome.com/docs/web-platform/long-animation-frames",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:50Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/chrome_loaf.txt",
+   "sha256": "037d05b617ac23464edb833506db369c8b549678007fa7b74ae1402d15cd0ef0",
+   "verbatim_excerpts": [
+    "A long animation frame is when a rendering update is delayed beyond 50 milliseconds"
+   ]
+  },
+  {
+   "source_id": "perf-src-36",
+   "title": "WebGPU developer features - Chrome for Developers",
+   "canonical_url": "https://developer.chrome.com/docs/web-platform/webgpu/developer-features",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:43Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/chrome_webgpu_devfeatures.txt",
+   "sha256": "6725053b52117e92e9d732348a7bf3d51b9dc707251dbef8f524dc5724f34f88",
+   "verbatim_excerpts": [
+    "Due to timing attack concerns, timestamp queries are quantized with a resolution of 100 microseconds, which provides a good compromise between precision and security. This quantization is automatically disabled when the \"WebGPU Developer Features\" flag is enabled."
+   ]
+  },
+  {
+   "source_id": "perf-src-37",
+   "title": "PostgreSQL documentation (current): 11.3 Multicolumn Indexes",
+   "canonical_url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:53Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/pg_multicol.txt",
+   "sha256": "f1300a3a600d20bf3c7948e05ea49027db3e0a96c2f27fabeb77bb9a197bd546",
+   "verbatim_excerpts": [
+    "Indexes can have up to 32 columns, including INCLUDE columns."
+   ]
+  },
+  {
+   "source_id": "perf-src-38",
+   "title": "PostgreSQL documentation (current): 11.9 Index-Only Scans and Covering Indexes",
+   "canonical_url": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:20:56Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/pg_ios.txt",
+   "sha256": "7ebd5985646eed170aaba77177f260484cfed7b7bb5342f82115b147cd15aabe",
+   "verbatim_excerpts": [
+    "since the visibility map is four orders of magnitude smaller than the heap it describes"
+   ]
+  },
+  {
+   "source_id": "perf-src-39",
+   "title": "PostgreSQL documentation (current): CREATE INDEX",
+   "canonical_url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:28:28Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/pg_createindex.txt",
+   "sha256": "799087e4f6990b7c5f72a7f8414291b279573de2bcdf9e76fdacf96605b5a840",
+   "verbatim_excerpts": [
+    "Defines the number of table blocks that make up one block range for each entry of a BRIN index (see Section 65.5.1 for more details). The default is 128."
+   ]
+  },
+  {
+   "source_id": "perf-src-40",
+   "title": "PostgreSQL documentation (current): Client Connection Defaults",
+   "canonical_url": "https://www.postgresql.org/docs/current/runtime-config-client.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:00Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/pg_client.txt",
+   "sha256": "62dbbae731b03afa73c6fdc7d331740943208987595d0ac648e057502ca6c971",
+   "verbatim_excerpts": [
+    "The default is four megabytes (4MB)."
+   ]
+  },
+  {
+   "source_id": "perf-src-41",
+   "title": "PostgreSQL documentation (current): Vacuuming / Automatic Vacuuming parameters",
+   "canonical_url": "https://www.postgresql.org/docs/current/runtime-config-vacuum.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:03Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/pg_autovac.txt",
+   "sha256": "781b49a89aba3e12cbad2f6edc5d2e9830f43a097c810ae0c076d4d8c6d838d3",
+   "verbatim_excerpts": [
+    "The default is 0.2 (20% of table size).",
+    "Note that the value is distributed proportionally among the running autovacuum workers, if there is more than one, so that the sum of the limits for each worker does not exceed the value of this",
+    "that may be running at any one time. The default is 3.",
+    "which is why the default is a relatively low 200 million transactions."
+   ]
+  },
+  {
+   "source_id": "perf-src-42",
+   "title": "PostgreSQL documentation (current): Write Ahead Log",
+   "canonical_url": "https://www.postgresql.org/docs/current/runtime-config-wal.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:06Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/pg_wal.txt",
+   "sha256": "86565cb6d73579fbdc7acbacbe1f96d86e34a9e6753db8fb0ea6d2b117dff4ef",
+   "verbatim_excerpts": [
+    "If this value is specified without units, it is taken as megabytes. The default is 1 GB.",
+    "The default is 0.9, which spreads the checkpoint across almost all of the available interval"
+   ]
+  },
+  {
+   "source_id": "perf-src-43",
+   "title": "DuckDB 2.0 documentation: Parquet Tips",
+   "canonical_url": "https://duckdb.org/docs/2.0/data/parquet/tips",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:28:22Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/duckdb_parquet_tips.txt",
+   "sha256": "7faa37a285ec4bcb49a2b17003f26184818e3220a59e0ddde9b080b836d3afbe",
+   "verbatim_excerpts": [
+    "with a minimum value equal to DuckDB's vector size, 2,048, and a default of 122,880."
+   ]
+  },
+  {
+   "source_id": "perf-src-44",
+   "title": "DuckDB 2.0 documentation: Internals - Vector",
+   "canonical_url": "https://duckdb.org/docs/2.0/internals/vector",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:28:25Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/duckdb_vector.txt",
+   "sha256": "5bc38a05682c34f8fe8d4d07ea23206e2670781584bbd4fc81701b03dac9d3f8",
+   "verbatim_excerpts": [
+    "The default STANDARD_VECTOR_SIZE is 2048 tuples."
+   ]
+  },
+  {
+   "source_id": "perf-src-45",
+   "title": "HikariCP wiki: About Pool Sizing",
+   "canonical_url": "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing",
+   "doi": null,
+   "authority_tier": 3,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:21Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/hikari_pool.txt",
+   "sha256": "7d1c0cb9db33ec2e41bfabcb995816a1323fdfc5de9b9bb0a677bb15b2b920a2",
+   "verbatim_excerpts": [
+    "connections = ((core_count * 2) + effective_spindle_count)"
+   ]
+  },
+  {
+   "source_id": "perf-src-46",
+   "title": "NVIDIA Ada GPU Architecture whitepaper",
+   "canonical_url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:23Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/nv_ada_wp.txt",
+   "sha256": "01cd22a311020c17261e0ea8e3be0c00e0b59d55e36631d633ba228d50f42c1d",
+   "verbatim_excerpts": [
+    "96 MB of L2 cache (16x more than Ampere)"
+   ]
+  },
+  {
+   "source_id": "perf-src-47",
+   "title": "Triton source: third_party/nvidia/backend/driver.py (main)",
+   "canonical_url": "https://raw.githubusercontent.com/triton-lang/triton/main/third_party/nvidia/backend/driver.py",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:28:33Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/triton_nvidia_driver.txt",
+   "sha256": "9e4ebc19d5232b8027c35676e387d49ff908fd8c1af943381ddeac6c8182d36c",
+   "verbatim_excerpts": [
+    "cache_size = 256 * 1024 * 1024"
+   ]
+  },
+  {
+   "source_id": "perf-src-48",
+   "title": "How we built our multi-agent research system (Anthropic Engineering)",
+   "canonical_url": "https://www.anthropic.com/research/multi-agent-research-system",
+   "doi": null,
+   "authority_tier": 2,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:31Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/anthropic_multiagent.txt",
+   "sha256": "51b000e4d403d2143f3cc5408aa6716c7c4459fee40d4f7ef700f8886a774317",
+   "verbatim_excerpts": [
+    "In our data, agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats."
+   ]
+  },
+  {
+   "source_id": "perf-src-49",
+   "title": "Prompt caching - Claude API documentation",
+   "canonical_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:21:41Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/anthropic_prompt_caching.txt",
+   "sha256": "3264af97af96f3202d213e6958ec772690b4982c570c73d1446d835f83dce7b2",
+   "verbatim_excerpts": [
+    "By default, the cache has a 5-minute lifetime."
+   ]
+  },
+  {
+   "source_id": "perf-src-50",
+   "title": "EBU R 128 Loudness normalisation and permitted maximum level of audio signals (V5)",
+   "canonical_url": "https://tech.ebu.ch/docs/r/r128.pdf",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "page as served on 2026-12-11",
+   "published_date": "2023-11",
+   "retrieved_utc": "2026-12-11T09:21:33Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/ebu_r128.txt",
+   "sha256": "c9eaa59dbfc0f54b610b0e58f215daf84bc924c1eb5266f540abb63e712fdc38",
+   "verbatim_excerpts": [
+    "the Programme Loudness Level shall be normalised to a Target Level of −23.0 LUFS.",
+    "the True Peak Level of a programme shall not exceed −1 dBTP"
+   ]
+  },
+  {
+   "source_id": "perf-src-51",
+   "title": "AddressSanitizer: A Fast Address Sanity Checker (USENIX ATC 2012)",
+   "canonical_url": "https://www.usenix.org/system/files/conference/atc12/atc12-final39.pdf",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "paper, 2012",
+   "published_date": "2012-06",
+   "retrieved_utc": "2026-12-11T09:20:29Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/asan_atc12_raw.txt",
+   "sha256": "41025c9143309dcc7b7278001bbd9904355b88b3b95024136b988269b7492781",
+   "verbatim_excerpts": [
+    "Its average slowdown is just 73% yet it accurately detects bugs at the point of occurrence.",
+    "at the relatively low cost of 73% slowdown and 3.4x increased memory usage"
+   ],
+   "note": "PDF converted with pdftotext without -layout (the -layout copy interleaves columns)"
+  },
+  {
+   "source_id": "perf-src-52",
+   "title": "The Tail at Scale (Dean, Barroso; CACM 56(2), 2013)",
+   "canonical_url": "https://www.barroso.org/publications/TheTailAtScale.pdf",
+   "doi": "10.1145/2408776.2408794",
+   "authority_tier": 1,
+   "data_period": "paper, 2013",
+   "published_date": "2013-02",
+   "retrieved_utc": "2026-12-11T09:21:15Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/tail_at_scale_raw.txt",
+   "sha256": "f72dab3edb7436066726387402f82a0e617ec34fb469ad1da12c0c3bb78a6713",
+   "verbatim_excerpts": [
+    "If a user request must collect responses from 100 such servers in parallel, then 63% of user requests will take more than one second",
+    "sending a hedging request after a 10ms delay reduces the 99.9th-percentile latency for retrieving all 1,000 values from 1,800ms to 74ms while sending just 2% more requests."
+   ],
+   "note": "PDF converted with pdftotext without -layout (the -layout copy interleaves columns)"
+  },
+  {
+   "source_id": "perf-src-53",
+   "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models (OSDI 2022)",
+   "canonical_url": "https://www.usenix.org/system/files/osdi22-yu.pdf",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "paper, 2022",
+   "published_date": "2022-07",
+   "retrieved_utc": "2026-12-11T09:21:37Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/perf/orca_osdi22_raw.txt",
+   "sha256": "9bfd85f791e04e226e6834bcd45b2302a3c4e10b57f57aa869385524a7da0fee",
+   "verbatim_excerpts": [
+    "36.9× throughput improvement at the same level of latency."
+   ],
+   "note": "PDF converted with pdftotext without -layout (the -layout copy interleaves columns)"
+  },
+  {
+   "source_id": "perf-src-54",
+   "source_type": "local_probe",
+   "title": "Probe: checks per grader in perf-debug-bench/grade_suite.py",
+   "local_path": "probes/perf_bench_check_count.txt",
+   "sha256": "8f2eb206cf2fbf0899dd30f2e53124f2abec2b0b24760beef79587fd3ba86c79",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "graders: 6; total checks: 28"
+   ]
+  },
+  {
+   "source_id": "perf-src-55",
+   "source_type": "local_probe",
+   "title": "Probe: numbered guardrails in SKILL.md",
+   "local_path": "probes/perf_guardrail_count.txt",
+   "sha256": "c6c3cc861ffc4af9f914a04c601de5440ee87ec54adad120a1b23d1680d0ef34",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "numbered guardrails under '## 11 Hard Anti-Pattern Guardrails': 11"
+   ]
+  },
+  {
+   "source_id": "perf-src-56",
+   "source_type": "local_probe",
+   "title": "Probe: protocol stages in SKILL.md",
+   "local_path": "probes/perf_stage_count.txt",
+   "sha256": "aa6393856569287712de389f96a71e7f9e91078f0462b6d48dcc21d3207522c3",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "stages: 5"
+   ]
+  },
+  {
+   "source_id": "perf-src-57",
+   "source_type": "local_probe",
+   "title": "Probe: domain reference packs",
+   "local_path": "probes/perf_domain_pack_count.txt",
+   "sha256": "e251f118dfb238230d21ee6b5afd4938542ceab41e5e4ec542dfc3b03e296d9e",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "domain packs: 6"
+   ]
+  },
+  {
+   "source_id": "perf-src-58",
+   "source_type": "local_probe",
+   "title": "Probe: distinct arXiv IDs in literature_frontiers_2026.md",
+   "local_path": "probes/perf_lit_arxiv_ids.txt",
+   "sha256": "d41500d209f653ba066dbcd37bcc727229732fc8d0e3738638d3c458d7919c6d",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "distinct arXiv IDs: 15"
+   ]
+  },
+  {
+   "source_id": "perf-src-59",
+   "source_type": "local_probe",
+   "title": "Probe: threshold literals in grade_suite.py",
+   "local_path": "probes/perf_bench_thresholds.txt",
+   "sha256": "2bb2f0ffe2f8aa4814ede7f5fe9da41bea390df9f73516b12832a9e3f18a7d23",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "grade_suite.py line 179: ms_v <= 500.0",
+    "grade_suite.py line 181: ms_l <= 55.0",
+    "grade_suite.py line 282: firstRenderRecalcs <= 4",
+    "grade_suite.py line 282: activeBeforeDispose <= 5",
+    "grade_suite.py line 316: sql_ms <= 120.0",
+    "grade_suite.py line 317: p99 <= 150.0",
+    "grade_suite.py line 317: extra <= 5.0",
+    "grade_suite.py line 360: ms_m <= 60.0",
+    "grade_suite.py line 253: makeRows(50)",
+    "grade_suite.py line 255: for (let r = 0; r < 10; r++)"
+   ]
+  },
+  {
+   "source_id": "perf-src-60",
+   "source_type": "local_probe",
+   "title": "Probe: CI matrix in .github/workflows/ci.yml",
+   "local_path": "probes/perf_ci_matrix.txt",
+   "sha256": "6c7a63bf0ba641be2307362229b24f8f90ca7c11716246e472caaa4fcf5e2572",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "os: [ubuntu-latest, windows-latest, macos-latest]",
+    "python-version: [\"3.10\", \"3.12\"]"
+   ]
+  },
+  {
+   "source_id": "perf-src-61",
+   "source_type": "local_probe",
+   "title": "Probe: search of the repo for files holding the README's reported results",
+   "local_path": "probes/perf_result_artifacts.txt",
+   "sha256": "8513eedef3bd5979084a55a08a83979af6d723d191c3c27b6610ce6e222698b8",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "README.md: contains '24/24'",
+    "results_*.json files: 0"
+   ]
+  },
+  {
+   "source_id": "perf-src-62",
+   "source_type": "local_probe",
+   "title": "Probe: python -B grade_suite.py --all on a clean HEAD copy",
+   "local_path": "probes/perf_grade_baseline.txt",
+   "sha256": "521ef6bb2f9881978c45cb88fb9c2c83e0abef4410f6ee1a81c7278ddcc60191",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "=== perf-debug-bench RLVR Scoreboard: Tasks 0/6 | Checks 3/28 ===",
+    "[FAIL] t3_systems_cpu (2/4) metrics={'topk_search_ms': 4248.58, 'aggregate_errors_ms': 281.27}",
+    "'sql_ms': 1102.77, 'fanout_p99_ms': 845.8, 'fanout_extra_load_pct': 0.0",
+    "'layout_recalcs_50rows': 100, 'active_listeners_10x': 50"
+   ]
+  },
+  {
+   "source_id": "perf-src-63",
+   "source_type": "local_probe",
+   "title": "Probe: line counts of the bench fixtures",
+   "local_path": "probes/perf_fixture_line_counts.txt",
+   "sha256": "938a2e5ffb31677615845c9bddcc46b380cbac22395ac5faa751011a1c20d026",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "t1_debug_race/repro_check.py: 83 lines",
+    "t6_video_audio_dsp/audio_dsp.cpp: 30 lines",
+    "t6_video_audio_dsp/media_pipeline.py: 91 lines"
+   ]
+  },
+  {
+   "source_id": "perf-src-64",
+   "source_type": "local_probe",
+   "title": "Probe: candidate order in resolve_skill_scripts()",
+   "local_path": "probes/perf_probe_discovery_order.txt",
+   "sha256": "a2452e604ab7120638f60a535918d88fa24b4fc227cb3b377c66575d4e438114",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "candidate: env PERF_DEBUG_SKILL_DIR",
+    "candidate: ROOT / \"scripts\"",
+    "candidate: Path.home() / \".claude\" / \"skills\" / \"perf-debug-engineering\" / \"scripts\""
+   ]
+  },
+  {
+   "source_id": "perf-src-65",
+   "source_type": "local_probe",
+   "title": "Probe: arithmetic for derived numbers",
+   "local_path": "probes/perf_arithmetic.txt",
+   "sha256": "271b5b8af4417510a6542742b02bfb2d23e0fcaf3ea29a2777b2693aea044fe4",
+   "retrieved_utc": "2026-12-11T09:33:59Z",
+   "trace_completeness": "full",
+   "verbatim_excerpts": [
+    "repair attempts per dollar 1565.56 / 119.10 = 13.14",
+    "vLLM KV memory used 20.4%-38.2% -> wasted 61.8%-79.6%",
+    "multi-agent vs single agent tokens from blog ratios: 15 / 4 = 3.75",
+    "fan-out: 1 - (1 - 0.01)^100 = 0.6340",
+    "BRIN pages_per_range 128 x 8 KiB = 1024 KiB = 1 MiB",
+    "DuckDB 60 x 2,048 = 122880",
+    "RTX 4090 L2 73728 KB = 72 MB(binary); full AD102 98304 KB = 96 MB(binary)",
+    "git bisect: ceil(log2(1024)) = 10",
+    "KTX2 2048x2048 RGBA8 32 bpp with full mip chain (x4/3): 21.33 MiB; saving vs RGBA8 = 0.0000",
+    "KTX2 2048x2048 UASTC->BC7/ASTC4x4 8 bpp with full mip chain (x4/3): 5.33 MiB; saving vs RGBA8 = 0.7500",
+    "KTX2 2048x2048 ETC1S->BC1/ETC1 4 bpp with full mip chain (x4/3): 2.67 MiB; saving vs RGBA8 = 0.8750",
+    "R16F single channel (2 B/vertex) vs vec3 position + vec3 normal float32 (24 B/vertex): saving = 0.9167",
+    "R16F single channel (2 B/vertex) vs vec4 position + vec4 normal float32 (32 B/vertex): saving = 0.9375",
+    "embeddings 200,000 x 768 float32: 614.4 MB = 585.9 MiB",
+    "audio 256 samples / 48,000 Hz = 5.333 ms"
+   ]
+  }
+ ]
+}

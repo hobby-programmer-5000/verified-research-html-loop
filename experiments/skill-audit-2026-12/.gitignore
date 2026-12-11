@@ -1,0 +1,14 @@
+# Third-party pages and papers the ledger quotes: not redistributed
+**/sources/
+__pycache__/
+# The repository root ignores *.log; the gate logs here are evidence
+!*.log
+# Lean copy of the repository made for the mutation sweep
+**/vrh_lean_root/
+.loop-engineering*/
+# Only the summaries are published (spec, brief, ledgers, verification reports, reviews, triage).
+# Probes, repro copies, diffs, logs and the reviewer's browser profile stay local.
+loop/01-research/probes/
+loop/02-build/cleanroom_run1/*/
+loop/opencode_loop_SKILL.backup.md
+RESUME.md

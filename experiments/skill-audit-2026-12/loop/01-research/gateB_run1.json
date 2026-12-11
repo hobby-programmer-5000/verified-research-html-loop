@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "reports": [
+    {
+      "file": "brief.md",
+      "format": "md",
+      "status": "PASS",
+      "exit_code": 0,
+      "tables_checked": 1,
+      "skipped_tools": [],
+      "slop_metrics": {
+        "en_words": 122,
+        "cjk_chars": 0,
+        "en_slop_per_1k_words": 0.0,
+        "cjk_slop_per_1k_chars": 0.0,
+        "em_dash_per_1k_en_words": 0.0,
+        "unanchored_weasel_sentences": 0,
+        "pattern_hits": {}
+      },
+      "error_count": 0,
+      "warning_count": 0,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "spec.md",
+      "format": "md",
+      "status": "PASS",
+      "exit_code": 0,
+      "tables_checked": 3,
+      "skipped_tools": [],
+      "slop_metrics": {
+        "en_words": 6499,
+        "cjk_chars": 6,
+        "en_slop_per_1k_words": 0.0,
+        "cjk_slop_per_1k_chars": 0.0,
+        "em_dash_per_1k_en_words": 1.38,
+        "unanchored_weasel_sentences": 0,
+        "pattern_hits": {}
+      },
+      "error_count": 0,
+      "warning_count": 0,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

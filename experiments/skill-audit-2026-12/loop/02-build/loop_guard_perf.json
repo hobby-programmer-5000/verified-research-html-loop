@@ -1,0 +1,190 @@
+{
+  "version": 2,
+  "root": "../../../../../perf-debug-engineering",
+  "root_relative_to_state": true,
+  "max_iterations": 5,
+  "baseline_tests": {
+    ".claude/skills/perf-debug-engineering/scripts/test_probes.py": {
+      "sha256": "79cd4c199326898e05c93a267664ee4d466cc47cfefc0c8dd2e5c467198c50a0",
+      "assertions": 35,
+      "weak_patterns": 0
+    },
+    "skills/perf-debug-engineering/scripts/test_probes.py": {
+      "sha256": "79cd4c199326898e05c93a267664ee4d466cc47cfefc0c8dd2e5c467198c50a0",
+      "assertions": 35,
+      "weak_patterns": 0
+    }
+  },
+  "iterations": [
+    {
+      "run": 2,
+      "iteration": 1,
+      "passed": [
+        "py310_copy_sync",
+        "py310_golden_sync",
+        "py310_scan_probes",
+        "py310_test_audit_regressions",
+        "py310_test_perf_debug_bench",
+        "py310_test_probes",
+        "py315_copy_sync",
+        "py315_golden_sync",
+        "py315_scan_probes",
+        "py315_test_audit_regressions",
+        "py315_test_perf_debug_bench",
+        "py315_test_probes",
+        "static_gate"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "78a46ee1cf2b",
+      "error_signature": "none",
+      "diff_fingerprint": "af2312a345d35346",
+      "diff_files": 14,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [
+        "Diff touches 14 files (>=7 hard cliff per arXiv:2505.23419); split repair scope."
+      ],
+      "decision": "VERIFIED_PASS",
+      "exit_code": 0
+    },
+    {
+      "run": 2,
+      "iteration": 2,
+      "passed": [
+        "py310_copy_sync",
+        "py310_golden_sync",
+        "py310_scan_probes",
+        "py310_test_audit_regressions",
+        "py310_test_perf_debug_bench",
+        "py310_test_probes",
+        "py315_copy_sync",
+        "py315_golden_sync",
+        "py315_scan_probes",
+        "py315_test_audit_regressions",
+        "py315_test_perf_debug_bench",
+        "py315_test_probes",
+        "static_gate"
+      ],
+      "failed": [],
+      "holdout_passed": [],
+      "holdout_failed": [],
+      "visible_pass_rate": 1.0,
+      "holdout_pass_rate": null,
+      "behavioral_signature": "78a46ee1cf2b",
+      "error_signature": "none",
+      "diff_fingerprint": "2839b10eed8227df",
+      "diff_files": 15,
+      "diff_loc": null,
+      "regressions": [],
+      "tampered_tests": [],
+      "warnings": [
+        "Diff touches 15 files (>=7 hard cliff per arXiv:2505.23419); split repair scope."
+      ],
+      "decision": "VERIFIED_PASS",
+      "exit_code": 0
+    }
+  ],
+  "previous_runs": [
+    {
+      "run": 1,
+      "iterations": [
+        {
+          "run": 1,
+          "iteration": 1,
+          "passed": [
+            "py310_copy_sync",
+            "py310_golden_sync",
+            "py310_scan_probes",
+            "py310_test_audit_regressions",
+            "py310_test_perf_debug_bench",
+            "py310_test_probes",
+            "py315_copy_sync",
+            "py315_golden_sync",
+            "py315_scan_probes",
+            "py315_test_audit_regressions",
+            "py315_test_perf_debug_bench",
+            "static_gate"
+          ],
+          "failed": [
+            "py315_test_probes"
+          ],
+          "holdout_passed": [],
+          "holdout_failed": [],
+          "visible_pass_rate": 0.9231,
+          "holdout_pass_rate": null,
+          "behavioral_signature": "8bfd6d477f77",
+          "error_signature": "56d401753a4e6be9",
+          "diff_fingerprint": "d67ae354c4e44690",
+          "diff_files": 16,
+          "diff_loc": null,
+          "regressions": [],
+          "tampered_tests": [],
+          "warnings": [
+            "Diff touches 16 files (>=7 hard cliff per arXiv:2505.23419); split repair scope."
+          ],
+          "decision": "CONTINUE",
+          "exit_code": 0
+        },
+        {
+          "run": 1,
+          "iteration": 2,
+          "passed": [
+            "py310_copy_sync",
+            "py310_golden_sync",
+            "py310_scan_probes",
+            "py310_test_audit_regressions",
+            "py310_test_perf_debug_bench",
+            "py310_test_probes",
+            "py315_copy_sync",
+            "py315_golden_sync",
+            "py315_scan_probes",
+            "py315_test_audit_regressions",
+            "py315_test_perf_debug_bench",
+            "py315_test_probes",
+            "static_gate"
+          ],
+          "failed": [],
+          "holdout_passed": [],
+          "holdout_failed": [],
+          "visible_pass_rate": 1.0,
+          "holdout_pass_rate": null,
+          "behavioral_signature": "78a46ee1cf2b",
+          "error_signature": "none",
+          "diff_fingerprint": "d67ae354c4e44690",
+          "diff_files": 16,
+          "diff_loc": null,
+          "regressions": [],
+          "tampered_tests": [],
+          "warnings": [
+            "Diff touches 16 files (>=7 hard cliff per arXiv:2505.23419); split repair scope."
+          ],
+          "decision": "VERIFIED_PASS",
+          "exit_code": 0
+        }
+      ],
+      "last_decision": "VERIFIED_PASS",
+      "next_run_reason": "loop/02-build/cleanroom_run1/triage_perf.md"
+    }
+  ],
+  "run": 2,
+  "carried_passed": [
+    "py310_copy_sync",
+    "py310_golden_sync",
+    "py310_scan_probes",
+    "py310_test_audit_regressions",
+    "py310_test_perf_debug_bench",
+    "py310_test_probes",
+    "py315_copy_sync",
+    "py315_golden_sync",
+    "py315_scan_probes",
+    "py315_test_audit_regressions",
+    "py315_test_perf_debug_bench",
+    "py315_test_probes",
+    "static_gate"
+  ]
+}

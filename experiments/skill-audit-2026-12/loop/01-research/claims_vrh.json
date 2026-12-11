@@ -1,0 +1,672 @@
+[
+ {
+  "claim_id": "P-1",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 11,
+  "text": "Atomic decomposition boosts recall",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2406.19415",
+   "arXiv:2402.18045",
+   "arXiv:2307.16883",
+   "arXiv:2404.15588"
+  ]
+ },
+ {
+  "claim_id": "P-2",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 11,
+  "text": "doubles extraction/grounding errors in low-resource languages",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2406.19415",
+   "arXiv:2402.18045",
+   "arXiv:2307.16883",
+   "arXiv:2404.15588"
+  ]
+ },
+ {
+  "claim_id": "P-3",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 11,
+  "text": "ignores fact importance",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2406.19415",
+   "arXiv:2402.18045",
+   "arXiv:2307.16883",
+   "arXiv:2404.15588"
+  ]
+ },
+ {
+  "claim_id": "P-4",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 11,
+  "text": "annotating attributability takes 3–5x longer than informativeness (HAGRID)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2406.19415",
+   "arXiv:2402.18045",
+   "arXiv:2307.16883",
+   "arXiv:2404.15588"
+  ]
+ },
+ {
+  "claim_id": "P-5",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 11,
+  "text": "sentence-level labels miss multi-fact nuance",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2406.19415",
+   "arXiv:2402.18045",
+   "arXiv:2307.16883",
+   "arXiv:2404.15588"
+  ]
+ },
+ {
+  "claim_id": "P-6",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 12,
+  "text": "P-Cite yields higher coverage (75% vs 37% on ALCE)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2509.21557",
+   "arXiv:2510.25766",
+   "arXiv:2508.00838"
+  ]
+ },
+ {
+  "claim_id": "P-7",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 12,
+  "text": "higher average answer correctness (78% vs 69%)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2509.21557",
+   "arXiv:2510.25766",
+   "arXiv:2508.00838"
+  ]
+ },
+ {
+  "claim_id": "P-8",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 12,
+  "text": "G-Cite struggles under weak retrieval",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2509.21557",
+   "arXiv:2510.25766",
+   "arXiv:2508.00838"
+  ]
+ },
+ {
+  "claim_id": "P-9",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 12,
+  "text": "retrieval quality dominates both (+50pp on FEVER from 27% -> 77%",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2509.21557",
+   "arXiv:2510.25766",
+   "arXiv:2508.00838"
+  ]
+ },
+ {
+  "claim_id": "P-10",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 12,
+  "text": "+47pp coverage on LongBench-Cite from 11% -> 58%",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2509.21557",
+   "arXiv:2510.25766",
+   "arXiv:2508.00838"
+  ]
+ },
+ {
+  "claim_id": "P-11",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 13,
+  "text": "Standalone NLI collapses on multi-sentence NEI (0.3157 Macro-F1)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2611.03093",
+   "arXiv:2507.19090",
+   "arXiv:2508.02584"
+  ]
+ },
+ {
+  "claim_id": "P-12",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 13,
+  "text": "zero-shot debate moderators suffer order sensitivity and conformity bias (defaulting to neutral `Not Enough Evidence` verdicts",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2611.03093",
+   "arXiv:2507.19090",
+   "arXiv:2508.02584"
+  ]
+ },
+ {
+  "claim_id": "P-13",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 13,
+  "text": "dropping error-correction training lowers Llama-3.1-8B accuracy `83.4% -> 76.4%` golden / `72.8% -> 63.0%` retrieved",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2611.03093",
+   "arXiv:2507.19090",
+   "arXiv:2508.02584"
+  ]
+ },
+ {
+  "claim_id": "P-14",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 13,
+  "text": "naive NLI+LLM consensus fusion drops Macro-F1 by `4.0–5.4` points",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2611.03093",
+   "arXiv:2507.19090",
+   "arXiv:2508.02584"
+  ]
+ },
+ {
+  "claim_id": "P-15",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 13,
+  "text": "LLM is right `76–78%` vs NLI `12–14%` on disagreements",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2611.03093",
+   "arXiv:2507.19090",
+   "arXiv:2508.02584"
+  ]
+ },
+ {
+  "claim_id": "P-16",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 14,
+  "text": "Semantic entropy filtering boosts accuracy (`84.4% -> 86.0%` at 5% rejection)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2404.10960",
+   "arXiv:2405.02228",
+   "arXiv:2610.16318",
+   "arXiv:2608.10008"
+  ]
+ },
+ {
+  "claim_id": "P-17",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 14,
+  "text": "human audits show `45.8%` of abstentions are unnecessary",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2404.10960",
+   "arXiv:2405.02228",
+   "arXiv:2610.16318",
+   "arXiv:2608.10008"
+  ]
+ },
+ {
+  "claim_id": "P-18",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 14,
+  "text": "RAG often drives abstention to `0%` while keeping high hallucination (`65.4%`)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2404.10960",
+   "arXiv:2405.02228",
+   "arXiv:2610.16318",
+   "arXiv:2608.10008"
+  ]
+ },
+ {
+  "claim_id": "P-19",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 14,
+  "text": "Never evaluate abstention with a single accuracy or hallucination metric; report (coverage, risk) and calibration (AUROC/ECE/Brier)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2404.10960",
+   "arXiv:2405.02228",
+   "arXiv:2610.16318",
+   "arXiv:2608.10008"
+  ]
+ },
+ {
+  "claim_id": "P-20",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 15,
+  "text": "Judge performance flips by domain (e.g., `33–50%` on spoken text)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2510.13898",
+   "arXiv:2608.10008",
+   "arXiv:2502.10881"
+  ]
+ },
+ {
+  "claim_id": "P-21",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 15,
+  "text": "suffers self-family bias",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2510.13898",
+   "arXiv:2608.10008",
+   "arXiv:2502.10881"
+  ]
+ },
+ {
+  "claim_id": "P-22",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 15,
+  "text": "string-matcher/tool variance (`0.95` spread) can dwarf F1 differences (`0.25`)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2510.13898",
+   "arXiv:2608.10008",
+   "arXiv:2502.10881"
+  ]
+ },
+ {
+  "claim_id": "P-23",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 22,
+  "text": "Record `trace_completeness: full | vendor_filtered | unknown` (arXiv:2508.00838)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2508.00838"
+  ]
+ },
+ {
+  "claim_id": "P-24",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 23,
+  "text": "Require body-text verbatim_excerpts (downgrade metadata-only citations to PARTIALLY_SUPPORTED, arXiv:2405.02228)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2405.02228"
+  ]
+ },
+ {
+  "claim_id": "P-25",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 24,
+  "text": "Flag `evidence_postdates_claim` / `stale_evidence` against `claim_date` (arXiv:2602.18693) and record source-level dispersion",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2602.18693"
+  ]
+ },
+ {
+  "claim_id": "P-26",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 26,
+  "text": "Always state numerator, denominator, and exclusion rules (arXiv:2510.01932)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2510.01932"
+  ]
+ },
+ {
+  "claim_id": "P-27",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 27,
+  "text": "Normalize units and explicitly verify inequality direction (arXiv:2610.00689)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2610.00689"
+  ]
+ },
+ {
+  "claim_id": "P-28",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 28,
+  "text": "Tag translated low-resource evidence ... rather than promoting to ENTAILED without native checks (arXiv:2406.19415)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2406.19415"
+  ]
+ },
+ {
+  "claim_id": "P-29",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 29,
+  "text": "Pair confidence claims with (coverage, risk) or AUROC/ECE/Brier (arXiv:2610.16318, arXiv:2512.03107)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2610.16318",
+   "arXiv:2512.03107"
+  ]
+ },
+ {
+  "claim_id": "P-30",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 31,
+  "text": "Keep PARTIALLY_SUPPORTED as a first-class label (arXiv:2404.15588)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2404.15588"
+  ]
+ },
+ {
+  "claim_id": "P-31",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 32,
+  "text": "Audit decomposition (merge/split/grounding) before stripping UNSUPPORTED atomic facts (arXiv:2406.19415, arXiv:2407.12425)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2406.19415",
+   "arXiv:2407.12425"
+  ]
+ },
+ {
+  "claim_id": "P-32",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 33,
+  "text": "Verify evidence-side numerical/inequality entailment rather than surface lexical overlap (arXiv:2610.00689)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2610.00689"
+  ]
+ },
+ {
+  "claim_id": "P-33",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 34,
+  "text": "Escalate NLI–LLM disagreements instead of defaulting to NEI (arXiv:2611.03093)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2611.03093"
+  ]
+ },
+ {
+  "claim_id": "P-34",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 34,
+  "text": "flag judge_family_overlap: true when evaluator and generator share a model family (arXiv:2510.13898)",
+  "kind": "paper",
+  "cited": [
+   "arXiv:2510.13898"
+  ]
+ },
+ {
+  "claim_id": "S-1",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 21,
+  "text": "Normative Formula (W3C WCAG 2.2 / IEC 61966-2-1): Linearize sRGB using threshold 0.04045 (not legacy 0.03928)",
+  "kind": "standard",
+  "cited": [
+   "W3C WCAG 2.2",
+   "IEC 61966-2-1"
+  ]
+ },
+ {
+  "claim_id": "S-2",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 21,
+  "text": "compute L = 0.2126*R + 0.7152*G + 0.0722*B, and contrast ratio (L1 + 0.05) / (L2 + 0.05)",
+  "kind": "standard",
+  "cited": [
+   "W3C WCAG 2.2"
+  ]
+ },
+ {
+  "claim_id": "S-3",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 23,
+  "text": "Level AAA: Normal text >= 7.0:1; Large text >= 4.5:1",
+  "kind": "standard",
+  "cited": [
+   "W3C WCAG 2.2 SC 1.4.6"
+  ]
+ },
+ {
+  "claim_id": "S-4",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 23,
+  "text": "Large text (>= 24px normal or >= 18.66px bold)",
+  "kind": "standard",
+  "cited": [
+   "W3C WCAG 2.2"
+  ]
+ },
+ {
+  "claim_id": "S-5",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 24,
+  "text": "Level AA: Normal text >= 4.5:1; Large text >= 3.0:1",
+  "kind": "standard",
+  "cited": [
+   "W3C WCAG 2.2 SC 1.4.3"
+  ]
+ },
+ {
+  "claim_id": "S-6",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 25,
+  "text": "SC 1.4.11 Non-Text / Graphical Objects: ... >= 3.0:1 against adjacent fill",
+  "kind": "standard",
+  "cited": [
+   "W3C WCAG 2.2 SC 1.4.11"
+  ]
+ },
+ {
+  "claim_id": "S-7",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 26,
+  "text": "parses #rgb/#rrggbb/#rrggbbaa, named colors, rgb()/rgba(), hsl()/hsla(), oklab(), and oklch() via W3C CSS4 matrices",
+  "kind": "standard",
+  "cited": [
+   "W3C CSS Color 4"
+  ]
+ },
+ {
+  "claim_id": "S-8",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 17,
+  "text": "Per W3C CSP Level 3 §3.3, omit report-uri, frame-ancestors, and sandbox from <meta> CSP because browsers ignore them inside <meta>.",
+  "kind": "standard",
+  "cited": [
+   "W3C CSP3 §3.3"
+  ]
+ },
+ {
+  "claim_id": "S-9",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 13,
+  "text": "Recommended <meta> CSP (Place First Inside <head> After <meta charset>)",
+  "kind": "standard",
+  "cited": [
+   "W3C CSP3 §3.3"
+  ]
+ },
+ {
+  "claim_id": "S-10",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 36,
+  "text": "Unicode UAX #11 East Asian Width (W/F Hangul/Han/Kana ~0.98 * fs)",
+  "kind": "standard",
+  "cited": [
+   "Unicode UAX #11"
+  ]
+ },
+ {
+  "claim_id": "S-11",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 27,
+  "text": "wcag22+apca additionally enforces APCA |Lc| >= 75 (normal) / >= 60 (large)",
+  "kind": "standard",
+  "cited": [
+   "APCA"
+  ]
+ },
+ {
+  "claim_id": "S-12",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 32,
+  "text": "explicit numeric viewBox=\"minX minY width height\" (width > 0, height > 0); README: viewBox (min_x, min_y, w, h) with spaces or commas",
+  "kind": "standard",
+  "cited": [
+   "W3C SVG 2"
+  ]
+ },
+ {
+  "claim_id": "S-13",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 34,
+  "text": "3×3 affine CTM stack (translate, scale, rotate(a[,cx,cy]), skewX, skewY, matrix)",
+  "kind": "standard",
+  "cited": [
+   "W3C SVG 2 / CSS Transforms 1"
+  ]
+ },
+ {
+  "claim_id": "S-14",
+  "file": "README.md",
+  "line": 11,
+  "text": "RFC 6455 fragmented WebSocket CDP frames",
+  "kind": "standard",
+  "cited": [
+   "RFC 6455"
+  ]
+ },
+ {
+  "claim_id": "S-15",
+  "file": "references/fact-check-and-provenance.md",
+  "line": 21,
+  "text": "WCAG22 ledger example: \"published_date\": \"2023-10-05\"",
+  "kind": "standard",
+  "cited": [
+   "W3C WCAG 2.2"
+  ]
+ },
+ {
+  "claim_id": "S-16",
+  "file": "references/fact-check-and-provenance.md",
+  "line": 28,
+  "text": "WCAG22 example verbatim_excerpts: \"Contrast Ratio: (L1 + 0.05) / (L2 + 0.05)\"",
+  "kind": "standard",
+  "cited": [
+   "W3C WCAG 2.2"
+  ]
+ },
+ {
+  "claim_id": "S-17",
+  "file": "references/fact-check-and-provenance.md",
+  "line": 53,
+  "text": "Encode them per RFC 3986 (%3C, %3E)",
+  "kind": "standard",
+  "cited": [
+   "RFC 3986"
+  ]
+ },
+ {
+  "claim_id": "C-1",
+  "file": "README.md",
+  "line": 9,
+  "text": "Verbatim-verified synthesis of 60 cs.CL/cs.AI arXiv papers",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-2",
+  "file": "README.md",
+  "line": 9,
+  "text": "Verbatim-verified synthesis",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-3",
+  "file": "README.md",
+  "line": 10,
+  "text": "Gate A1–A5 Provenance ... Enforces trace_completeness, excerpt_scope=metadata_only, evidence_postdates_claim, evidence_language=translated, and --strict-provenance",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-4",
+  "file": "references/literature_frontiers_2026.md",
+  "line": 7,
+  "text": "Five Core Debates",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-5",
+  "file": "SKILL.md",
+  "line": 37,
+  "text": "Workflow (4 Stages)",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-6",
+  "file": "README.md",
+  "line": 43,
+  "text": "All core verification scripts require Python 3.10+ standard library only",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-7",
+  "file": "README.md",
+  "line": 77,
+  "text": "Repository Structure: tests/ test_research_gates.py # Unit & integration test suite for all bundled scripts",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-8",
+  "file": "README.md",
+  "line": 23,
+  "text": "enforces AAA (7.0:1 normal / 4.5:1 large) or AA (--level aa)",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-9",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 36,
+  "text": "proportional Latin ratios (0.34–0.80 * fs) ... W/F ~0.98 * fs",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-10",
+  "file": "references/html-svg-multiformat-gates.md",
+  "line": 37,
+  "text": "pairwise text-overlap warnings (> 4px overlap)",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-11",
+  "file": "SKILL.md",
+  "line": 59,
+  "text": "flags recency laundering (published_date - data_period >= 2y)",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-12",
+  "file": "references/math-and-anti-slop.md",
+  "line": 24,
+  "text": "em-dash oversaturation (> 10 per 1k words)",
+  "kind": "internal_count",
+  "cited": []
+ },
+ {
+  "claim_id": "C-13",
+  "file": "references/math-and-anti-slop.md",
+  "line": 10,
+  "text": "(within 0.5 * N * 10^-d rounding tolerance)",
+  "kind": "internal_count",
+  "cited": []
+ }
+]

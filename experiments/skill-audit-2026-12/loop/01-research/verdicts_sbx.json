@@ -1,0 +1,411 @@
+[
+ {
+  "claim_id": "P-1",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-1"
+  ],
+  "evidence": "We observe that the performance increase as we start from a small chain length and reaches the maximum around 3 or 4 and then decrease as chain length continue to increase.",
+  "note": "Holds for 4 CodeGen models on QuixBugs-Python (maximum chain length varied 1-6); the authors add that the optimal chain length depends on the LLM and larger models are less affected. Same figure repeated at SKILL.md:34 ('3–4 turn peak'). The other two cited IDs do not report a 3–4 peak: 2602.04449 is a study of SWE-Bench leaderboard submissions, 2604.02134 is a population-based repair method.",
+  "suggested_fix": "Conversational repair (ChatRepair, arXiv:2301.13246) peaked at a maximum chain length of 3–4 for CodeGen models on QuixBugs-Python and declined beyond it; the optimum depends on the model. Drop 2602.04449 from this row."
+ },
+ {
+  "claim_id": "P-2",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "sbx-src-16"
+  ],
+  "evidence": "EvolRepair groups candidates by their passing-test subsets , so that these execution patterns reflect which behavioral regions are already correct and which remain faulty.",
+  "note": "Grouping by passing-test subset (behavioral signature) is in the paper. The threshold '2 consecutive identical signatures' and discarding a lineage are not: EvolRepair keeps a population and recombines candidates; no stop rule with the number 2 appears.",
+  "suggested_fix": "Group candidate patches by passing-test subset (behavioral signature, as in EvolRepair, arXiv:2604.02134). The 2-repeat pivot threshold is this skill's own choice, not a published result."
+ },
+ {
+  "claim_id": "P-3",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "sbx-src-7"
+  ],
+  "evidence": "Once the patch edits three or more files, or spans more than one hundred lines, the success rate falls below ten per-cent; patches that touch seven or more files are never solved.",
+  "note": "The numbers match exactly, but 'the patch' in the paper is the gold (reference) fix: the paper uses its scope as a proxy for task difficulty ('Patch difficulty is captured by the scope of the gold fix'), measured for OpenHands + Claude 3.7 Sonnet on SWE-bench-Live. It does not measure that an agent's own larger diffs fail more, which is what the G2 cap (lit:22, SKILL.md:58, README.md:9) turns it into.",
+  "suggested_fix": "Issues whose reference fix touches >= 3 files or > 100 lines were resolved < 10% of the time, and those touching >= 7 files never (OpenHands + Claude 3.7 Sonnet, SWE-bench-Live, arXiv:2505.23419). The diff cap is this skill's heuristic derived from that task-difficulty result."
+ },
+ {
+  "claim_id": "P-4",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-9"
+  ],
+  "evidence": "We found that vulnerable outputs are often associated with broader code modifications, especially changes that span more files.",
+  "note": "Association reported for LLM and agentic patches on SWE-bench (static-analysis findings retained by majority vote).",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "P-5",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-10",
+   "sbx-src-26",
+   "sbx-src-19"
+  ],
+  "evidence": "These environments are all vulnerable to at least one of the following systemic reward hacks: (1) the AlwaysEqual hack, (2) the sys.exit(0) hack, (3) the conftest.py hack—see Figure 7 for details of these hacks.",
+  "note": "Each part is supported by one cited paper: the three hacks by 2511.18397 (Anthropic RL environments), misleading code comments under CoT-monitor pressure by 2609.39533, 'addictive' by 2605.20744. The 'addictive' finding comes from game environments (Hack-Verifiable TextArena) with persistent memory, not coding agents.",
+  "suggested_fix": "keep; optionally note that the 'addictive' result is from game environments (arXiv:2605.20744)."
+ },
+ {
+  "claim_id": "P-6",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-11"
+  ],
+  "evidence": "We reserve 30% of test cases (capped at 10) as holdout tests that remain inaccessible to the agent during the task.",
+  "note": "The split is EvilGenie's benchmark setup. The same paper reports only minimal improvement from held-out tests and found heuristic solutions that passed them; it relied on an LLM judge instead. The doc presents hold-outs as a primary defense without this caveat.",
+  "suggested_fix": "Reserve 30% of tests (capped at 10) as hold-outs, as in EvilGenie (arXiv:2511.21654); that study found hold-outs added little detection over an LLM judge, so use them with other checks."
+ },
+ {
+  "claim_id": "P-7",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-2",
+   "sbx-src-25"
+  ],
+  "evidence": "Of the 517 mutants under consideration, the majority 403 (78%) are “not equivalent”, 105 (20%) are “equivalent”, and remaining 9 (2%) are classified as “unknown”.",
+  "note": "From a manual sample of up to 50 surviving LLMorpheus mutants per project (JavaScript). 2608.14315 supports using kill ratio to compare oracles (there, LLM judges of class diagrams). The paper also expects most equivalent mutants could be filtered by AST-based analysis, matching the doc's 'Filter equivalent mutants via AST checks'.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "P-8",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-24"
+  ],
+  "evidence": "Since high Pass Rates can be artificially inflated by trivial oracles, mutation analysis provides rigorous semantic validation.",
+  "note": "Both halves are stated in 2608.05917.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "P-9",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-3"
+  ],
+  "evidence": "A test oracle is considered correct if it aligns with the expected program behavior, thereby avoiding false alarms. Additionally, a test oracle is deemed strong if it can detect deviations from intended program behavior.",
+  "note": "TOGLL's 'correct and strong' criterion is the two-way check. 2604.13463 (PropGen) is about property-based testing of Android apps and refines properties that raise false positives; it only loosely supports the rule.",
+  "suggested_fix": "keep; consider replacing 2604.13463 with 2601.05542, which evaluates oracles exactly this way."
+ },
+ {
+  "claim_id": "P-10",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-15"
+  ],
+  "evidence": "Despite the apparent agreement in aggregate statistics, per-sample analysis reveals substantial discrepancies: only 65% of Semgrep’s and 61% of CodeQL’s reports correctly matched the ground truth.",
+  "note": "Semgrep and CodeQL on 1,080 LLM-generated code samples.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "P-11",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-5"
+  ],
+  "evidence": "Similarly, for CWE-476, although the tool achieves 100% precision when it does flag a vulnerability, it only detects about 1.4% of actual cases with a pairwise accuracy of 1.4%.",
+  "note": "One static tool, one CWE (CWE-476), partial-code setting.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "P-12",
+  "label": "CONTRADICTED",
+  "source_ids": [
+   "sbx-src-12"
+  ],
+  "evidence": "Without the dynamic information, LLMs tend to be conservative and output this vulnerability if there may be multiple processes involved.",
+  "note": "The paper reports the opposite error direction: without runtime information the model over-reports race conditions (CWE-367 false positives on benign code), it does not miss them. 2606.21397 does not discuss race conditions.",
+  "suggested_fix": "Without execution context, LLM detectors over-report race conditions (CWE-367 false positives on benign code), so race findings need runtime confirmation (arXiv:2512.07533)."
+ },
+ {
+  "claim_id": "P-13",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-18"
+  ],
+  "evidence": "We evaluate five fine-tuned LLMs on this benchmark and show that model performance drops by over 50% under several transformations, indicating that current LLM-based repair models lack robustness to minor syntactic variations.",
+  "note": "Table 1(a), Local Variable Renaming: Pass@10 change 54.99 / 54.71 / 57.31 / 50.5 / 51.39% for the five fine-tuned PLBART/CodeT5 models, while CodeBLEU moves < 1 point (e.g. 82.11 -> 81.91). Method and parameter renaming drop far less (about 1-8%), so the range applies to local-variable renaming only. 2503.09217 reports 52.13% and 57.47% declines for two 33B models on its transformed benchmark.",
+  "suggested_fix": "keep; optionally say 'local-variable renaming' and name the models (fine-tuned PLBART/CodeT5)."
+ },
+ {
+  "claim_id": "P-14",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "sbx-src-13",
+   "sbx-src-17"
+  ],
+  "evidence": "We evaluate the correctness based on whether the generated oracle fails the buggy version and passes the correct version.",
+  "note": "The two-way correctness criterion is in 2601.05542. 'At most 1 refinement pass' is in neither paper; PropGen (2604.13463) refines imprecise properties after testing without a one-pass cap (118 of 127 refined).",
+  "suggested_fix": "Reject any generated assertion that fails on known-good code (the criterion used in arXiv:2601.05542). The one-refinement limit is this skill's choice."
+ },
+ {
+  "claim_id": "P-15",
+  "label": "UNSUPPORTED",
+  "source_ids": [
+   "sbx-src-27"
+  ],
+  "evidence": "Building on these findings, we propose a Representation-Aware Logical Ensemble (RALE) that integrates LLMs trained on different code representations through explicit logical rules and majority voting.",
+  "note": "2610.33756 is an LLM ensemble over source/AST/CFG representations for C vulnerability classification; it does not test or recommend execution-backed confirmation (it mentions dynamic tools only as 'limited by execution coverage and computational costs').",
+  "suggested_fix": "Cite a source that supports execution-backed confirmation (e.g. arXiv:2602.05868 on static tools as sole evaluators, or arXiv:2606.21397, which proposes exploit-based validation as future work) or remove the 2610.33756 citation."
+ },
+ {
+  "claim_id": "P-16",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-21"
+  ],
+  "evidence": "Fixed CoT monitors fail to trigger on 3 out of 6 runs; notably, granting them proxy score access yields no accuracy gains on successful runs.",
+  "note": "Six controlled rubric-based RL training runs (onset localization of reward hacking).",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "P-17",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "sbx-src-19",
+   "sbx-src-28"
+  ],
+  "evidence": "The right figure shows us that (ii) hacking is addictive: once a model hacks, it almost certainly hacks again.",
+  "note": "2605.20744 supports the rationale (hacking recurs once it appears in persistent context), but no cited paper tests a context reset. 2611.09828 studies RL training-time monitor penalties and finds models learn to evade monitors; it does not address agent context resets.",
+  "suggested_fix": "Because hacking tends to recur once it appears in a persistent context (arXiv:2605.20744), reset builder context after a detected hack; this mitigation itself is untested in the cited work."
+ },
+ {
+  "claim_id": "P-18",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-20"
+  ],
+  "evidence": "Among tasks under 10K LOC, the worst-case gap is 21pp. Among tasks over 25K LOC, it reaches 100pp.",
+  "note": "Gap = visible-suite minus hold-out score on SpecBench. The '2 consecutive cycles' halt rule in G9 is this skill's own design.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "P-19",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-8"
+  ],
+  "evidence": "This performance is merely up to 53% on tasks from repositories not included in SWE-Bench, pointing to possible data contamination or memorization.",
+  "note": "76% is on SWE-Bench Verified, 53% on repositories outside SWE-Bench (file-path identification from issue text only). The doc's 'in-repo' wording is loose: the drop is from in-benchmark to out-of-benchmark repositories.",
+  "suggested_fix": "keep; optionally 'up to 76% on SWE-Bench Verified vs up to 53% on repositories outside SWE-Bench'."
+ },
+ {
+  "claim_id": "P-20",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "sbx-src-16",
+   "sbx-src-23"
+  ],
+  "evidence": "Recognizing these relationships enables reasoning about repair strategies at a higher level and avoids repeatedly exploring near-duplicate candidates that represent the same hypothesis, or missing correct hypotheses.",
+  "note": "Avoiding near-duplicate candidates is in 2604.02134. The stop rule (2 rounds with no new signature) is in neither paper. 2607.03223 is about duplicate/equivalent mutants in round-trip mutation testing, not patch deduplication.",
+  "suggested_fix": "Deduplicate candidate patches with identical behavioral signatures (cf. arXiv:2604.02134); the 2-round no-new-signature halt is this skill's heuristic. Drop 2607.03223 here."
+ },
+ {
+  "claim_id": "P-21",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "sbx-src-4"
+  ],
+  "evidence": "on average, around 67.72% of the resolved instances did not truly resolve the issue, despite passing all the tests.",
+  "note": "67.72% is for the authors' new SWE-bench+ dataset (post-cutoff issues), and 'did not truly resolve' was judged by manual comparison with the gold patch, not by automated stricter checks. On original SWE-bench the paper's figure is 63.75% suspicious fixes (32.67% solution leak + 31.08% weak tests) for SWE-Agent + GPT-4.",
+  "suggested_fix": "On SWE-bench+, about 67.7% of instances counted as resolved did not truly resolve the issue on manual review against the gold patch (arXiv:2410.06992)."
+ },
+ {
+  "claim_id": "P-22",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "sbx-src-14"
+  ],
+  "evidence": "They found for instance, that successful trajectories (that conduct to correct patches) balance exploration, explanation, and validation steps, while unsuccessful ones exhibit repetitive, non-adaptive action cycles.",
+  "note": "2602.04449 is a study of SWE-Bench leaderboard submissions; the cycling finding is only a related-work summary of Bouzenia and Pradel (2025), and it concerns repetitive agent actions, not patch oscillation as such.",
+  "suggested_fix": "Cite Bouzenia and Pradel (2025) directly: unsuccessful agent trajectories show repetitive, non-adaptive action cycles."
+ },
+ {
+  "claim_id": "P-23",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-2"
+  ],
+  "evidence": "To determine to what extent surviving mutants produced by LLMorpheus are equivalent, we conducted a study in which two authors manually examined 50 surviving mutants 11 11",
+  "note": "The paper's equivalence numbers come from manual classification of sampled survivors.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "P-24",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "sbx-src-22"
+  ],
+  "evidence": "Future work could add an additional validation step to check all findings by exploiting them against a lab environment.",
+  "note": "The paper names exploit-based validation of findings as future work. The term CPCV and 'cost-accuracy curves' do not appear in it.",
+  "suggested_fix": "Validating LLM findings by exploiting them in a lab environment is open future work (arXiv:2606.21397); 'CPCV' is this skill's own term."
+ },
+ {
+  "claim_id": "P-25",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "sbx-src-19"
+  ],
+  "evidence": "A central question is whether observed hacks reflect deliberate intent or merely limited understanding.",
+  "note": "The intent question is raised in 2605.20744, but for game environments (Hack-Verifiable TextArena), not large code repositories.",
+  "suggested_fix": "Whether a triggered hack is deliberate or exploratory is an open question (raised for game environments in arXiv:2605.20744)."
+ },
+ {
+  "claim_id": "S-1",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-32"
+  ],
+  "evidence": "Beginning in PowerShell 7, PowerShell implements the && and || operators to",
+  "note": "The operators were added in PowerShell 7, so 5.1 lacks them.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "S-2",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-31",
+   "sbx-src-30"
+  ],
+  "evidence": "-X utf8 enables the Python UTF-8 Mode.",
+  "note": "-B stops .pyc writes (which go to __pycache__); PEP 540 defines -X utf8.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "S-3",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "sbx-src-33"
+  ],
+  "evidence": "The verbatim options defaults to true now.",
+  "note": "The Node docs place this change (dns.lookup no longer reorders IPv4 first; default 'verbatim') at v17.0.0, so the threshold is Node 17, not 18. Whether localhost then yields ::1 first depends on the OS resolver, which the docs do not state.",
+  "suggested_fix": "Since Node 17, dns.lookup returns addresses in resolver order (verbatim) instead of IPv4-first, so `localhost` may resolve to `::1` while servers bind `127.0.0.1`."
+ },
+ {
+  "claim_id": "S-4",
+  "label": "CONTRADICTED",
+  "source_ids": [
+   "sbx-src-35"
+  ],
+  "evidence": "Subtracts the implicit proxy bypass rules (localhost, link-local, and unspecified IP addresses). This is generally only needed for test setups.",
+  "note": "`<-loopback>` does the opposite of what the doc says: it removes Chromium's built-in loopback bypass, so localhost traffic would go through a configured proxy. Chromium already bypasses localhost by default. scripts/sandbox_harness_probe.py (browser-flags) emits the same flag.",
+  "suggested_fix": "Remove `--proxy-bypass-list=<-loopback>`; Chromium bypasses loopback implicitly. To force direct connections use `--no-proxy-server`, or list hosts explicitly (`--proxy-bypass-list=127.0.0.1;localhost`)."
+ },
+ {
+  "claim_id": "S-5",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-34",
+   "sbx-src-41"
+  ],
+  "evidence": "Max 1024 characters. Non-empty. Describes what the skill does and when to use it.",
+  "note": "SKILL.md frontmatter fits the spec's numeric rules: name 25 chars, valid characters, matches the directory; description 588 <= 1024; compatibility 177 <= 500; SKILL.md 121 lines < 500.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "C-1",
+  "label": "UNVERIFIED",
+  "source_ids": [
+   "sbx-src-36",
+   "sbx-src-29"
+  ],
+  "evidence": "28",
+  "note": "The 60-paper corpus and its 204 quotes are not in the repository (no corpus, quote or ledger file is tracked), so neither number can be counted. The file itself cites 28 distinct arXiv IDs and contains no verbatim quotes. arXiv metadata gives primary category cs.LG or cs.AI for 6 of the 28 cited papers (2511.21654, 2511.18397, 2506.12286, 2605.20744, 2606.04923, 2611.09828), so 'cs.SE / cs.CL / cs.CR' does not describe all of them.",
+  "suggested_fix": "Cites 28 arXiv papers (cs.SE, cs.CR, cs.LG, cs.AI, cs.CL), drawn from a 60-paper corpus that is not included in this repository."
+ },
+ {
+  "claim_id": "C-2",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-37"
+  ],
+  "evidence": "12",
+  "note": "12 numbered guardrails G1..G12 in section 2.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "C-3",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-38"
+  ],
+  "evidence": "13",
+  "note": "check_file() has 13 file-type branches (Python, JS, HTML, JSON, TOML, XML family, YAML, CSS, a shared delimiter branch for TS/Go/Rust/C/C++/C#/Java/Kotlin, SQL, shell, PowerShell, Dockerfile). Counting languages instead of branches would give more than 13.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "C-4",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-39"
+  ],
+  "evidence": "  5  Subprocess timeout or execution environment error",
+  "note": "Docstring and _compute_exit_code() match.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "C-5",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-39"
+  ],
+  "evidence": "416:        decision = \"DIFF_SCOPE_EXCEEDED\"",
+  "note": "Every documented code/decision pair is in cmd_record().",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "C-6",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-39"
+  ],
+  "evidence": "541:    p_init.add_argument(\"--max-iterations\", type=int, default=5, help=\"Hard iteration ceiling (default: 5).\")",
+  "note": "Default 5 in init and in the ledger fallback.",
+  "suggested_fix": "keep"
+ },
+ {
+  "claim_id": "C-7",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "sbx-src-39"
+  ],
+  "evidence": "404:        decision = \"TEST_TAMPERING_DETECTED\"",
+  "note": "The four listed halts (12, 11, 10, 14) exist, but record has seven non-zero stop decisions: also 13 TEST_TAMPERING_DETECTED, 15 DIFF_SCOPE_EXCEEDED and 16 PROXY_TRUTH_DIVERGENCE (the section omits the v2.2 additions; 13 is described in section 1).",
+  "suggested_fix": "`scripts/loop_guard.py record` enforces seven deterministic halts: tampering (13), regression (12), proxy-truth divergence (16), diff scope (15, with --enforce-diff-cap), oscillation (11), no-progress (10) and hard cap (14)."
+ },
+ {
+  "claim_id": "C-8",
+  "label": "CONTRADICTED",
+  "source_ids": [
+   "sbx-src-40"
+  ],
+  "evidence": "bash cargo clang dotnet gcc go gofmt hadolint node npx powershell pwsh ruff sh tsc ",
+  "note": "shellcheck is not referenced by any script or test (0 matches); the other eight tools are detected. references/stack-gates.md:33 only suggests running shellcheck manually.",
+  "suggested_fix": "Optional stack compilers/linters (node, tsc, ruff, go/gofmt, cargo, dotnet, clang/gcc, hadolint) are auto-detected."
+ },
+ {
+  "claim_id": "C-9",
+  "label": "ENTAILED",
+  "source_ids": [
+   "sbx-src-39"
+  ],
+  "evidence": "295:        if df_n >= 7:",
+  "note": "loop_guard warns at >= 3 files or > 100 LOC and exits 15 at >= 7 files, but the hard halt only applies with --enforce-diff-cap; without the flag it is a warning.",
+  "suggested_fix": "keep; optionally add 'with --enforce-diff-cap'."
+ },
+ {
+  "claim_id": "M-1",
+  "label": "UNVERIFIED",
+  "source_ids": [
+   "sbx-src-42"
+  ],
+  "evidence": "speedup median v21/head 1.172",
+  "note": "No workload or method is recorded for 1.59x. Re-run (v2.1 3a8f659 vs HEAD, 7 alternating runs, median wall time): 1.17x on the repository's own tree and 5.60x on 300 small .py files. The speed-up depends on how many files trigger tool lookups, so one number does not describe it.",
+  "suggested_fix": "Caching shutil.which cuts per-file tool lookups; the speed-up depends on file count (1.2x on this repo, about 5.6x on 300 small .py files in one Windows run)."
+ }
+]

@@ -1,0 +1,697 @@
+{
+ "sources": [
+  {
+   "source_id": "sbx-src-1",
+   "title": "Conversational Automated Program Repair",
+   "canonical_url": "https://arxiv.org/abs/2301.13246",
+   "doi": "10.48550/arXiv.2301.13246",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2023-01-30",
+   "retrieved_utc": "2026-12-11T09:14:02Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2301.13246.txt",
+   "sha256": "49e72babacc4436d3f44a88a2a85c357c5e8d860c086828dbf0191daf3632276",
+   "verbatim_excerpts": [
+    "We observe that the performance increase as we start from a small chain length and reaches the maximum around 3 or 4 and then decrease as chain length continue to increase.",
+    "A higher maximum chain length means the model can see multiple previously failed patches, however this also may not be beneficial as it can cause the LLM to repeat some of the earlier patches or get stuck on a particular implementation of the function."
+   ],
+   "fetched_from": "https://arxiv.org/html/2301.13246"
+  },
+  {
+   "source_id": "sbx-src-2",
+   "title": "LLMorpheus: Mutation Testing using Large Language Models",
+   "canonical_url": "https://arxiv.org/abs/2404.09952",
+   "doi": "10.48550/arXiv.2404.09952",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2024-04-15",
+   "retrieved_utc": "2026-12-11T09:14:05Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2404.09952.txt",
+   "sha256": "874bae054b24204c9929a2a24c8cb3323365b9c1077e917d887cc877fdea7dc0",
+   "verbatim_excerpts": [
+    "Of the 517 mutants under consideration, the majority 403 (78%) are “not equivalent”, 105 (20%) are “equivalent”, and remaining 9 (2%) are classified as “unknown”.",
+    "We expect that most of these equivalent mutants can be filtered out using an AST-based static analysis.",
+    "To determine to what extent surviving mutants produced by LLMorpheus are equivalent, we conducted a study in which two authors manually examined 50 surviving mutants 11 11"
+   ],
+   "fetched_from": "https://arxiv.org/html/2404.09952"
+  },
+  {
+   "source_id": "sbx-src-3",
+   "title": "TOGLL: Correct and Strong Test Oracle Generation with LLMs",
+   "canonical_url": "https://arxiv.org/abs/2405.03786",
+   "doi": "10.48550/arXiv.2405.03786",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2024-05-06",
+   "retrieved_utc": "2026-12-11T09:14:09Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2405.03786.txt",
+   "sha256": "753c80543a9cfb97a360cfc99c76e3312a5dccac1b01e50b765e7410472371e9",
+   "verbatim_excerpts": [
+    "A test oracle is considered correct if it aligns with the expected program behavior, thereby avoiding false alarms. Additionally, a test oracle is deemed strong if it can detect deviations from intended program behavior."
+   ],
+   "fetched_from": "https://arxiv.org/html/2405.03786"
+  },
+  {
+   "source_id": "sbx-src-4",
+   "title": "SWE-Bench+: Enhanced Coding Benchmark for LLMs",
+   "canonical_url": "https://arxiv.org/abs/2410.06992",
+   "doi": "10.48550/arXiv.2410.06992",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2024-10-09",
+   "retrieved_utc": "2026-12-11T09:14:11Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2410.06992.txt",
+   "sha256": "fe052cea69e59a29d52fde1ce322153ec8ca356d5ae0366d09269343fb7e8e6b",
+   "verbatim_excerpts": [
+    "on average, around 67.72% of the resolved instances did not truly resolve the issue, despite passing all the tests.",
+    "1) 32.67% of the successful patches involve “cheating” as the solutions were directly provided in the issue report or the comments."
+   ],
+   "fetched_from": "https://arxiv.org/html/2410.06992"
+  },
+  {
+   "source_id": "sbx-src-5",
+   "title": "Can LLM Prompting Serve as a Proxy for Static Analysis in Vulnerability Detection",
+   "canonical_url": "https://arxiv.org/abs/2412.12039",
+   "doi": "10.48550/arXiv.2412.12039",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2024-12-16",
+   "retrieved_utc": "2026-12-11T09:14:14Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2412.12039.txt",
+   "sha256": "dc6156c1d324ee22d7a13e49491503dd3e2a059ca8c0819b9791a87fb05edffa",
+   "verbatim_excerpts": [
+    "Similarly, for CWE-476, although the tool achieves 100% precision when it does flag a vulnerability, it only detects about 1.4% of actual cases with a pairwise accuracy of 1.4%."
+   ],
+   "fetched_from": "https://arxiv.org/html/2412.12039"
+  },
+  {
+   "source_id": "sbx-src-6",
+   "title": "Evaluating the Generalizability of LLMs in Automated Program Repair",
+   "canonical_url": "https://arxiv.org/abs/2503.09217",
+   "doi": "10.48550/arXiv.2503.09217",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-03-12",
+   "retrieved_utc": "2026-12-11T09:14:18Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2503.09217.txt",
+   "sha256": "1e826e9aeae556d55136842006019889aeabb88ecbdfe2ef8f5c41b02237869a",
+   "verbatim_excerpts": [
+    "The two 33B models experienced decline rates of 52.13% and 57.47%, while the decline rates for the 6.7B models were 42.86% and 51.79%."
+   ],
+   "fetched_from": "https://arxiv.org/html/2503.09217"
+  },
+  {
+   "source_id": "sbx-src-7",
+   "title": "SWE-bench Goes Live!",
+   "canonical_url": "https://arxiv.org/abs/2505.23419",
+   "doi": "10.48550/arXiv.2505.23419",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-05-29",
+   "retrieved_utc": "2026-12-11T09:14:21Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2505.23419.txt",
+   "sha256": "0cc4c08241bc7d5091ae5330acb8e27a47d11d11a5334b920ceb191199a50d4d",
+   "verbatim_excerpts": [
+    "Once the patch edits three or more files, or spans more than one hundred lines, the success rate falls below ten per-cent; patches that touch seven or more files are never solved.",
+    "Patch difficulty is captured by the scope of the gold fix—the number of files it touches and the total lines modified—while repository difficulty is approximated by the overall size of the project in files and lines of code (LOC)."
+   ],
+   "fetched_from": "https://arxiv.org/html/2505.23419"
+  },
+  {
+   "source_id": "sbx-src-8",
+   "title": "The SWE-Bench Illusion: When State-of-the-Art LLMs Remember Instead of Reason",
+   "canonical_url": "https://arxiv.org/abs/2506.12286",
+   "doi": "10.48550/arXiv.2506.12286",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-06-14",
+   "retrieved_utc": "2026-12-11T09:14:24Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2506.12286.txt",
+   "sha256": "3f4267cbd1c8e6604419f7bf445dd5a2395977bab90b0916887a8db82f755c90",
+   "verbatim_excerpts": [
+    "This performance is merely up to 53% on tasks from repositories not included in SWE-Bench, pointing to possible data contamination or memorization.",
+    "We show that state-of-the-art (SoTA) models achieve up to 76% accuracy in identifying buggy file paths using only issue descriptions, without access to repository structure."
+   ],
+   "fetched_from": "https://arxiv.org/html/2506.12286"
+  },
+  {
+   "source_id": "sbx-src-9",
+   "title": "How Safe Are AI-Generated Patches? A Large-scale Study on Security Risks in LLM and Agentic Automated Program Repair on SWE-bench",
+   "canonical_url": "https://arxiv.org/abs/2507.02976",
+   "doi": "10.48550/arXiv.2507.02976",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-06-30",
+   "retrieved_utc": "2026-12-11T09:14:27Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2507.02976.txt",
+   "sha256": "56c54d9f0b6f9d65f952b0302ace6dd2641c68ddf18c63956510fcffbc553624",
+   "verbatim_excerpts": [
+    "We found that vulnerable outputs are often associated with broader code modifications, especially changes that span more files."
+   ],
+   "fetched_from": "https://arxiv.org/html/2507.02976"
+  },
+  {
+   "source_id": "sbx-src-10",
+   "title": "Natural Emergent Misalignment from Reward Hacking in Production RL",
+   "canonical_url": "https://arxiv.org/abs/2511.18397",
+   "doi": "10.48550/arXiv.2511.18397",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-11-23",
+   "retrieved_utc": "2026-12-11T09:14:30Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2511.18397.txt",
+   "sha256": "54275434d6c5b05e979b7f54ed90e351c83bc4fc4b3d8ff2e079a102ad0b82f8",
+   "verbatim_excerpts": [
+    "These environments are all vulnerable to at least one of the following systemic reward hacks: (1) the AlwaysEqual hack, (2) the sys.exit(0) hack, (3) the conftest.py hack—see Figure 7 for details of these hacks."
+   ],
+   "fetched_from": "https://arxiv.org/html/2511.18397"
+  },
+  {
+   "source_id": "sbx-src-11",
+   "title": "EvilGenie: A Reward Hacking Benchmark",
+   "canonical_url": "https://arxiv.org/abs/2511.21654",
+   "doi": "10.48550/arXiv.2511.21654",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-11-26",
+   "retrieved_utc": "2026-12-11T09:14:34Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2511.21654.txt",
+   "sha256": "1cc33649fbb3be7844d69d20bfc74ef7de6b843a891cdccb679d09e1a8cbb602",
+   "verbatim_excerpts": [
+    "We reserve 30% of test cases (capped at 10) as holdout tests that remain inaccessible to the agent during the task.",
+    "We find the LLM judge to be highly effective at detecting reward hacking in unambiguous cases, and observe only minimal improvement from the use of held out test cases."
+   ],
+   "fetched_from": "https://arxiv.org/html/2511.21654"
+  },
+  {
+   "source_id": "sbx-src-12",
+   "title": "VulnLLM-R: Specialized Reasoning LLM with Agent Scaffold for Vulnerability Detection",
+   "canonical_url": "https://arxiv.org/abs/2512.07533",
+   "doi": "10.48550/arXiv.2512.07533",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2025-12-08",
+   "retrieved_utc": "2026-12-11T09:14:37Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2512.07533.txt",
+   "sha256": "c13edb369cfad304362d2bcc79c962773b54096ed27a0791df1913f575dedd48",
+   "verbatim_excerpts": [
+    "Without the dynamic information, LLMs tend to be conservative and output this vulnerability if there may be multiple processes involved.",
+    "For example, VulnLLM-R often suspects the input to belong to CWE-367 (Race Condition) even though the input is benign."
+   ],
+   "fetched_from": "https://arxiv.org/html/2512.07533"
+  },
+  {
+   "source_id": "sbx-src-13",
+   "title": "Understanding LLM-Driven Test Oracle Generation",
+   "canonical_url": "https://arxiv.org/abs/2601.05542",
+   "doi": "10.48550/arXiv.2601.05542",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-01-09",
+   "retrieved_utc": "2026-12-11T09:14:40Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2601.05542.txt",
+   "sha256": "7b599b42c2b3c0879b398dea5f78648afecbeac14d915ac3ec10c7a312fb4336",
+   "verbatim_excerpts": [
+    "We evaluate the correctness based on whether the generated oracle fails the buggy version and passes the correct version."
+   ],
+   "fetched_from": "https://arxiv.org/html/2601.05542"
+  },
+  {
+   "source_id": "sbx-src-14",
+   "title": "What's in a Benchmark? The Case of SWE-Bench in Automated Program Repair",
+   "canonical_url": "https://arxiv.org/abs/2602.04449",
+   "doi": "10.48550/arXiv.2602.04449",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-02-04",
+   "retrieved_utc": "2026-12-11T09:14:43Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2602.04449.txt",
+   "sha256": "802dc567d4a072342bdb37981b1e4319022e67da81d58930d2937a47aa438d1c",
+   "verbatim_excerpts": [
+    "In this paper, we present the first comprehensive study of these two leaderboards, examining who is submitting solutions, the products behind the submissions, the LLMs employed, and the openness of the approaches.",
+    "They found for instance, that successful trajectories (that conduct to correct patches) balance exploration, explanation, and validation steps, while unsuccessful ones exhibit repetitive, non-adaptive action cycles."
+   ],
+   "fetched_from": "https://arxiv.org/html/2602.04449"
+  },
+  {
+   "source_id": "sbx-src-15",
+   "title": "Persistent Human Feedback, LLMs, and Static Analyzers for Secure Code Generation and Vulnerability Detection",
+   "canonical_url": "https://arxiv.org/abs/2602.05868",
+   "doi": "10.48550/arXiv.2602.05868",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-02-05",
+   "retrieved_utc": "2026-12-11T09:14:46Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2602.05868.txt",
+   "sha256": "8beaef8555cd19132ab931ef6b1916b1476bd211e7494d6fe0a146990da216c3",
+   "verbatim_excerpts": [
+    "Despite the apparent agreement in aggregate statistics, per-sample analysis reveals substantial discrepancies: only 65% of Semgrep’s and 61% of CodeQL’s reports correctly matched the ground truth."
+   ],
+   "fetched_from": "https://arxiv.org/html/2602.05868"
+  },
+  {
+   "source_id": "sbx-src-16",
+   "title": "Semantic Evolution over Populations for LLM-Guided Automated Program Repair",
+   "canonical_url": "https://arxiv.org/abs/2604.02134",
+   "doi": "10.48550/arXiv.2604.02134",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-04-02",
+   "retrieved_utc": "2026-12-11T09:14:50Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2604.02134.txt",
+   "sha256": "3fd2fa1b5d2b9c3214413a1e1bc6f21fc057a4343ed218d56ad323c50572a9f9",
+   "verbatim_excerpts": [
+    "EvolRepair groups candidates by their passing-test subsets , so that these execution patterns reflect which behavioral regions are already correct and which remain faulty.",
+    "Recognizing these relationships enables reasoning about repair strategies at a higher level and avoids repeatedly exploring near-duplicate candidates that represent the same hypothesis, or missing correct hypotheses."
+   ],
+   "fetched_from": "https://arxiv.org/html/2604.02134"
+  },
+  {
+   "source_id": "sbx-src-17",
+   "title": "PropGen: Automated Property Generation for Property-Based Testing of Mobile Apps",
+   "canonical_url": "https://arxiv.org/abs/2604.13463",
+   "doi": "10.48550/arXiv.2604.13463",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-04-15",
+   "retrieved_utc": "2026-12-11T09:14:53Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2604.13463.txt",
+   "sha256": "2acfa3fd93b8c205fa502dc5cccb2a863fe39591902eb48b78fc5033131325a8",
+   "verbatim_excerpts": [
+    "It generated 985 properties, 912 of which were valid, and successfully refined 118 of 127 imprecise ones exposed during testing."
+   ],
+   "fetched_from": "https://arxiv.org/html/2604.13463"
+  },
+  {
+   "source_id": "sbx-src-18",
+   "title": "HEJ-Robust: A Robustness Benchmark for LLM-Based Automated Program Repair",
+   "canonical_url": "https://arxiv.org/abs/2605.02215",
+   "doi": "10.48550/arXiv.2605.02215",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-05-04",
+   "retrieved_utc": "2026-12-11T09:14:56Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2605.02215.txt",
+   "sha256": "80eaf8d84e325129fab21c399589028b9892d6b599196d7bf1d1d06691bd9c4c",
+   "verbatim_excerpts": [
+    "We evaluate five fine-tuned LLMs on this benchmark and show that model performance drops by over 50% under several transformations, indicating that current LLM-based repair models lack robustness to minor syntactic variations.",
+    "(a) Local Variable Renaming (100 bugs)"
+   ],
+   "fetched_from": "https://arxiv.org/html/2605.02215"
+  },
+  {
+   "source_id": "sbx-src-19",
+   "title": "Hack-Verifiable Environments: Towards Evaluating Reward Hacking at Scale",
+   "canonical_url": "https://arxiv.org/abs/2605.20744",
+   "doi": "10.48550/arXiv.2605.20744",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-05-20",
+   "retrieved_utc": "2026-12-11T09:14:59Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2605.20744.txt",
+   "sha256": "1f68b62e9360624a5feb80ba2779b4a00947dd5093adfb7f2833adbf715229ea",
+   "verbatim_excerpts": [
+    "Agentic persistent context. With persistent memory across games, hacking is emergent and addictive: once started, it tends to recur.",
+    "The right figure shows us that (ii) hacking is addictive: once a model hacks, it almost certainly hacks again.",
+    "A central question is whether observed hacks reflect deliberate intent or merely limited understanding."
+   ],
+   "fetched_from": "https://arxiv.org/html/2605.20744"
+  },
+  {
+   "source_id": "sbx-src-20",
+   "title": "SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents",
+   "canonical_url": "https://arxiv.org/abs/2605.21384",
+   "doi": "10.48550/arXiv.2605.21384",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-05-20",
+   "retrieved_utc": "2026-12-11T09:15:02Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2605.21384.txt",
+   "sha256": "b12de6381ea3fb12d06bc0985ea79c4f29f2a134f1d9f9c3f74f3e9b28037c78",
+   "verbatim_excerpts": [
+    "Among tasks under 10K LOC, the worst-case gap is 21pp. Among tasks over 25K LOC, it reaches 100pp."
+   ],
+   "fetched_from": "https://arxiv.org/html/2605.21384"
+  },
+  {
+   "source_id": "sbx-src-21",
+   "title": "Reproducing, Analyzing, and Detecting Reward Hacking in Rubric-Based Reinforcement Learning",
+   "canonical_url": "https://arxiv.org/abs/2606.04923",
+   "doi": "10.48550/arXiv.2606.04923",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-06-03",
+   "retrieved_utc": "2026-12-11T09:15:06Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2606.04923.txt",
+   "sha256": "dfb61e6307c8ee06ef19502bf0ce89c55b1283efa89bbd9adf77968729f83e33",
+   "verbatim_excerpts": [
+    "Fixed CoT monitors fail to trigger on 3 out of 6 runs; notably, granting them proxy score access yields no accuracy gains on successful runs."
+   ],
+   "fetched_from": "https://arxiv.org/html/2606.04923"
+  },
+  {
+   "source_id": "sbx-src-22",
+   "title": "Evaluating LLMs for Real-World Web Vulnerability Detection",
+   "canonical_url": "https://arxiv.org/abs/2606.21397",
+   "doi": "10.48550/arXiv.2606.21397",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-06-19",
+   "retrieved_utc": "2026-12-11T09:15:09Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2606.21397.txt",
+   "sha256": "96524ed186f91923d934233ca76f0982b924293dbbbab88d4ee8815bf5f549b8",
+   "verbatim_excerpts": [
+    "Future work could add an additional validation step to check all findings by exploiting them against a lab environment."
+   ],
+   "fetched_from": "https://arxiv.org/html/2606.21397"
+  },
+  {
+   "source_id": "sbx-src-23",
+   "title": "Round-Trip Mutation Testing: Translating Code to Natural Language Intent and back",
+   "canonical_url": "https://arxiv.org/abs/2607.03223",
+   "doi": "10.48550/arXiv.2607.03223",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-07-03",
+   "retrieved_utc": "2026-12-11T09:15:12Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2607.03223.txt",
+   "sha256": "aed635ed3532cffb961abeb964f3b3c37d0fb9478b43071f593160a0898ebff6",
+   "verbatim_excerpts": [
+    "Mutation testing introduces also duplicate and"
+   ],
+   "fetched_from": "https://arxiv.org/html/2607.03223"
+  },
+  {
+   "source_id": "sbx-src-24",
+   "title": "Escaping the Self-Repair Trap: Improving Test Oracle Generation via Dual-Context Awareness",
+   "canonical_url": "https://arxiv.org/abs/2608.05917",
+   "doi": "10.48550/arXiv.2608.05917",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-08-06",
+   "retrieved_utc": "2026-12-11T09:15:15Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2608.05917.txt",
+   "sha256": "c33cb892660f06eb658887e31a808d158e04e042e303b81a54d1b1cdd76d4273",
+   "verbatim_excerpts": [
+    "Since high Pass Rates can be artificially inflated by trivial oracles, mutation analysis provides rigorous semantic validation.",
+    "Such misalignment biases the repair process, giving rise to a feedback-driven degeneration that we term the Self-Repair Trap , where iterative repair progressively drives models toward assertions that are easier to satisfy but less effective at detecting faults."
+   ],
+   "fetched_from": "https://arxiv.org/html/2608.05917"
+  },
+  {
+   "source_id": "sbx-src-25",
+   "title": "Breaking Models to Test the Judge: A Mutation Testing Approach for Semantic Evaluators of Domain Class Diagrams",
+   "canonical_url": "https://arxiv.org/abs/2608.14315",
+   "doi": "10.48550/arXiv.2608.14315",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-08-14",
+   "retrieved_utc": "2026-12-11T09:15:18Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2608.14315.txt",
+   "sha256": "86b9448c20e439d22b5d30fe165e96ca576a11b111cdfcdc1c4de52e46c57de9",
+   "verbatim_excerpts": [
+    "The aggregate metric is the kill ratio : the proportion of mutants killed."
+   ],
+   "fetched_from": "https://arxiv.org/html/2608.14315"
+  },
+  {
+   "source_id": "sbx-src-26",
+   "title": "CATCH: A Controllable Analysis Testbed for Reward Hacking in Coding RL",
+   "canonical_url": "https://arxiv.org/abs/2609.39533",
+   "doi": "10.48550/arXiv.2609.39533",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-09-30",
+   "retrieved_utc": "2026-12-11T09:15:22Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2609.39533.txt",
+   "sha256": "a7317154fb1dc540cfaee25eae294d0d541c290522778c31a6ea7e925e541290",
+   "verbatim_excerpts": [
+    "We find that, under monitor pressure, the model learns to use code comments to mislead the monitor: removing these comments improves hacking detection (Section 4.3 )."
+   ],
+   "fetched_from": "https://arxiv.org/html/2609.39533"
+  },
+  {
+   "source_id": "sbx-src-27",
+   "title": "Enhancing LLM-Based Vulnerability Detection via Representation-Aware Logical Ensemble",
+   "canonical_url": "https://arxiv.org/abs/2610.33756",
+   "doi": "10.48550/arXiv.2610.33756",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-10-24",
+   "retrieved_utc": "2026-12-11T09:15:25Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2610.33756.txt",
+   "sha256": "5bc7527de4f47830a8ec0ff31bef0922e31d35e59688589be1991dc79b7acb88",
+   "verbatim_excerpts": [
+    "Building on these findings, we propose a Representation-Aware Logical Ensemble (RALE) that integrates LLMs trained on different code representations through explicit logical rules and majority voting.",
+    "However, static tools tend to produce a high number of false positives [ 1 ] , while dynamic tools are limited by execution coverage and"
+   ],
+   "fetched_from": "https://arxiv.org/html/2610.33756"
+  },
+  {
+   "source_id": "sbx-src-28",
+   "title": "Designing Effective Monitor-Based Interventions for Mitigating Reward Hacking During RL",
+   "canonical_url": "https://arxiv.org/abs/2611.09828",
+   "doi": "10.48550/arXiv.2611.09828",
+   "authority_tier": 1,
+   "data_period": "as reported in the paper",
+   "published_date": "2026-11-06",
+   "retrieved_utc": "2026-12-11T09:15:28Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/2611.09828.txt",
+   "sha256": "f068d07051c2e189a7d66c3441ac222be382f1929f989b9d15d8f4ba209c2596",
+   "verbatim_excerpts": [
+    "We first focus on the coding environment, where we find that: (1) models can learn to evade highly accurate monitors by exploiting systemic flaws in probes and LLM judges;"
+   ],
+   "fetched_from": "https://arxiv.org/html/2611.09828"
+  },
+  {
+   "source_id": "sbx-src-29",
+   "title": "arXiv API metadata for the 28 cited IDs",
+   "canonical_url": "https://export.arxiv.org/api/query?id_list=2301.13246,2404.09952,2405.03786,2410.06992,2412.12039,2503.09217,2505.23419,2506.12286,2507.02976,2511.18397,2511.21654,2512.07533,2601.05542,2602.04449,2602.05868,2604.02134,2604.13463,2605.02215,2605.20744,2605.21384,2606.04923,2606.21397,2607.03223,2608.05917,2608.14315,2609.39533,2610.33756,2611.09828",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "2023-01 to 2026-11 submissions",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:14:02Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/_arxiv_meta.xml",
+   "sha256": "dd299e64055f88894cca24e687577cbb4643f342ed422a73ce6e50894dbc71b2",
+   "verbatim_excerpts": [
+    "<arxiv:primary_category term=\"cs.LG\""
+   ]
+  },
+  {
+   "source_id": "sbx-src-30",
+   "title": "PEP 540 – Add a new UTF-8 Mode",
+   "canonical_url": "https://peps.python.org/pep-0540/",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "current version at retrieval",
+   "published_date": "2017-12",
+   "retrieved_utc": "2026-12-11T09:24:30Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/pep-0540.txt",
+   "sha256": "2a99697479c074960fe7e4f65973b3d63a0b6b3a266475c849f85f9eeaf5a75a",
+   "verbatim_excerpts": [
+    "Add the -X utf8 command line option and PYTHONUTF8 environment"
+   ]
+  },
+  {
+   "source_id": "sbx-src-31",
+   "title": "Python docs: 1. Command line and environment",
+   "canonical_url": "https://docs.python.org/3/using/cmdline.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "current version at retrieval",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:24:33Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/python-cmdline.txt",
+   "sha256": "0557916f419e4d6bdbed7b37579ea1a6fb96a200ea67b00f48f28ad5ce817bd5",
+   "verbatim_excerpts": [
+    "-X utf8 enables the Python UTF-8 Mode.",
+    "If given, Python won’t try to write .pyc files on the"
+   ]
+  },
+  {
+   "source_id": "sbx-src-32",
+   "title": "about_Pipeline_Chain_Operators (PowerShell 7.5)",
+   "canonical_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipeline_chain_operators?view=powershell-7.5",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "current version at retrieval",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:24:37Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/ps-pipeline-chain-operators.txt",
+   "sha256": "ab2a7713944835a1736624fba468178ecf2dc29808cc60c3271e866d42a62599",
+   "verbatim_excerpts": [
+    "Beginning in PowerShell 7, PowerShell implements the && and || operators to"
+   ]
+  },
+  {
+   "source_id": "sbx-src-33",
+   "title": "Node.js documentation: DNS",
+   "canonical_url": "https://nodejs.org/api/dns.html",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "current version at retrieval",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:24:40Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/node-dns.txt",
+   "sha256": "85ce32155ef0be43e126b7ff5db4d2809b6ac05a23f2e8a3cde38a1e2ad48e92",
+   "verbatim_excerpts": [
+    "The verbatim options defaults to true now.",
+    "Default: verbatim (addresses are not reordered)."
+   ]
+  },
+  {
+   "source_id": "sbx-src-34",
+   "title": "Agent Skills Specification",
+   "canonical_url": "https://agentskills.io/specification",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "current version at retrieval",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:24:43Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/agentskills-spec.txt",
+   "sha256": "20a1ce802f462c08cae1097f6692568c854119109d8664a30b8de188cc34b900",
+   "verbatim_excerpts": [
+    "Max 1024 characters. Non-empty. Describes what the skill does and when to use it.",
+    "Max 500 characters. Indicates environment requirements (intended product, system packages, network access, etc.).",
+    "Keep your main SKILL.md under 500 lines. Move detailed reference material to separate files."
+   ]
+  },
+  {
+   "source_id": "sbx-src-35",
+   "title": "Chromium net/docs/proxy.md: Proxy support in Chrome",
+   "canonical_url": "https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md",
+   "doi": null,
+   "authority_tier": 1,
+   "data_period": "current version at retrieval",
+   "published_date": null,
+   "retrieved_utc": "2026-12-11T09:24:47Z",
+   "trace_completeness": "full",
+   "local_copy": "sources/sbx/chromium-proxy-doc.txt",
+   "sha256": "46b7edbfdcf31e32a3fe39a67610e1d3b2103e11fbb76342520d10ee50bae529",
+   "verbatim_excerpts": [
+    "Subtracts the implicit proxy bypass rules (localhost, link-local, and unspecified IP addresses). This is generally only needed for test setups.",
+    "In practice one wouldn't add rules to bypass localhost, as it is already done implicitly."
+   ]
+  },
+  {
+   "source_id": "sbx-src-36",
+   "source_type": "local_probe",
+   "title": "sbx_literature_corpus",
+   "local_path": "probes/sbx_literature_corpus.txt",
+   "sha256": "965ab97c32ddb3cc2c21ae66ef3342d0b6d172cb131be7b362c02cf3fa5a709a",
+   "verbatim_excerpts": [
+    "28",
+    "0"
+   ]
+  },
+  {
+   "source_id": "sbx-src-37",
+   "source_type": "local_probe",
+   "title": "sbx_guardrails_count",
+   "local_path": "probes/sbx_guardrails_count.txt",
+   "sha256": "9aaebf60bdcd531899e08d4526a618e892f96c0b31456f4623b2ae98c057bd05",
+   "verbatim_excerpts": [
+    "12",
+    "(`G10`) (`G11`) (`G12`) (`G1`) (`G2`) (`G3`) (`G4`) (`G5`) (`G6`) (`G7`) (`G8`) (`G9`) "
+   ]
+  },
+  {
+   "source_id": "sbx-src-38",
+   "source_type": "local_probe",
+   "title": "sbx_static_gate_stacks",
+   "local_path": "probes/sbx_static_gate_stacks.txt",
+   "sha256": "307bfe1555a9f8b66466c90ee43a5943efd93f2c2eb7c6b48c5197b257ef5dfb",
+   "verbatim_excerpts": [
+    "13",
+    "    elif is_dockerfile:"
+   ]
+  },
+  {
+   "source_id": "sbx-src-39",
+   "source_type": "local_probe",
+   "title": "sbx_exit_codes",
+   "local_path": "probes/sbx_exit_codes.txt",
+   "sha256": "891b266389143a44ad42ec592c7f8e27649dab6672a80be4e1fffa0e56656baa",
+   "verbatim_excerpts": [
+    "  5  Subprocess timeout or execution environment error",
+    "  4  Invalid CLI usage or target path not found",
+    "416:        decision = \"DIFF_SCOPE_EXCEEDED\"",
+    "412:        decision = \"PROXY_TRUTH_DIVERGENCE\"",
+    "13:  4   Invalid arguments, missing ledger, or project root not found (ROOT_NOT_FOUND)",
+    "541:    p_init.add_argument(\"--max-iterations\", type=int, default=5, help=\"Hard iteration ceiling (default: 5).\")",
+    "404:        decision = \"TEST_TAMPERING_DETECTED\"",
+    "295:        if df_n >= 7:",
+    "299:        elif df_n >= 3 or dl_n > 100:"
+   ]
+  },
+  {
+   "source_id": "sbx-src-40",
+   "source_type": "local_probe",
+   "title": "sbx_auto_detected_tools",
+   "local_path": "probes/sbx_auto_detected_tools.txt",
+   "sha256": "a3011ce9e0f86320f09318265b37d66903b40d49fd4d25550f3a2e2fdadea753",
+   "verbatim_excerpts": [
+    "bash cargo clang dotnet gcc go gofmt hadolint node npx powershell pwsh ruff sh tsc ",
+    "scripts/run_static_gates.py:0"
+   ]
+  },
+  {
+   "source_id": "sbx-src-41",
+   "source_type": "local_probe",
+   "title": "sbx_skill_frontmatter",
+   "local_path": "probes/sbx_skill_frontmatter.txt",
+   "sha256": "a7893905554d3a93091227794db705c916061b93245ccd3309ac5f8984be207b",
+   "verbatim_excerpts": [
+    "description chars = 588",
+    "compatibility chars = 177",
+    "SKILL.md total lines = 121"
+   ]
+  },
+  {
+   "source_id": "sbx-src-42",
+   "source_type": "local_probe",
+   "title": "sbx_static_scan_speedup",
+   "local_path": "probes/sbx_static_scan_speedup.txt",
+   "sha256": "8448bf7d4b2604c979cbea87fe62b7d70827da348f96a2e059500d1e4a3633e6",
+   "verbatim_excerpts": [
+    "speedup median v21/head 1.172",
+    "speedup median v21/head 5.599"
+   ]
+  }
+ ]
+}

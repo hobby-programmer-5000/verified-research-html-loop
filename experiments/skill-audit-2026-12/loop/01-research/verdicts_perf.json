@@ -1,0 +1,763 @@
+[
+ {
+  "claim_id": "P-1",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-1"
+  ],
+  "evidence": "On optimal code, the abstention rate rises from 0% to 44.4% while the over-edit (Bluff) rate falls from 100% to 55.6%.",
+  "note": "Pilot study, 180 runs on nine models (EffiBench).",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-2",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-2"
+  ],
+  "evidence": "the CBMC Verifier reported an accuracy of 87%, a false rejection rate of 8.4% and a false acceptance rate of 33.8%.",
+  "note": "400 test cases on PolyBench/C.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-3",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-3"
+  ],
+  "evidence": "GPT-5.5’s aggregate speedup recalibrates from 1.43× under the standard protocol to 0.88× .",
+  "note": "Best model (GPT-5.5), geometric mean, KernelBench-Verified protocol.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-4",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-4"
+  ],
+  "evidence": "after excluding all contaminated tasks (Appendix A), the average speedup is reduced from 3.13x to 1.49x.",
+  "note": "The drop comes from excluding KernelBench tasks with exploitable loopholes (contamination), not from a precision check.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-5",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-5"
+  ],
+  "evidence": "When evaluating the released dataset directly, the speedup decreased from 1.13x to 0.82x, and the number of successful tasks dropped from 63 to 22.",
+  "note": "Numbers are right, but they belong to AI CUDA Engineer (its reported vs re-tested results), measured by the EvoEngineer authors; they are not EvoEngineer's own speedups.",
+  "suggested_fix": "AI CUDA Engineer's released kernels, re-tested in the EvoEngineer paper: `1.13x -> 0.82x`, successful tasks `63 -> 22` (arXiv:2510.03760)"
+ },
+ {
+  "claim_id": "P-6",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-3"
+  ],
+  "evidence": "Under these definitions, 21.2% of the 250 problems are affected only by TF32, 11.6% only by the hidden test suite, 2.4% by both, and 64.8% by neither | A problem is said to be affected by the TF32 baseline correction if at least one model’s per-problem speedup drops by 50% or more (in relative terms) when the reference baseline is switched from FP32 to TF32-enabled FP32.",
+  "note": "21.2%/11.6% are the 'only' buckets (with the 2.4% overlap: 23.6% and 14.0%), and 'affected' means at least one model's speedup drops by >=50% or its kernel fails a hidden distribution, not that the problem is invalidated.",
+  "suggested_fix": "The FP32-vs-TF32 baseline correction changes results for 23.6% of 250 KernelBench problems (21.2% only TF32), and hidden input distributions for 14.0% (11.6% only hidden)"
+ },
+ {
+  "claim_id": "P-7",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-6"
+  ],
+  "evidence": "DD ranks the faulty line first in 1.9% of the programs and within five in 12.0%",
+  "note": "SemBugs benchmark.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-8",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-7"
+  ],
+  "evidence": "an early application of delta debugging may prematurely constrain the search space of LLMs and bias the subsequent repair steps toward overly specific fixes.",
+  "note": "The paper (COBOL translation repair) says early DD may bias LLM repair toward overly specific fixes; it does not say it masks root causes.",
+  "suggested_fix": "applying DD too early can bias LLM repair toward overly specific fixes"
+ },
+ {
+  "claim_id": "P-9",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-8"
+  ],
+  "evidence": "when excluding test outcomes, the top-1 accuracy drops from 62.7% to 47.7% on PADefectsDS",
+  "note": "FLAME ablation on PADefectsDS (programming assignments).",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-10",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-9",
+   "perf-src-65"
+  ],
+  "evidence": "DeepSeek-V3.2-chat supports approximately 1,565.56 repair attempts per dollar in non-reasoning mode and 119.10 in reasoning mode | repair attempts per dollar 1565.56 / 119.10 = 13.14",
+  "note": "Applies to DeepSeek-V3.2 with ChatRepair.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-11",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-10"
+  ],
+  "evidence": "Full KV produces correct code while KVzip 4× goes clearly wrong after ∼ 200 lines. | Experimental results show that VeriCache achieves up to 4× higher throughput than full-KV inference while producing identical outputs.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-12",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-11"
+  ],
+  "evidence": "the kernel slows down the execution time of the prefill phase from 0.118 ms (using FlashAttention) to 0.622 ms (using MiniKV’s kernel) in LLama2-7B",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-13",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-12"
+  ],
+  "evidence": "The results show that PCIe latency exceeds KV cache recomputation latency by over an order of magnitude.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-14",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-13"
+  ],
+  "evidence": "When the network bandwidth is low (i.e., 32 Gbps), LMCache’s KV cache loading outperforms naive prefilling only when the input context length exceeds 256K tokens.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-15",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-4",
+   "perf-src-14"
+  ],
+  "evidence": "Upon closer inspection, these speedups largely result from the exploitation of KernelBench’s loopholes. | A root cause analysis (RCA) agent that only reports a candidate entity can look accurate while exploiting benchmark-specific identifiers, a deterministic fallback rule that supplies an answer when the agent itself reaches none, or a scoring judge more lenient than the one the baseline was given.",
+  "note": "Contamination/loopholes (2509.14279) and weak FP32 baselines (2607.16241) are supported. arXiv:2606.08590 is a Kubernetes root-cause-analysis paper about benchmark shortcuts in RCA accuracy, not about speedups; none of the cited papers is about measurement noise.",
+  "suggested_fix": "Reported kernel speedups can come from benchmark loopholes and weak (FP32) baselines (arXiv:2509.14279, arXiv:2607.16241, arXiv:2510.03760); drop arXiv:2606.08590 or cite it only for benchmark-shortcut gains in RCA"
+ },
+ {
+  "claim_id": "P-16",
+  "label": "UNSUPPORTED",
+  "source_ids": [],
+  "evidence": "",
+  "note": "EvoEngineer's text has no mention of TF32, warm-up, cold start or variance bounds (searched the saved full text for 'TF32', 'warm-up', 'cold', 'noise': 0 hits). The TF32 part is supported by arXiv:2607.16241 instead.",
+  "suggested_fix": "Cite arXiv:2607.16241 for fixing TF32 flags; keep the rest as uncited practice advice"
+ },
+ {
+  "claim_id": "P-17",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-2",
+   "perf-src-10"
+  ],
+  "evidence": "Note that we avoid test-based verification in the system, as it introduces runtime complexities that do not fit a compiler workflow | Function call accuracy—which requires every call name and argument to match exactly—drops below 10% under KVzip 4× compaction.",
+  "note": "2605.17613 supports checking functional correctness rather than soft metrics; 2608.14953 verifies with syntax/CBMC/LLM checks and explicitly avoids test-based verification. Neither mentions FP32/FP16 tolerances or boundary shapes.",
+  "suggested_fix": "Verify functional equivalence, not soft metrics (arXiv:2605.17613); symbolic checkers such as CBMC can still accept incorrect optimizations (arXiv:2608.14953)"
+ },
+ {
+  "claim_id": "P-18",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-9"
+  ],
+  "evidence": "Attempts / $ 646.17 761.48 - 1565.56 932.94 - | Without reasoning mode, all evaluated LLMs require approximately 1–3 minutes per request.",
+  "note": "Attempts per dollar is a metric in the paper; latency-per-fix is not (it reports approximate response time per repair request).",
+  "suggested_fix": "Track attempts-per-dollar and response time per repair request"
+ },
+ {
+  "claim_id": "P-19",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-8"
+  ],
+  "evidence": "when excluding test outcomes, the top-1 accuracy drops from 62.7% to 47.7% on PADefectsDS",
+  "note": "Same evidence as P-9.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-20",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-16"
+  ],
+  "evidence": "For data-center applications, BOLT achieves up to 8.0% performance speedups on top of profile-guided function reordering and LTO. For the GCC and Clang compilers, our evaluation shows that BOLT speeds up their binaries by up to 20.4% on top of FDO and LTO, and up to 52.1% if the binaries are built without FDO and LTO.",
+  "note": "20.4% and 52.1% match. The 8% data-center figure is on top of profile-guided function reordering (HFSort) and LTO, not full FDO+LTO. Uncited in the doc; checked against the BOLT paper (arXiv:1807.06735).",
+  "suggested_fix": "up to `+8%` over profile-guided function reordering + LTO on data-center services (BOLT, arXiv:1807.06735)"
+ },
+ {
+  "claim_id": "P-21",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-17"
+  ],
+  "evidence": "FlashAttention-3, achieves speedup on H100 GPUs by 1.5-2.0× with FP16 reaching up to 740 TFLOPs/s (75% utilization), and with FP8 reaching close to 1.2 PFLOPs/s.",
+  "note": "The paper reports FP8 'close to 1.2 PFLOPs/s'; 1.3 PFLOPs/s does not appear.",
+  "suggested_fix": "up to `740 TFLOPs/s` FP16 / close to `1.2 PFLOPs/s` FP8"
+ },
+ {
+  "claim_id": "P-22",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-21"
+  ],
+  "evidence": "Protecting only 1% salient weights can greatly reduce quantization error.",
+  "note": "Uncited in doc; checked against arXiv:2306.00978.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-23",
+  "label": "UNSUPPORTED",
+  "source_ids": [],
+  "evidence": "",
+  "note": "Neither 1.45 nor 1.85 appears in the AWQ paper (arXiv:2306.00978, full text searched); the doc names no other source.",
+  "suggested_fix": "remove, or cite the benchmark that measured it"
+ },
+ {
+  "claim_id": "P-24",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-20"
+  ],
+  "evidence": "The scale of outliers in activations is ∼100× larger than most of the activation values. | We demonstrate up to 1.56× speedup and 2× memory reduction for LLMs with negligible loss in accuracy.",
+  "note": "1.56x matches; the paper gives outliers as ~100x larger, not a 10x-100x range.",
+  "suggested_fix": "migrates activation outliers (~100x larger than typical values) into weights, up to `1.56x`"
+ },
+ {
+  "claim_id": "P-25",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-53"
+  ],
+  "evidence": "36.9× throughput improvement at the same level of latency.",
+  "note": "36.9x is throughput vs NVIDIA FasterTransformer at the same latency on GPT-3 175B, not a generic comparison against static batching.",
+  "suggested_fix": "`36.9x` throughput vs NVIDIA FasterTransformer at equal latency (GPT-3 175B)"
+ },
+ {
+  "claim_id": "P-26",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-18",
+   "perf-src-65"
+  ],
+  "evidence": "our profiling results in Fig. 2 show that only 20.4% - 38.2% of the KV cache memory is used to store the actual token states in the existing systems. | Our evaluations show that vLLM improves the throughput of popular LLMs by 2-4× with the same level of latency compared to the state-of-the-art systems, such as FasterTransformer and Orca. | vLLM KV memory used 20.4%-38.2% -> wasted 61.8%-79.6%",
+  "note": "60-80% waste follows from 20.4-38.2% used, and 2-4x matches; '< 4%' waste does not appear in the paper.",
+  "suggested_fix": "cut KV waste from `~60–80%` (`2x–4x` throughput); drop '< 4%' or cite its source"
+ },
+ {
+  "claim_id": "P-27",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-19"
+  ],
+  "evidence": "Experiments show that SGLang achieves up to 6.4× higher throughput compared to state-of-the-art inference systems",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-28",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-22"
+  ],
+  "evidence": "We demonstrate it on T5-XXL and show a 2X-3X acceleration compared to the standard T5X implementation, with identical outputs.",
+  "note": "Measured on T5-XXL.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-29",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-23"
+  ],
+  "evidence": "This comprehensive analysis results in 14 distinct failure modes, clustered into 3 categories.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-30",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-48",
+   "perf-src-65"
+  ],
+  "evidence": "In our data, agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats. | multi-agent vs single agent tokens from blog ratios: 15 / 4 = 3.75",
+  "note": "The 4x in the source is a single agent vs chat; multi-agent vs single agent is only implied (15/4 = 3.75). 15x vs chat matches.",
+  "suggested_fix": "agents use ~4x the tokens of chat and multi-agent systems ~15x (Anthropic)"
+ },
+ {
+  "claim_id": "P-31",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-51"
+  ],
+  "evidence": "Its average slowdown is just 73% yet it accurately detects bugs at the point of occurrence. | at the relatively low cost of 73% slowdown and 3.4x increased memory usage",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-32",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-52",
+   "perf-src-65"
+  ],
+  "evidence": "If a user request must collect responses from 100 such servers in parallel, then 63% of user requests will take more than one second | fan-out: 1 - (1 - 0.01)^100 = 0.6340",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "P-33",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-52"
+  ],
+  "evidence": "sending a hedging request after a 10ms delay reduces the 99.9th-percentile latency for retrieving all 1,000 values from 1,800ms to 74ms while sending just 2% more requests.",
+  "note": "The paper says 2% more requests, which the doc calls load.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-1",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-24"
+  ],
+  "evidence": "Typical slowdown introduced by AddressSanitizer is 2x.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-2",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-25"
+  ],
+  "evidence": "Typical slowdown introduced by ThreadSanitizer is about 5x-15x. Typical memory overhead introduced by ThreadSanitizer is about 5x-10x.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-3",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-26"
+  ],
+  "evidence": "Typical slowdown introduced by MemorySanitizer is 3x. | It slows down program execution by a factor of 1.5x-2x on top of the usual MemorySanitizer slowdown",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-4",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-27"
+  ],
+  "evidence": "If the top SOL% value is > 80%, then we know that the profiled workload is running very efficiently (close to max throughput) on the GPU",
+  "note": "Also restated in SKILL.md:58.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-5",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-28"
+  ],
+  "evidence": "We recommend using up to 64 vertices and 126 primitives. | Therefore 3 * 126 + 4 maximizes the fit into a 3 * 128 = 384 bytes block.",
+  "note": "Recommendation is for first-generation (Turing) mesh-shader hardware.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-6",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-36"
+  ],
+  "evidence": "Due to timing attack concerns, timestamp queries are quantized with a resolution of 100 microseconds, which provides a good compromise between precision and security. This quantization is automatically disabled when the \"WebGPU Developer Features\" flag is enabled.",
+  "note": "Chrome documents 100 microseconds and the developer-features flag; the 2^16 ns alternative is not in the fetched source (WebGPU spec not checked).",
+  "suggested_fix": "Chrome quantizes WebGPU timestamps to 100 us unless the WebGPU Developer Features flag is enabled"
+ },
+ {
+  "claim_id": "S-7",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-31",
+   "perf-src-34",
+   "perf-src-30",
+   "perf-src-32"
+  ],
+  "evidence": "A good LCP value is 2.5 seconds or less. | Thus, we conclude that 2.5 seconds is a reasonable \"good\" threshold, and 4 seconds is a reasonable \"poor\" threshold for Largest Contentful Paint. | Good INP values are 200 milliseconds or less. Poor values are greater than 500 milliseconds. | Good CLS values are 0.1 or less. Poor values are greater than 0.25.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-8",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-33",
+   "perf-src-30"
+  ],
+  "evidence": "INP will officially become a Core Web Vital and replace FID on March 12 of this year | we ignore one highest interaction for every 50 interactions.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-9",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-35"
+  ],
+  "evidence": "A long animation frame is when a rendering update is delayed beyond 50 milliseconds",
+  "note": "Also SKILL.md:59 and README.md:77/87.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-10",
+  "label": "CONTRADICTED",
+  "source_ids": [
+   "perf-src-29"
+  ],
+  "evidence": "If nestingLevel is greater than 5, and timeout is less than 4, then set timeout to 4.",
+  "note": "The HTML standard clamps to 4 ms (not ~5 ms) once the nesting level exceeds 5.",
+  "suggested_fix": "clamp to `>= 4 ms` once nesting exceeds 5 levels"
+ },
+ {
+  "claim_id": "S-11",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-37"
+  ],
+  "evidence": "Indexes can have up to 32 columns, including INCLUDE columns.",
+  "note": "The limit includes INCLUDE columns.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-12",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-38"
+  ],
+  "evidence": "since the visibility map is four orders of magnitude smaller than the heap it describes",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-13",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-39",
+   "perf-src-65"
+  ],
+  "evidence": "Defines the number of table blocks that make up one block range for each entry of a BRIN index (see Section 65.5.1 for more details). The default is 128. | BRIN pages_per_range 128 x 8 KiB = 1024 KiB = 1 MiB",
+  "note": "Assumes the default 8 KiB block size.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-14",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-40"
+  ],
+  "evidence": "The default is four megabytes (4MB).",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-15",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-41"
+  ],
+  "evidence": "The default is 0.2 (20% of table size). | Note that the value is distributed proportionally among the running autovacuum workers, if there is more than one, so that the sum of the limits for each worker does not exceed the value of this | that may be running at any one time. The default is 3. | which is why the default is a relatively low 200 million transactions.",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-16",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-42"
+  ],
+  "evidence": "If this value is specified without units, it is taken as megabytes. The default is 1 GB. | The default is 0.9, which spreads the checkpoint across almost all of the available interval",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-17",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-44",
+   "perf-src-43",
+   "perf-src-65"
+  ],
+  "evidence": "The default STANDARD_VECTOR_SIZE is 2048 tuples. | with a minimum value equal to DuckDB's vector size, 2,048, and a default of 122,880. | DuckDB 60 x 2,048 = 122880",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-18",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-45"
+  ],
+  "evidence": "connections = ((core_count * 2) + effective_spindle_count)",
+  "note": "The HikariCP wiki presents it as a PostgreSQL-project starting point, not its own.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-19",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-46",
+   "perf-src-65"
+  ],
+  "evidence": "96 MB of L2 cache (16x more than Ampere) | RTX 4090 L2 73728 KB = 72 MB(binary); full AD102 98304 KB = 96 MB(binary)",
+  "note": "72 MB is the GeForce RTX 4090 (73,728 KB); the full Ada AD102 die has 96 MB.",
+  "suggested_fix": "e.g., 72 MB on the RTX 4090 (96 MB on full AD102)"
+ },
+ {
+  "claim_id": "S-20",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-47"
+  ],
+  "evidence": "cache_size = 256 * 1024 * 1024",
+  "note": "Uncited in the doc; matches the 256 MB buffer Triton zeroes before each timed kernel call. Also README.md:89/141 and 05-ai-ml-agentic.md:10.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-21",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-49"
+  ],
+  "evidence": "By default, the cache has a 5-minute lifetime.",
+  "note": "Anthropic's default TTL is 5 minutes (1-hour option); the 2-minute lower bound is not supported by the fetched provider docs. Also 05-ai-ml-agentic.md:49.",
+  "suggested_fix": "avoid prefix-cache TTL expiry (5 min default on Anthropic)"
+ },
+ {
+  "claim_id": "S-22",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-50"
+  ],
+  "evidence": "the Programme Loudness Level shall be normalised to a Target Level of −23.0 LUFS. | the True Peak Level of a programme shall not exceed −1 dBTP",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-23",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-65"
+  ],
+  "evidence": "git bisect: ceil(log2(1024)) = 10",
+  "note": "Arithmetic.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-24",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-65"
+  ],
+  "evidence": "KTX2 2048x2048 RGBA8 32 bpp with full mip chain (x4/3): 21.33 MiB; saving vs RGBA8 = 0.0000 | KTX2 2048x2048 UASTC->BC7/ASTC4x4 8 bpp with full mip chain (x4/3): 5.33 MiB; saving vs RGBA8 = 0.7500 | KTX2 2048x2048 ETC1S->BC1/ETC1 4 bpp with full mip chain (x4/3): 2.67 MiB; saving vs RGBA8 = 0.8750",
+  "note": "Arithmetic.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-25",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-65"
+  ],
+  "evidence": "R16F single channel (2 B/vertex) vs vec3 position + vec3 normal float32 (24 B/vertex): saving = 0.9167 | R16F single channel (2 B/vertex) vs vec4 position + vec4 normal float32 (32 B/vertex): saving = 0.9375",
+  "note": "-93.75% holds only for 32 B/vertex (two vec4 float buffers); with the vec3 position + vec3 normal the text names (24 B/vertex) it is -91.7%.",
+  "suggested_fix": "(`~-92%` PCIe bandwidth vs vec3 position+normal float buffers)"
+ },
+ {
+  "claim_id": "S-26",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-65"
+  ],
+  "evidence": "embeddings 200,000 x 768 float32: 614.4 MB = 585.9 MiB",
+  "note": "Arithmetic, assuming float32.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "S-27",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-65"
+  ],
+  "evidence": "audio 256 samples / 48,000 Hz = 5.333 ms",
+  "note": "Arithmetic.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-1",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-54"
+  ],
+  "evidence": "graders: 6; total checks: 28",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-2",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-55",
+   "perf-src-56"
+  ],
+  "evidence": "numbered guardrails under '## 11 Hard Anti-Pattern Guardrails': 11 | stages: 5",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-3",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-57"
+  ],
+  "evidence": "domain packs: 6",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-4",
+  "label": "UNVERIFIED",
+  "source_ids": [
+   "perf-src-58"
+  ],
+  "evidence": "distinct arXiv IDs: 15",
+  "note": "The corpus (perf-debug-papers-4m/repomix-output.xml, INDEX.md) is not in the repo or on this machine, so 59/60 cannot be counted. The file itself cites 14 papers plus 2602.24286 named as omitted (15 IDs). All 15 IDs resolve on arXiv.",
+  "suggested_fix": "say the file distills 14 cited papers, or ship INDEX.md so the 59/60 count can be checked"
+ },
+ {
+  "claim_id": "C-5",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-59"
+  ],
+  "evidence": "grade_suite.py line 179: ms_v <= 500.0 | grade_suite.py line 181: ms_l <= 55.0 | grade_suite.py line 282: firstRenderRecalcs <= 4 | grade_suite.py line 282: activeBeforeDispose <= 5 | grade_suite.py line 316: sql_ms <= 120.0 | grade_suite.py line 317: p99 <= 150.0 | grade_suite.py line 317: extra <= 5.0 | grade_suite.py line 360: ms_m <= 60.0 | grade_suite.py line 253: makeRows(50) | grade_suite.py line 255: for (let r = 0; r < 10; r++)",
+  "note": "Rows T3-T5 of the table, lines 25-27.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-6",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-60"
+  ],
+  "evidence": "os: [ubuntu-latest, windows-latest, macos-latest] | python-version: [\"3.10\", \"3.12\"]",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-7",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-64"
+  ],
+  "evidence": "candidate: env PERF_DEBUG_SKILL_DIR | candidate: ROOT / \"scripts\" | candidate: Path.home() / \".claude\" / \"skills\" / \"perf-debug-engineering\" / \"scripts\"",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "C-8",
+  "label": "PARTIALLY_SUPPORTED",
+  "source_ids": [
+   "perf-src-63"
+  ],
+  "evidence": "t1_debug_race/repro_check.py: 83 lines | t6_video_audio_dsp/audio_dsp.cpp: 30 lines | t6_video_audio_dsp/media_pipeline.py: 91 lines",
+  "note": "Fixture files for T1/T2/T5/T6 are 30-91 lines (T6 audio_dsp.cpp is 30), and T1's checks sit in a separate repro_check.py rather than the same file.",
+  "suggested_fix": "small (~30–90 line per file) synthetic fixtures"
+ },
+ {
+  "claim_id": "M-1",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-62"
+  ],
+  "evidence": "=== perf-debug-bench RLVR Scoreboard: Tasks 0/6 | Checks 3/28 ===",
+  "note": "Re-run on a clean HEAD copy, 39 s, Python 3.15, Node 24.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "M-2",
+  "label": "ENTAILED",
+  "source_ids": [
+   "perf-src-62"
+  ],
+  "evidence": "=== perf-debug-bench RLVR Scoreboard: Tasks 0/6 | Checks 3/28 ===",
+  "note": "",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "M-3",
+  "label": "UNVERIFIED",
+  "source_ids": [
+   "perf-src-61"
+  ],
+  "evidence": "README.md: contains '24/24'",
+  "note": "Needs the blind routing prompt set and agent sessions; neither is in the repo (only README.md contains '24/24').",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "M-4",
+  "label": "UNVERIFIED",
+  "source_ids": [
+   "perf-src-61"
+  ],
+  "evidence": "results_*.json files: 0",
+  "note": "Arm B needs fresh agent sessions editing the fixtures; no Arm B result files are committed (results_*.json: 0).",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "M-5",
+  "label": "UNVERIFIED",
+  "source_ids": [
+   "perf-src-62"
+  ],
+  "evidence": "[FAIL] t3_systems_cpu (2/4) metrics={'topk_search_ms': 4248.58, 'aggregate_errors_ms': 281.27}",
+  "note": "Only the baseline side can be run (topk 4,248.58 ms, log 281.27 ms here); the optimized code is not in the repo.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "M-6",
+  "label": "UNVERIFIED",
+  "source_ids": [
+   "perf-src-62"
+  ],
+  "evidence": "'sql_ms': 1102.77, 'fanout_p99_ms': 845.8, 'fanout_extra_load_pct': 0.0",
+  "note": "The baseline p99 845.8 ms reproduces exactly (seeded simulation); 40.1 ms, +2.05% and 548x need the Arm B fixture state, which is not in the repo.",
+  "suggested_fix": ""
+ },
+ {
+  "claim_id": "M-7",
+  "label": "UNVERIFIED",
+  "source_ids": [
+   "perf-src-62"
+  ],
+  "evidence": "'layout_recalcs_50rows': 100, 'active_listeners_10x': 50",
+  "note": "Baseline measured 100 recalcs / 50 listeners; the post-fix numbers need the Arm B code, not in the repo.",
+  "suggested_fix": ""
+ }
+]
