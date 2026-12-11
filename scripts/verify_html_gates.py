@@ -751,6 +751,12 @@ class _ReportHTMLParser(html.parser.HTMLParser):
         self._in_head = False
         self._sources_depth = 0
         self._noscript_line = 0
+        # Newer html.parser releases read <title>/<textarea> as RCDATA (RCDATA_CONTENT_ELEMENTS); older patch
+        # releases (e.g. the CPython 3.12.10 on the GitHub Windows runner) parse markup inside them as elements.
+        # Do it here then, so the gate gives the same result on every Python.
+        self._emulate_rcdata = not getattr(html.parser.HTMLParser, "RCDATA_CONTENT_ELEMENTS", ())
+        self._in_emulated_rcdata = False
+        self._in_startendtag = False
 
     def set_cdata_mode(self, elem: str, *args: Any, **kwargs: Any) -> None:
         # html.parser switches to raw text (<style>, <script>, ...) or RCDATA (<title>, <textarea>) by tag name
@@ -900,19 +906,35 @@ class _ReportHTMLParser(html.parser.HTMLParser):
             self.stack.append(node)
             if self._is_sources_container(t, amap):
                 self._sources_depth += 1
+            if (
+                self._emulate_rcdata
+                and not self._in_startendtag
+                and t in ("title", "textarea")
+                and ns == "html"
+                and self.cdata_elem is None
+            ):
+                self.set_cdata_mode(t)
+                self._in_emulated_rcdata = True
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        self.handle_starttag(tag, attrs)
+        self._in_startendtag = True
+        try:
+            self.handle_starttag(tag, attrs)
+        finally:
+            self._in_startendtag = False
         t = tag.lower()
         if t not in VOID_HTML_TAGS and len(self.stack) > 1 and self.stack[-1].tag == t:
             self.handle_endtag(tag)
 
     def handle_data(self, data: str) -> None:
+        if self._in_emulated_rcdata:
+            data = html_lib.unescape(data)  # RCDATA decodes character references; raw-text mode does not
         if self._in_style:
             self._style_buf.append(data)
         self.stack[-1].text_parts.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        self._in_emulated_rcdata = False
         t = tag.lower()
         if t == "head":
             self._in_head = False

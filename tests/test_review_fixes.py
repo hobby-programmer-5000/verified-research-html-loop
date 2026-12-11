@@ -5,6 +5,7 @@ report) also keeps a test with the input that used to pass, next to a test that 
 """
 from __future__ import annotations
 
+import html.parser
 import json
 import pathlib
 import sys
@@ -102,6 +103,27 @@ class TestForeignContent(_Case):
         parser.close()
         self.assertEqual([c.tag for c in parser.svgs[0].children], ["text"])
         self.assertEqual(parser.svgs[0].children[0].ns, "svg")
+
+    def test_rv_vrh_f1_same_result_on_html_parser_without_rcdata(self) -> None:
+        # Older html.parser patch releases (CPython 3.12.10 on the Windows CI runner) have no
+        # RCDATA_CONTENT_ELEMENTS and parse markup inside <title>/<textarea> as elements. Switch it off here so the
+        # gate's own RCDATA handling is exercised on every Python.
+        from unittest import mock
+
+        with mock.patch.object(html.parser.HTMLParser, "RCDATA_CONTENT_ELEMENTS", (), create=True):
+            parser = vhg._ReportHTMLParser()
+            self.assertTrue(parser._emulate_rcdata)
+            self.test_rv_vrh_f1_html_rules_still_apply_at_integration_points()
+            # A live handler hidden in SVG/MathML foreign content is still found.
+            rep = self.html(f'<svg viewBox="0 0 10 10"><title><img src=x {H}></title></svg>')
+            self.assertIn("inline_handler", _gates(rep))
+            # RCDATA text decodes character references, and <title/> does not swallow the rest of the page.
+            parser = vhg._ReportHTMLParser()
+            parser.feed("<html><head><title>a &amp; b</title></head><body><textarea/><p id=x>y</p></body></html>")
+            parser.close()
+            self.assertIn("x", parser.all_ids)
+            head = next(c for c in parser.root.children[0].children if c.tag == "head")
+            self.assertEqual("".join(head.children[0].text_parts), "a & b")
 
 
 class TestSvgFillCascade(_Case):
