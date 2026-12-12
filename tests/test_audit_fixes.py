@@ -104,7 +104,12 @@ class TestHtmlThemes(_TmpDirCase):
           .callout { background: #000000; } }
         .callout { color: var(--ink); background: var(--card); }</style>"""
         rep = self.html_report('<p class="callout">x</p>', head_extra=style)
-        self.assertEqual(rep["exit_code"], 0, rep["errors"])
+        # The dark .callout rule comes first, so the later unconditional rule's background (#FFFFFF) wins in the
+        # dark theme as well: Chrome computes #EEEEEE on #FFFFFF (experiments/limits-2026-12/loop/02-build/
+        # cleanroom_r1/vrh_fix/pinned_ac_vrh_b1/chrome_result.txt). Updated to Chrome's result by user decision.
+        self.assertEqual(rep["exit_code"], 2, rep["errors"])
+        self.assertEqual(_gates(rep), ["css_rule_dark_wcag22"])
+        self.assertIn("(#EEEEEE on #FFFFFF)", rep["errors"][0]["message"])
 
     def test_ac_vrh_b2_dark_page_background_from_unconditional_body_rule(self) -> None:
         style = """<style>:root { --ink:#111111; } body { background-color:#FFFFFF; color: var(--ink); }

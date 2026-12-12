@@ -1,0 +1,2 @@
+light rgb(17, 17, 17)|rgb(255, 255, 255)|false
+dark rgb(238, 238, 238)|rgb(255, 255, 255)|true
