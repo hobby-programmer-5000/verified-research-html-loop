@@ -1026,9 +1026,12 @@ def _child_follows_html_rules(parent: _Node, tag: str) -> bool:
 
 
 class _ReportHTMLParser(html.parser.HTMLParser):
-    # Browsers (scripting enabled) read <noscript> content as raw text, so markup inside it is inert and a
-    # "</noscript>" inside an attribute value ends it early. Parse it the same way.
-    CDATA_CONTENT_ELEMENTS = tuple(html.parser.HTMLParser.CDATA_CONTENT_ELEMENTS) + ("noscript",)
+    # The HTML elements a browser reads as raw text. Browsers (scripting enabled) also read <noscript> content
+    # that way, so markup inside it is inert and a "</noscript>" inside an attribute value ends it early. The
+    # list is fixed here rather than taken from html.parser: older patch releases (the python.org CPython
+    # 3.12.10 and 3.10.11 on the GitHub Windows and macOS runners) list only script and style, and would read
+    # markup inside <xmp>, <iframe>, <noembed> and <noframes> as elements.
+    CDATA_CONTENT_ELEMENTS = ("script", "style", "xmp", "iframe", "noembed", "noframes", "noscript")
 
     def __init__(self, *, alt_budget: list[int] | None = None) -> None:
         # Second readings (see _audit_rcdata_reading) share one budget per document, so their cost stays linear.
