@@ -22,6 +22,7 @@ import http.server
 import json
 import os
 import pathlib
+import secrets
 import shutil
 import signal
 import socket
@@ -41,9 +42,29 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 
+def _safe_which(name: str) -> str | None:
+    """shutil.which without the current directory, which Windows searches before PATH.
+
+    A folder the gate is run from could otherwise supply its own chrome.bat, taskkill.exe and so on.
+    A current directory that is itself listed in PATH is still searched, in PATH order."""
+    found = shutil.which(name)
+    if not found or os.name != "nt" or os.path.dirname(name):
+        return found
+    here = os.path.normcase(os.path.abspath(os.curdir))
+    if os.path.normcase(os.path.dirname(os.path.abspath(found))) != here:
+        return found
+    exts = [e for e in os.environ.get("PATHEXT", ".COM;.EXE;.BAT;.CMD").split(os.pathsep) if e]
+    names = [name] if os.path.splitext(name)[1].lower() in {e.lower() for e in exts} else [name + e for e in exts]
+    for d in os.environ.get("PATH", "").split(os.pathsep):
+        for n in names:
+            if d and os.path.isfile(os.path.join(d, n)):
+                return os.path.join(d, n)
+    return None
+
+
 def find_chromium_binary() -> str | None:
     for name in ("chrome", "google-chrome", "chromium", "chromium-browser", "msedge"):
-        found = shutil.which(name)
+        found = _safe_which(name)
         if found:
             return found
     candidates = [
@@ -71,7 +92,9 @@ def _free_port() -> int:
 
 def _kill_tree(pid: int) -> None:
     if os.name == "nt":
-        subprocess.run(["taskkill", "/T", "/F", "/PID", str(pid)], capture_output=True, check=False)
+        # Full path: a bare name would be looked up in the current directory first.
+        taskkill = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "taskkill.exe")
+        subprocess.run([taskkill, "/T", "/F", "/PID", str(pid)], capture_output=True, check=False)
     else:
         try:
             os.killpg(os.getpgid(pid), signal.SIGKILL)
@@ -313,13 +336,37 @@ def probe_html_svg_bbox(html_path: str, timeout: float = 12.0, expected_svgs: in
     if not browser:
         return {"status": "SKIPPED", "skipped_tool": "chromium/msedge", "svgs": [], "errors": [], "warnings": []}
 
-    # Serve single HTML directory on 127.0.0.1:0
+    # Serve single HTML directory on 127.0.0.1:0, under a random path prefix that only this run's browser knows.
+    # A request with another Host header (a page in the user's own browser reaching the port through DNS
+    # rebinding) or without the prefix (another local process) gets 404, and folders are never listed.
+    url_token = secrets.token_urlsafe(16)
+
     class _QuietHandler(http.server.SimpleHTTPRequestHandler):
         def __init__(self, *a: Any, **kw: Any) -> None:
             super().__init__(*a, directory=str(fp.parent), **kw)
 
         def log_message(self, *_: Any) -> None:
             pass
+
+        def _strip_token(self) -> bool:
+            port = self.server.server_address[1]
+            if self.headers.get("Host") != f"127.0.0.1:{port}" or not self.path.startswith(f"/{url_token}/"):
+                self.send_error(404)
+                return False
+            self.path = self.path[len(url_token) + 1:]
+            return True
+
+        def do_GET(self) -> None:
+            if self._strip_token():
+                super().do_GET()
+
+        def do_HEAD(self) -> None:
+            if self._strip_token():
+                super().do_HEAD()
+
+        def list_directory(self, path: Any) -> None:
+            self.send_error(404)
+            return None
 
     class _QuietServer(http.server.HTTPServer):
         def handle_error(self, request: Any, client_address: Any) -> None:
@@ -336,7 +383,7 @@ def probe_html_svg_bbox(html_path: str, timeout: float = 12.0, expected_svgs: in
 
     cdp_port = _free_port()
     user_data_dir = tempfile.mkdtemp(prefix="vrl_bbox_")
-    target_url = f"http://127.0.0.1:{http_port}/{urllib.parse.quote(fp.name)}"
+    target_url = f"http://127.0.0.1:{http_port}/{url_token}/{urllib.parse.quote(fp.name)}"
 
     cmd = [
         browser,
@@ -344,7 +391,8 @@ def probe_html_svg_bbox(html_path: str, timeout: float = 12.0, expected_svgs: in
         f"--remote-debugging-port={cdp_port}",
         f"--user-data-dir={user_data_dir}",
         "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1",
-        "--proxy-bypass-list=<-loopback>",
+        # Not "<-loopback>": that removes Chromium's built-in loopback bypass and sends the report to a proxy.
+        "--proxy-bypass-list=127.0.0.1;localhost",
         "--no-first-run",
         "--no-default-browser-check",
         "--disable-background-networking",

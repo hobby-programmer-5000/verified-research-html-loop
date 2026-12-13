@@ -32,9 +32,11 @@ import datetime as dt
 import html as html_lib
 import html.parser
 import importlib.util
+import ipaddress
 import json
 import pathlib
 import re
+import socket
 import sys
 import urllib.error
 import urllib.parse
@@ -408,14 +410,53 @@ def _extract_report(
 FetcherFn = Callable[[str, str, float, dict[str, str]], tuple[int, str, bytes]]
 
 
+class _NonPublicAddress(ValueError):
+    """The host of a URL, or of a redirect target, is not a publicly routable address."""
+
+
+def _require_public_host(url: str) -> None:
+    """Refuse loopback, private, link-local and other non-public hosts before a live check connects to them.
+
+    A cited URL comes from pages found during research and from model output, so it must not be able to point
+    the checker at services on this machine or its network. A name that does not resolve here is left to the
+    request itself: it fails there, or a configured proxy resolves it."""
+    host = urllib.parse.urlsplit(url).hostname or ""
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except (OSError, UnicodeError):
+        return
+    for info in infos:
+        addr = ipaddress.ip_address(str(info[4][0]).split("%", 1)[0])
+        addr = getattr(addr, "ipv4_mapped", None) or addr
+        if not addr.is_global:
+            raise _NonPublicAddress(f"{host} resolves to a non-public address ({addr})")
+
+
+class _PublicOnlyRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Applies the same host check to every redirect target."""
+
+    def redirect_request(self, req: Any, fp: Any, code: int, msg: str, headers: Any, newurl: str) -> Any:
+        _require_public_host(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_LIVE_OPENER = urllib.request.build_opener(_PublicOnlyRedirectHandler)
+# URLs the default fetcher refused to request; only used to word the warning.
+_NON_PUBLIC_REFUSED: set[str] = set()
+
+
 def _default_http_fetch(url: str, method: str, timeout: float, headers: dict[str, str]) -> tuple[int, str, bytes]:
     req = urllib.request.Request(url, method=method, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        _require_public_host(url)
+        with _LIVE_OPENER.open(req, timeout=timeout) as resp:
             body = resp.read(65536) if method == "GET" else b""
             return int(resp.status), str(resp.geturl()), body
     except urllib.error.HTTPError as exc:
         return int(exc.code), str(exc.geturl() or url), b""
+    except _NonPublicAddress:
+        _NON_PUBLIC_REFUSED.add(url)
+        return 0, url, b""
     except Exception:
         return 0, url, b""
 
@@ -450,6 +491,8 @@ def _live_check_url(
         status, final_url, _ = fetcher(url, "GET", timeout, g_headers)
 
     result: dict[str, Any] = {"url": url, "http_status": status, "final_url": final_url, "classification": "ok"}
+    if url in _NON_PUBLIC_REFUSED:
+        result["non_public_address"] = True
     # A redirect from https to plain http is worth a warning even when the page loads.
     if url.lower().startswith("https://") and str(final_url).lower().startswith("http://"):
         result["downgraded_to_http"] = True
@@ -948,7 +991,10 @@ def verify_ledger(
                     {
                         "category": "grounding",
                         "gate": f"live_url_{cls}",
-                        "message": f"Live URL check returned status={res_u['http_status']}: {u[:100]}",
+                        "message": f"Live URL check returned status={res_u['http_status']}"
+                                   + (" (not requested: the host or a redirect target is not a public address)"
+                                      if res_u.get("non_public_address") else "")
+                                   + f": {u[:100]}",
                     }
                 )
             if res_u.get("downgraded_to_http"):
@@ -1028,8 +1074,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--check-excerpts", action="store_true",
         help="Verify each excerpt occurs verbatim (whitespace/comment-marker normalized) in the record's local_copy or local_path.",
     )
-    p.add_argument("--check-live", action="store_true", help="Enable live HTTP/Wayback/Crossref verification (opt-in).")
-    p.add_argument("--no-wayback", action="store_true", help="Skip Wayback Machine CDX lookup on 404/410 during --check-live.")
+    p.add_argument(
+        "--check-live", action="store_true",
+        help="Enable live HTTP/Wayback/Crossref verification (opt-in). Hosts that are not public addresses "
+             "(loopback, private, link-local) are not requested, also when reached through a redirect.",
+    )
+    p.add_argument(
+        "--no-wayback", action="store_true",
+        help="Skip Wayback Machine CDX lookup on 404/410 during --check-live. Without this flag, a cited URL that "
+             "returns 404/410 is sent in full (query string included) to web.archive.org.",
+    )
     p.add_argument("--timeout", type=float, default=6.0, help="Per-request live HTTP timeout in seconds (default: 6).")
     p.add_argument("--cache-file", help="Optional JSON cache file to avoid repeat live HTTP/Crossref requests.")
     p.add_argument("--crossref-mailto", help="Optional contact identifier for Crossref polite pool User-Agent.")
