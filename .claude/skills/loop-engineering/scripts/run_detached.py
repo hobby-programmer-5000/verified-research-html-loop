@@ -27,6 +27,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -136,24 +137,68 @@ def _tree_cpu_seconds(root_pid: int) -> float | None:
                     k32.CloseHandle(h)
             return total
         proc_root = pathlib.Path("/proc")
-        if not proc_root.is_dir():
-            return None
-        ticks = os.sysconf("SC_CLK_TCK") if hasattr(os, "sysconf") else 100
-        children_map, cpu_by_pid = {}, {}
-        for entry in proc_root.iterdir():
-            if not entry.name.isdigit():
-                continue
-            pid = int(entry.name)
-            try:
-                st = (entry / "stat").read_text(encoding="utf-8", errors="ignore")
-                rp = st.rfind(")")
-                if rp == -1:
+        if proc_root.is_dir():
+            ticks = os.sysconf("SC_CLK_TCK") if hasattr(os, "sysconf") else 100
+            children_map, cpu_by_pid = {}, {}
+            for entry in proc_root.iterdir():
+                if not entry.name.isdigit():
                     continue
-                fields = st[rp + 2:].split()
-                children_map.setdefault(int(fields[1]), []).append(pid)
-                cpu_by_pid[pid] = (int(fields[11]) + int(fields[12])) / float(ticks)
-            except Exception:
+                pid = int(entry.name)
+                try:
+                    st = (entry / "stat").read_text(encoding="utf-8", errors="ignore")
+                    rp = st.rfind(")")
+                    if rp == -1:
+                        continue
+                    fields = st[rp + 2:].split()
+                    children_map.setdefault(int(fields[1]), []).append(pid)
+                    cpu_by_pid[pid] = (int(fields[11]) + int(fields[12])) / float(ticks)
+                except Exception:
+                    continue
+            if root_pid not in cpu_by_pid:
+                return None
+            total, stack, seen = 0.0, [root_pid], set()
+            while stack:
+                p = stack.pop()
+                if p in seen:
+                    continue
+                seen.add(p)
+                total += cpu_by_pid.get(p, 0.0)
+                stack.extend(children_map.get(p, []))
+            return total
+        # macOS / BSD fallback (no /proc): walk process tree via `/bin/ps -axo pid=,ppid=,time=`
+        ps_bin = "/bin/ps" if os.path.isfile("/bin/ps") else shutil.which("ps")
+        if not ps_bin:
+            return None
+        r = subprocess.run(
+            [ps_bin, "-axo", "pid=,ppid=,time="],
+            stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=3, check=False,
+        )
+        if r.returncode != 0:
+            return None
+        children_map, cpu_by_pid = {}, {}
+        for line in r.stdout.splitlines():
+            parts = line.split()
+            if len(parts) < 3:
                 continue
+            try:
+                pid, ppid = int(parts[0]), int(parts[1])
+                raw_t = parts[2].strip()
+                days = 0
+                if "-" in raw_t:
+                    d_part, raw_t = raw_t.split("-", 1)
+                    days = int(d_part)
+                tp = raw_t.split(":")
+                if len(tp) == 3:
+                    cpu_s = days * 86400.0 + int(tp[0]) * 3600.0 + int(tp[1]) * 60.0 + float(tp[2])
+                elif len(tp) == 2:
+                    cpu_s = days * 86400.0 + int(tp[0]) * 60.0 + float(tp[1])
+                else:
+                    cpu_s = float(raw_t)
+            except ValueError:
+                continue
+            children_map.setdefault(ppid, []).append(pid)
+            cpu_by_pid[pid] = cpu_s
         if root_pid not in cpu_by_pid:
             return None
         total, stack, seen = 0.0, [root_pid], set()
