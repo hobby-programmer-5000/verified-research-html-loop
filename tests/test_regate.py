@@ -245,6 +245,19 @@ class RegateTests(unittest.TestCase):
         parts = shlex.split(quoted + " -m unittest", posix=(os.name != "nt"))
         self.assertEqual(len(parts), 3, parts)
 
+    def test_run_timeout_preserves_partial_output_and_classifies(self) -> None:
+        mod = _load_regate()
+        rc1, out1 = mod._run(
+            [sys.executable, "-u", "-c", "import time; print('PARTIAL_OK', flush=True); time.sleep(10)"],
+            timeout=1.0,
+        )
+        self.assertEqual(rc1, 124)
+        self.assertIn("PARTIAL_OK", out1)
+        self.assertIn("[TIMEOUT_ACTIVE_PROGRESS]", out1)
+        rc2, out2 = mod._run([sys.executable, "-c", "import time; time.sleep(10)"], timeout=1.0)
+        self.assertEqual(rc2, 124)
+        self.assertIn("[STALL_HANG]", out2)
+
 
 REAL_SKILLS = pathlib.Path(os.environ.get("LOOP_SKILLS_REAL", pathlib.Path.home() / ".claude" / "skills"))
 

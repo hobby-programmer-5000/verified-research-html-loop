@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Python 3.10+ (stdlib only) and the three stage skills installed as skills. scripts/regate.py looks for them next to this skill, then in ~/.config/opencode/skills and ~/.claude/skills (LOOP_SKILLS overrides), and needs a sandbox-build-verify-loop with mutant_smoke.py --extended-operators and loop_guard.py new-run.
 metadata:
   author: hobby-programmer-5000
-  version: "1.2.0"
+  version: "1.4.0"
 ---
 
 # Loop Engineering (Orchestrator)
@@ -25,8 +25,9 @@ Run **Research → Build → Performance** as one bounded, evidence-gated pipeli
 | Script | Purpose |
 | :--- | :--- |
 | `scripts/loop_state.py` | Stage ledger: order, evidence, back-edge budget |
-| `scripts/regate.py` | Stage-3 regression re-gate in one command (Python projects): static gates, locked suite, edge probe, `loop_guard` record, mutant smoke on every in-function mutation site with extended operators, leak scan, cross-version suite |
-| `scripts/run_detached.py` | Run a command longer than ~10 minutes detached, with a log and a DONE file, optional before/after commands (e.g. power plan) |
+| `scripts/regate.py` | Stage-3 regression re-gate in one command (Python projects): static gates, locked suite, edge probe, `loop_guard` record, mutant smoke on every in-function mutation site with extended operators, leak scan, cross-version suite; bounded by `--step-timeout` (default 600s) with partial-output preservation and non-interactive env |
+| `scripts/run_detached.py` | Run a command longer than ~90s / ~10 minutes detached, with non-interactive env, dual wall-clock (`--max-runtime`) + log-inactivity (`--stall-timeout`) watchdogs, live `ACTIVE_PROGRESS` vs `SUSPECTED_STALL` telemetry, `stop` process-tree cleanup, a log, a DONE file, and optional `--before`/`--after` hooks |
+| `references/execution-failure-taxonomy.md` | 8-class coding-agent execution/verification failure taxonomy & deterministic timeout/hang/pipe/zombie/scope decision matrix |
 
 ## Security & Untrusted-Input Boundary
 
@@ -91,7 +92,7 @@ Invoke the stage skill. Its Stage 1 "Lock Correctness Oracle" **reuses** the sta
     --edge-probe loop/03-perf/<probe>.py > loop/03-perf/regression.log 2>&1
   ```
   It mutates every mutation site inside functions (every site if the file has no functions), including integer constants ±1 and dropped `not`, and fails on any surviving mutant that is not declared with `--equivalent ID=REASON`. Mutant runs stop at the first failing test, so a mutant that makes searches hang is killed as soon as one test's watchdog fires; give long-running tests a watchdog shorter than `--mutant-timeout`. Write the equivalence proof in `loop/02-build/verification.md`. Before any gate, `regate.py` checks that the installed stage scripts accept every flag it passes them; an older `sandbox-build-verify-loop` exits `2` with the missing flags and the change that added each.
-- Benchmarks and re-gates that take longer than ~10 minutes run under `run_detached.py` (`start`, then `wait` until it exits `0`). Before an A/B run, ask the user to close heavy apps, or to accept the noise; record which were open.
+- Benchmarks and re-gates that take longer than ~90s–10 minutes run under `run_detached.py` (`start --max-runtime <wall> --stall-timeout <stall>`, then `wait --stall-timeout <stall>` until it exits `0`; if `wait` exits `5` (`STALLED`), inspect `log_tail` and `stop` instead of burning wait cycles). Before an A/B run, ask the user to close heavy apps, or to accept the noise; record which were open.
 - Finishing `perf` with a pass requires the regression log:
   ```bash
   python -X utf8 -B "${CLAUDE_SKILL_DIR}/scripts/loop_state.py" finish --stage perf --status VERIFIED_PASS \
@@ -138,3 +139,12 @@ Deliver:
 - **Do not paste stage outputs into chat.** Hand-offs live in `loop/`; the chat gets the summary and links.
 - **A 100 % kill rate is not coverage of the spec.** The basic mutation operators never change an integer constant, so an off-by-one constant or a changed default argument goes unnoticed; `regate.py` turns on the extended operators. A clean-room review still found gaps that no operator generates (a shifted range start), so keep the review for results that matter.
 - **Gate logs are evidence only for the code they ran on.** Re-run the gate after every change to `src/` or `tests/`, and name each log after its run and iteration.
+- **Intelligent Timeout, Hang & Termination-Lag Handling (load [references/execution-failure-taxonomy.md](./references/execution-failure-taxonomy.md)):**
+  - Never run unbounded long commands without BOTH a wall-clock cap (`--timeout` / `--max-runtime`) and a progress/inactivity watchdog (`--stall-timeout`; add `--allow-silent-cpu` for legitimate silent heavy compute like training/LTO linking).
+  - Use the **4-way diagnosis** emitted by `sandbox_harness_probe.py` / `run_detached.py`:
+    - `TIMEOUT_ACTIVE_PROGRESS` → **never declare an impossible limit** (extend budget, detach, parallelize `<= physical - 2` workers, or profile).
+    - `CHATTY_SPIN_LOOP` → **never raise timeout** (repeating retry/error/spinner output is a disguised infinite loop; break the loop).
+    - `IDLE_DEADLOCK_HANG` → **never raise timeout** (0 output + `~0` process-tree CPU delta confirms deadlock/wait).
+    - `SILENT_CPU_BURN` → distinguish legitimate silent compute (`--allow-silent-cpu`) from an unyielding CPU infinite loop.
+  - **Guard against Termination Lag (`arXiv:2611.14960`):** once conjunctive exit gates pass (`VERIFIED_PASS`), stop editing immediately — 1–8% of solved trajectories break their own correct patch during unmanaged post-green looping.
+  - **Never pipe verification suites into `tail -10` and never promote `subset` or `--quick` runs to full pass:** read structured reports (`done.json`, `regression.log`, `check-report.json`) directly and keep smoke runs separate from verified release ledgers.

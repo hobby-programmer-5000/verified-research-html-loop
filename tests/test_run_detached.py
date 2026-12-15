@@ -113,6 +113,55 @@ class RunDetachedTests(unittest.TestCase):
         self.assertEqual(r.returncode, 4, r.stdout)
         self.assertEqual(json.loads(r.stdout)["state"], "GONE")
 
+    def test_max_runtime_classifies_active_progress_and_runs_after(self) -> None:
+        marker = pathlib.Path(self._td.name) / "after_max.txt"
+        r = self.rd(
+            "start", "--dir", str(self.dir), "--name", "max_active",
+            "--max-runtime", "1.5", "--after", _shell_py(f"open(r'{marker}', 'w').write('ok')"), "--",
+            sys.executable, "-u", "-c",
+            "import time\nfor i in range(100):\n    print('step', i, flush=True)\n    time.sleep(0.1)\n",
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        rc, s = self.wait("max_active", timeout=60)
+        self.assertEqual((rc, s["exit_code"], s["termination"], s["diagnosis"]),
+                         (0, 124, "TIMEOUT_ACTIVE_PROGRESS", "TIMEOUT_ACTIVE_PROGRESS"), s)
+        self.assertTrue(marker.exists())
+
+    def test_max_runtime_detects_chatty_spin_loop(self) -> None:
+        r = self.rd(
+            "start", "--dir", str(self.dir), "--name", "spin_loop", "--max-runtime", "1.4", "--",
+            sys.executable, "-u", "-c",
+            "import time\nwhile True:\n    print('Retrying connection...', flush=True)\n    time.sleep(0.05)\n",
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        rc, s = self.wait("spin_loop", timeout=60)
+        self.assertEqual((rc, s["termination"], s["diagnosis"]), (0, "CHATTY_SPIN_LOOP", "CHATTY_SPIN_LOOP"), s)
+
+    def test_stall_watchdog_kills_idle_deadlock_and_stop_cleans_up(self) -> None:
+        r = self.rd(
+            "start", "--dir", str(self.dir), "--name", "idle_dead",
+            "--max-runtime", "20", "--stall-timeout", "1.2", "--",
+            sys.executable, "-c", "import time; time.sleep(20)",
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        rc, s = self.wait("idle_dead", timeout=60)
+        self.assertEqual((rc, s["exit_code"], s["termination"], s["diagnosis"]),
+                         (0, 125, "STALL_HANG", "IDLE_DEADLOCK_HANG"), s)
+
+        r2 = self.rd(
+            "start", "--dir", str(self.dir), "--name", "manual_stop", "--",
+            sys.executable, "-c", "import time; time.sleep(30)",
+        )
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        rw = self.rd("wait", "--dir", str(self.dir), "--name", "manual_stop",
+                     "--timeout", "10", "--poll", "0.2", "--stall-timeout", "1.2")
+        self.assertEqual(rw.returncode, 5, rw.stdout + rw.stderr)
+        self.assertEqual(json.loads(rw.stdout)["state"], "STALLED")
+        rs = self.rd("stop", "--dir", str(self.dir), "--name", "manual_stop")
+        self.assertEqual(rs.returncode, 0, rs.stdout + rs.stderr)
+        st = self.rd("status", "--dir", str(self.dir), "--name", "manual_stop")
+        self.assertEqual(json.loads(st.stdout)["termination"], "STOPPED")
+
 
 if __name__ == "__main__":
     unittest.main()
