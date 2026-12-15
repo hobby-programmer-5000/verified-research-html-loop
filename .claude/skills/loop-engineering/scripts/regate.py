@@ -31,6 +31,7 @@ import os
 import pathlib
 import re
 import shlex
+import signal
 import subprocess
 import sys
 
@@ -99,14 +100,58 @@ def _skills_dir() -> pathlib.Path:
     return pathlib.Path.home() / ".claude" / "skills"
 
 
+def _kill_tree(pid: int) -> None:
+    if os.name == "nt":
+        taskkill = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "taskkill.exe")
+        subprocess.run([taskkill, "/T", "/F", "/PID", str(pid)], stdin=subprocess.DEVNULL,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+    else:
+        try:
+            os.killpg(os.getpgid(pid), signal.SIGKILL)
+        except OSError:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except OSError:
+                pass
+
+
+def _decode(data: str | bytes | None) -> str:
+    if data is None:
+        return ""
+    return data.decode("utf-8", errors="replace") if isinstance(data, bytes) else data
+
+
 def _run(cmd: list[str], timeout: float | None = None) -> tuple[int, str]:
+    env = os.environ.copy()
+    for k, v in (
+        ("GIT_TERMINAL_PROMPT", "0"), ("PAGER", "cat"), ("PIP_NO_INPUT", "1"),
+        ("PYTHONUTF8", "1"), ("PYTHONIOENCODING", "utf-8"), ("PYTHONUNBUFFERED", "1"),
+    ):
+        env.setdefault(k, v)
+    kw: dict = {"stdin": subprocess.DEVNULL, "stdout": subprocess.PIPE, "stderr": subprocess.PIPE,
+                "text": True, "encoding": "utf-8", "errors": "replace", "env": env}
+    if os.name == "nt":
+        kw["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        kw["start_new_session"] = True
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+        proc = subprocess.Popen(cmd, **kw)
     except FileNotFoundError as exc:
         return 127, f"not found: {exc}"
-    except subprocess.TimeoutExpired:
-        return 124, f"timed out after {timeout} s"
-    return p.returncode, p.stdout + p.stderr
+    eff_timeout = timeout if (timeout is not None and timeout > 0) else None
+    try:
+        out, err = proc.communicate(timeout=eff_timeout)
+        return proc.returncode, _decode(out) + _decode(err)
+    except subprocess.TimeoutExpired as exc:
+        _kill_tree(proc.pid)
+        partial = _decode(exc.stdout) + _decode(exc.stderr)
+        try:
+            out2, err2 = proc.communicate(timeout=3)
+            partial += _decode(out2) + _decode(err2)
+        except Exception:
+            pass
+        diag = "TIMEOUT_ACTIVE_PROGRESS" if partial.strip() else "STALL_HANG"
+        return 124, f"{partial}\n[{diag}] timed out after {eff_timeout} s (process tree killed)".strip()
 
 
 def _parse_pythons(spec: str) -> dict[str, str | None]:
@@ -162,6 +207,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--basic-operators", action="store_true", help="Skip the extended mutation operators.")
     ap.add_argument("--allow-survivors", action="store_true", help="Do not fail on undeclared surviving mutants.")
     ap.add_argument("--timeouts-count-as-killed", action="store_true")
+    ap.add_argument("--step-timeout", type=float, default=600.0,
+                    help="Wall-clock timeout in seconds for each non-mutant step (default 600, 0 = unlimited).")
     ap.add_argument("--pythons", default="3.10,3.12,3.14,3.13t", help="Cross-version interpreters; empty skips.")
     a = ap.parse_args(argv)
 
@@ -188,21 +235,22 @@ def main(argv: list[str] | None = None) -> int:
         if not (rc == 0 if good is None else good):
             ok = False
 
-    print(f"# regate root={root} source={a.source} skills={skills}\n", flush=True)
+    st = a.step_timeout if a.step_timeout > 0 else None
+    print(f"# regate root={root} source={a.source} skills={skills} step_timeout={st}\n", flush=True)
     step("static gates", *_run([py, "-X", "utf8", "-B", str(static), "--strict-security",
-                                *[p for p in a.static_paths.split(",") if p]]))
-    rc, out = _run([py, "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", a.tests, "-v"])
+                                *[p for p in a.static_paths.split(",") if p]], timeout=st))
+    rc, out = _run([py, "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", a.tests, "-v"], timeout=st)
     step("unittest", rc, out)
     passed = re.findall(r"^(test_\w+) \(.*\) \.\.\. ok$", out, re.M)
     failed = re.findall(r"^(test_\w+) \(.*\) \.\.\. (?:FAIL|ERROR)$", out, re.M)
     if a.edge_probe:
-        step("edge probe", *_run([py, "-X", "utf8", "-B", a.edge_probe]))
+        step("edge probe", *_run([py, "-X", "utf8", "-B", a.edge_probe], timeout=st))
     gcmd = [py, "-X", "utf8", "-B", str(guard), "record", "--state", a.guard_state, "--root", ".",
             "--passed", ",".join(passed), "--failed", ",".join(failed), "--error-text", "stage-3 regression re-gate"]
     if a.allow_test_update:
         print(f"# allow-test-update: {a.allow_test_update}\n", flush=True)
         gcmd.append("--allow-test-update")
-    step("loop_guard record", *_run(gcmd))
+    step("loop_guard record", *_run(gcmd, timeout=st))
     mcmd = [py, "-X", "utf8", "-B", str(mut), "--root", ".", "--source", a.source,
             # -f: stop at the first failure, so a mutant that hangs every test (caught by a per-test watchdog)
             # fails within one watchdog period instead of running into the per-mutant timeout.
@@ -219,19 +267,19 @@ def main(argv: list[str] | None = None) -> int:
     summary, good = _summarize_mutants(out, a.allow_survivors)
     step("mutant smoke", rc, summary, good=(rc == 0 and good))
     if leak.exists():
-        step("leak scan", *_run([py, "-B", str(leak), *[p for p in a.static_paths.split(",") if p][:1]]))
+        step("leak scan", *_run([py, "-B", str(leak), *[p for p in a.static_paths.split(",") if p][:1]], timeout=st))
     else:
         step("leak scan", 127, f"not found: {leak}")
     for ver, path in _parse_pythons(a.pythons).items():
         if path is None:
-            rc, out = _run(["uv", "python", "find", ver])
+            rc, out = _run(["uv", "python", "find", ver], timeout=60)
             path = out.strip().splitlines()[-1] if rc == 0 and out.strip() else ""
         if not path:
             step(f"python {ver}", 127, "interpreter not found (`uv python install <version>` or --pythons VER=PATH)")
             continue
         _, hdr = _run([path, "-B", "-c", "import sys,unicodedata;print(sys.version.split()[0], 'UCD', "
-                       "unicodedata.unidata_version, 'GIL', getattr(sys,'_is_gil_enabled',lambda:True)())"])
-        rc, out = _run([path, "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", a.tests])
+                       "unicodedata.unidata_version, 'GIL', getattr(sys,'_is_gil_enabled',lambda:True)())"], timeout=30)
+        rc, out = _run([path, "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", a.tests], timeout=st)
         tail = out.strip().splitlines()
         step(f"python {ver}", rc, hdr.strip() + "\n" + (tail[-1] if tail else "") +
              ("  (" + tail[-3] + ")" if len(tail) >= 3 else ""))
